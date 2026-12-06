@@ -1,0 +1,236 @@
+{
+ "id": "DispatchOffer",
+ "name": "Dispatch Offer",
+ "attributes": [
+  {
+   "key": "acceptNotBefore",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:53.939+00:00",
+   "$updatedAt": "2026-10-29T22:32:54.107+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": 0
+  },
+  {
+   "key": "audioDurationMs",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:54.205+00:00",
+   "$updatedAt": "2026-10-29T22:32:54.369+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": 0
+  },
+  {
+   "key": "distanceMeters",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:54.403+00:00",
+   "$updatedAt": "2026-10-29T22:32:54.569+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": 0
+  },
+  {
+   "key": "isVip",
+   "description": "",
+   "type": "boolean",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:54.625+00:00",
+   "$updatedAt": "2026-10-29T22:32:54.836+00:00",
+   "default": false
+  },
+  {
+   "key": "offeredAt",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:54.868+00:00",
+   "$updatedAt": "2026-10-29T22:32:55.028+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": 0
+  },
+  {
+   "key": "orderId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:55.083+00:00",
+   "$updatedAt": "2026-10-29T22:32:55.247+00:00",
+   "size": 128,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "phone",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:55.309+00:00",
+   "$updatedAt": "2026-10-29T22:32:55.485+00:00",
+   "size": 50,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "revealNotBefore",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:55.500+00:00",
+   "$updatedAt": "2026-10-29T22:32:55.683+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": 0
+  },
+  {
+   "key": "status",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:55.732+00:00",
+   "$updatedAt": "2026-10-29T22:32:55.893+00:00",
+   "size": 24,
+   "default": "OFFERED",
+   "encrypt": false
+  },
+  {
+   "key": "userId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:55.943+00:00",
+   "$updatedAt": "2026-10-29T22:32:56.104+00:00",
+   "size": 50,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "wave",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:56.136+00:00",
+   "$updatedAt": "2026-10-29T22:32:56.306+00:00",
+   "size": 16,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "expiresAt",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:56.301+00:00",
+   "$updatedAt": "2026-10-29T22:32:56.515+00:00",
+   "min": 0,
+   "max": 8640000000000000,
+   "default": 0
+  }
+ ],
+ "indexes": [
+  {
+   "$id": "34240_28_idx_order",
+   "$createdAt": "2026-10-29T22:34:18.730+00:00",
+   "$updatedAt": "2026-10-29T22:34:18.834+00:00",
+   "key": "idx_order",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "orderId"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "ASC"
+   ]
+  },
+  {
+   "$id": "34240_28_idx_order_user",
+   "$createdAt": "2026-10-29T22:34:18.908+00:00",
+   "$updatedAt": "2026-10-29T22:34:19.015+00:00",
+   "key": "idx_order_user",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "orderId",
+    "userId"
+   ],
+   "lengths": [
+    0,
+    0
+   ],
+   "orders": [
+    "ASC",
+    "ASC"
+   ]
+  },
+  {
+   "$id": "34240_28_idx_user",
+   "$createdAt": "2026-10-29T22:34:19.107+00:00",
+   "$updatedAt": "2026-10-29T22:34:19.275+00:00",
+   "key": "idx_user",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "userId"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "ASC"
+   ]
+  }
+ ],
+ "documentSecurity": false,
+ "permissions": []
+}

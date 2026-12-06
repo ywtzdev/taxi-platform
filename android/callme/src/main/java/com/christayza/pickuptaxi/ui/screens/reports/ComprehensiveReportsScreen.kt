@@ -1,0 +1,444 @@
+package com.christayza.pickuptaxi.ui.screens.reports
+
+import android.app.DatePickerDialog
+import android.content.ContentValues
+import android.content.Context
+import android.graphics.Bitmap
+import android.os.Build
+import android.os.Environment
+import android.provider.MediaStore
+import android.widget.Toast
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.CameraAlt
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.PrimaryScrollableTabRow
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Tab
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.christayza.pickuptaxi.feature.finance.domain.FinanceAccessPolicy
+import com.christayza.pickuptaxi.feature.reports.domain.ComprehensiveReport
+import com.christayza.pickuptaxi.feature.reports.domain.ReportDetailCategory
+import com.christayza.pickuptaxi.feature.reports.domain.ReportDetailRow
+import com.christayza.pickuptaxi.feature.reports.domain.ReportRangePreset
+import com.taxi.core.models.RideOrder
+import com.taxi.core.models.TripRecord
+import com.christayza.pickuptaxi.repository.ComprehensiveReportRepository
+import com.christayza.pickuptaxi.ui.theme.BackgroundColor
+import com.christayza.pickuptaxi.ui.theme.PrimaryColor
+import com.christayza.pickuptaxi.ui.theme.SecondaryColor
+import kotlinx.coroutines.launch
+import java.io.OutputStream
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
+
+private data class ReportTab(val key: String, val title: String)
+private const val MAX_REPORT_RANGE_MS = Long.MAX_VALUE
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+@Suppress("UNUSED_PARAMETER")
+fun ComprehensiveReportsScreen(
+    allOrders: List<RideOrder>,
+    allTrips: List<TripRecord>,
+    onBack: () -> Unit,
+    currentUserRole: String? = null,
+    onRefresh: () -> Unit = {}
+) {
+    BackHandler(onBack = onBack)
+    val context = LocalContext.current
+    val view = LocalView.current
+    val scope = com.taxi.core.core.concurrency.rememberGuardedCoroutineScope()
+    val prefs = remember { context.getSharedPreferences("CallMeTaxiPrefs", Context.MODE_PRIVATE) }
+    val isEnglishMode = remember { prefs.getBoolean("IS_ENGLISH_MODE", false) }
+    val role = currentUserRole ?: prefs.getString("USER_ROLE", "Admin").orEmpty()
+    val isSuperAdmin = remember(role) { FinanceAccessPolicy.forRole(role).canViewDirectTransferReports }
+    val reportTimeZone = remember { TimeZone.getTimeZone("Asia/Yangon") }
+    val displayDate = remember { SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).apply { timeZone = reportTimeZone } }
+
+    var preset by remember { mutableStateOf(ReportRangePreset.DAY) }
+    var startAt by remember { mutableStateOf(0L) }
+    var endAt by remember { mutableStateOf(0L) }
+    var report by remember { mutableStateOf<ComprehensiveReport?>(null) }
+    var loading by remember { mutableStateOf(false) }
+    var loadError by remember { mutableStateOf("") }
+    var refreshKey by remember { mutableIntStateOf(0) }
+    var tabIndex by remember { mutableIntStateOf(0) }
+    var selectedDriverReportTarget by remember { mutableStateOf<com.christayza.pickuptaxi.repository.ManageUserSearchEntry?>(null) }
+
+    selectedDriverReportTarget?.let { target ->
+        PersonalReportScreen(
+            phone = target.phone,
+            userId = target.userId,
+            onBack = { selectedDriverReportTarget = null },
+            reportTitle = "Driver Report • ${target.userId.ifBlank { target.name }}",
+            reportSubtitle = "${target.name.ifBlank { "Driver" }} • ${target.phone}"
+        )
+        return
+    }
+
+    var detailCategory by remember { mutableStateOf<ReportDetailCategory?>(null) }
+    var detailRows by remember { mutableStateOf<List<ReportDetailRow>>(emptyList()) }
+    var detailCursor by remember { mutableStateOf("") }
+    var detailHasMore by remember { mutableStateOf(false) }
+    var detailTotal by remember { mutableIntStateOf(0) }
+    var detailLoading by remember { mutableStateOf(false) }
+    var detailError by remember { mutableStateOf("") }
+
+    fun applyPreset(next: ReportRangePreset) {
+        val end = Calendar.getInstance(reportTimeZone).apply {
+            set(Calendar.HOUR_OF_DAY, 23)
+            set(Calendar.MINUTE, 59)
+            set(Calendar.SECOND, 59)
+            set(Calendar.MILLISECOND, 999)
+        }
+        val start = (end.clone() as Calendar).apply {
+            set(Calendar.HOUR_OF_DAY, 0)
+            set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+            when (next) {
+                ReportRangePreset.DAY -> Unit
+                ReportRangePreset.WEEK -> add(Calendar.DAY_OF_YEAR, -6)
+                ReportRangePreset.MONTH -> add(Calendar.MONTH, -1)
+                ReportRangePreset.THREE_MONTHS -> add(Calendar.MONTH, -3)
+                ReportRangePreset.SIX_MONTHS -> add(Calendar.MONTH, -6)
+                ReportRangePreset.YEAR -> add(Calendar.YEAR, -1)
+                ReportRangePreset.ALL_TIME -> timeInMillis = 0L
+                ReportRangePreset.CUSTOM -> Unit
+            }
+        }
+        preset = next
+        startAt = start.timeInMillis
+        endAt = end.timeInMillis
+        tabIndex = 0
+    }
+
+    fun loadDetail(category: ReportDetailCategory, append: Boolean) {
+        if (detailLoading) return
+        scope.launch {
+            detailLoading = true
+            detailError = ""
+            val cursor = if (append) detailCursor else ""
+            ComprehensiveReportRepository.loadDetails(category, startAt, endAt, cursor).fold(
+                onSuccess = { page ->
+                    detailCategory = category
+                    detailRows = if (append) detailRows + page.rows else page.rows
+                    detailCursor = page.nextCursor
+                    detailHasMore = page.hasMore
+                    detailTotal = page.totalCount
+                },
+                onFailure = { detailError = "Report အသေးစိတ်ကို ခဏအကြာ ပြန်ကြိုးစားပါ။" }
+            )
+            detailLoading = false
+        }
+    }
+
+    fun openDetail(category: ReportDetailCategory) {
+        detailCategory = category
+        detailRows = emptyList()
+        detailCursor = ""
+        detailHasMore = false
+        detailTotal = 0
+        detailError = ""
+        loadDetail(category, append = false)
+    }
+
+    LaunchedEffect(Unit) { applyPreset(ReportRangePreset.DAY) }
+    LaunchedEffect(startAt, endAt, refreshKey) {
+        if (startAt <= 0L || endAt <= 0L) return@LaunchedEffect
+        loading = true
+        loadError = ""
+        ComprehensiveReportRepository.loadSummary(startAt, endAt).fold(
+            onSuccess = { report = it },
+            onFailure = {
+                // Never surface coroutine/lifecycle internals to operators.
+                loadError = "Report data မရသေးပါ"
+            }
+        )
+        loading = false
+    }
+
+    val tabs = remember(isSuperAdmin, isEnglishMode) {
+        buildList {
+            add(ReportTab("OVERVIEW", if (isEnglishMode) "Overview" else "အနှစ်ချုပ်"))
+            add(ReportTab("TRIPS", if (isEnglishMode) "Trips / Orders" else "ခရီး / Order"))
+            add(ReportTab("DRIVERS", "Driver Reports"))
+            add(ReportTab("MONEY", if (isEnglishMode) "Money Flow" else "ငွေဝင်/ထွက်"))
+            add(ReportTab("COMMISSION", if (isEnglishMode) "Commission" else "Commission"))
+            add(ReportTab("REDEEM", "Redeem"))
+            add(ReportTab("RANKING", if (isEnglishMode) "Rankings" else "ထိပ်တန်းစာရင်း"))
+            if (isSuperAdmin) add(ReportTab("DIRECT", if (isEnglishMode) "Direct Transfers" else "တိုက်ရိုက်လွှဲရန်"))
+        }
+    }
+    LaunchedEffect(tabs.size) {
+        if (tabIndex !in tabs.indices) tabIndex = 0
+    }
+
+    val customStartPicker = remember(startAt, endAt) {
+        datePicker(context, reportTimeZone, startAt.takeIf { it > 0L } ?: System.currentTimeMillis()) { picked ->
+            val start = startOfDay(picked, reportTimeZone)
+            when {
+                endAt > 0L && start > endAt ->
+                    Toast.makeText(context, "Start Date သည် End Date ထက်နောက်ကျ၍မရပါ", Toast.LENGTH_SHORT).show()
+                endAt > 0L && endAt - start > MAX_REPORT_RANGE_MS ->
+                    Toast.makeText(context, "Report ကာလသည် ၁ နှစ်ထက် မကျော်ရပါ", Toast.LENGTH_SHORT).show()
+                else -> {
+                    preset = ReportRangePreset.CUSTOM
+                    startAt = start
+                }
+            }
+        }
+    }
+    val customEndPicker = remember(startAt, endAt) {
+        datePicker(context, reportTimeZone, endAt.takeIf { it > 0L } ?: System.currentTimeMillis()) { picked ->
+            val end = endOfDay(picked, reportTimeZone)
+            when {
+                end < startAt ->
+                    Toast.makeText(context, "End Date သည် Start Date ထက်စော၍မရပါ", Toast.LENGTH_SHORT).show()
+                startAt > 0L && end - startAt > MAX_REPORT_RANGE_MS ->
+                    Toast.makeText(context, "Report ကာလသည် ၁ နှစ်ထက် မကျော်ရပါ", Toast.LENGTH_SHORT).show()
+                else -> {
+                    preset = ReportRangePreset.CUSTOM
+                    endAt = end
+                }
+            }
+        }
+    }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(
+                        if (isEnglishMode) "Comprehensive Reports" else "အစီရင်ခံစာများ",
+                        fontWeight = FontWeight.Bold,
+                        color = PrimaryColor,
+                        fontSize = 18.sp
+                    )
+                },
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = PrimaryColor)
+                    }
+                },
+                actions = {
+                    IconButton(onClick = { captureReportScreenshot(context, view) }) {
+                        Icon(Icons.Default.CameraAlt, contentDescription = "Screenshot", tint = PrimaryColor)
+                    }
+                    IconButton(onClick = {
+                        onRefresh()
+                        refreshKey++
+                    }) {
+                        Icon(Icons.Default.Refresh, contentDescription = "Refresh", tint = if (loading) Color.Gray else PrimaryColor)
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = SecondaryColor)
+            )
+        }
+    ) { padding ->
+        Column(
+            Modifier.fillMaxSize().background(BackgroundColor).padding(padding)
+        ) {
+            LazyRow(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                contentPadding = PaddingValues(end = 8.dp)
+            ) {
+                items(
+                    listOf(
+                        ReportRangePreset.DAY to "၁ ရက်",
+                        ReportRangePreset.WEEK to "၁ ပတ်",
+                        ReportRangePreset.MONTH to "၁ လ",
+                        ReportRangePreset.THREE_MONTHS to "၃ လ",
+                        ReportRangePreset.SIX_MONTHS to "၆ လ",
+                        ReportRangePreset.YEAR to "၁ နှစ်",
+                        ReportRangePreset.ALL_TIME to "တစ်သက်စာ"
+                    )
+                ) { (item, label) ->
+                    OutlinedButton(
+                        onClick = { applyPreset(item) },
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            containerColor = if (preset == item) PrimaryColor else Color.Transparent,
+                            contentColor = if (preset == item) Color.White else PrimaryColor
+                        ),
+                        shape = RoundedCornerShape(8.dp),
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)
+                    ) { Text(label, fontSize = 12.sp) }
+                }
+            }
+
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 2.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                OutlinedButton(onClick = { customStartPicker.show() }, modifier = Modifier.weight(1f)) {
+                    Text("မှ ${if (startAt > 0) displayDate.format(Date(startAt)) else "-"}", fontSize = 11.sp)
+                }
+                OutlinedButton(onClick = { customEndPicker.show() }, modifier = Modifier.weight(1f)) {
+                    Text("အထိ ${if (endAt > 0) displayDate.format(Date(endAt)) else "-"}", fontSize = 11.sp)
+                }
+            }
+
+            PrimaryScrollableTabRow(selectedTabIndex = tabIndex, containerColor = Color.White) {
+                tabs.forEachIndexed { index, tab ->
+                    Tab(
+                        selected = tabIndex == index,
+                        onClick = { tabIndex = index },
+                        text = { Text(tab.title, fontSize = 12.sp, fontWeight = if (tabIndex == index) FontWeight.Bold else FontWeight.Normal) }
+                    )
+                }
+            }
+
+            when {
+                loading && report == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+                loadError.isNotBlank() && report == null -> Column(
+                    Modifier.fillMaxSize().padding(20.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    Text(loadError, color = Color.Red, fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.height(12.dp))
+                    OutlinedButton(onClick = { refreshKey++ }) { Text("ပြန်ကြိုးစားမည်") }
+                }
+                report != null -> LazyColumn(
+                    Modifier.fillMaxSize().padding(horizontal = 12.dp),
+                    contentPadding = PaddingValues(top = 8.dp, bottom = 28.dp)
+                ) {
+                    item {
+                        when (tabs[tabIndex].key) {
+                            "OVERVIEW" -> OverviewReportTab(report!!, ::openDetail)
+                            "TRIPS" -> TripAnalyticsReportTab(startAt = startAt, endAt = endAt, refreshKey = refreshKey)
+                            "DRIVERS" -> DriverReportsTab(currentRole = role, onSelect = { selectedDriverReportTarget = it })
+                            "MONEY" -> MoneyFlowReportTab(report!!, ::openDetail)
+                            "COMMISSION" -> CommissionReportTab(report!!)
+                            "REDEEM" -> RedeemReportTab(report!!, ::openDetail)
+                            "RANKING" -> RankingReportTab(report!!)
+                            "DIRECT" -> DirectTransferReportTab(report!!, ::openDetail)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    detailCategory?.let { category ->
+        ReportDetailDialog(
+            category = category,
+            rows = detailRows,
+            totalCount = detailTotal,
+            isLoading = detailLoading,
+            hasMore = detailHasMore,
+            error = detailError,
+            onLoadMore = { loadDetail(category, append = true) },
+            onDismiss = { detailCategory = null }
+        )
+    }
+}
+
+private fun datePicker(
+    context: Context,
+    timeZone: TimeZone,
+    initial: Long,
+    onPicked: (Long) -> Unit
+): DatePickerDialog {
+    val calendar = Calendar.getInstance(timeZone).apply { timeInMillis = initial }
+    return DatePickerDialog(
+        context,
+        { _, year, month, day ->
+            val picked = Calendar.getInstance(timeZone).apply {
+                clear()
+                set(year, month, day, 12, 0, 0)
+            }.timeInMillis
+            onPicked(picked)
+        },
+        calendar.get(Calendar.YEAR),
+        calendar.get(Calendar.MONTH),
+        calendar.get(Calendar.DAY_OF_MONTH)
+    )
+}
+
+private fun startOfDay(value: Long, timeZone: TimeZone): Long = Calendar.getInstance(timeZone).apply {
+    timeInMillis = value
+    set(Calendar.HOUR_OF_DAY, 0)
+    set(Calendar.MINUTE, 0)
+    set(Calendar.SECOND, 0)
+    set(Calendar.MILLISECOND, 0)
+}.timeInMillis
+
+private fun endOfDay(value: Long, timeZone: TimeZone): Long = Calendar.getInstance(timeZone).apply {
+    timeInMillis = value
+    set(Calendar.HOUR_OF_DAY, 23)
+    set(Calendar.MINUTE, 59)
+    set(Calendar.SECOND, 59)
+    set(Calendar.MILLISECOND, 999)
+}.timeInMillis
+
+private fun captureReportScreenshot(context: Context, view: android.view.View) {
+    runCatching {
+        val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+        val canvas = android.graphics.Canvas(bitmap)
+        view.background?.draw(canvas) ?: canvas.drawColor(android.graphics.Color.WHITE)
+        view.draw(canvas)
+        val filename = "CallMeTaxi_Report_${System.currentTimeMillis()}.png"
+        var output: OutputStream? = null
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            val values = ContentValues().apply {
+                put(MediaStore.MediaColumns.DISPLAY_NAME, filename)
+                put(MediaStore.MediaColumns.MIME_TYPE, "image/png")
+                put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_PICTURES)
+            }
+            val uri = context.contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)
+            output = uri?.let(context.contentResolver::openOutputStream)
+        } else {
+            val directory = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES)
+            output = java.io.FileOutputStream(java.io.File(directory, filename))
+        }
+        output?.use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        Toast.makeText(context, "Report screenshot သိမ်းပြီးပါပြီ", Toast.LENGTH_SHORT).show()
+    }.onFailure {
+        Toast.makeText(context, "Screenshot မသိမ်းနိုင်ပါ: ${it.message}", Toast.LENGTH_SHORT).show()
+    }
+}

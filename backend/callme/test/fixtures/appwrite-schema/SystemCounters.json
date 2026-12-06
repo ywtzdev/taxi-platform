@@ -1,0 +1,62 @@
+{
+ "id": "SystemCounters",
+ "name": "SystemCounters",
+ "attributes": [
+  {
+   "key": "counterName",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:18.284+00:00",
+   "$updatedAt": "2026-10-29T22:32:18.451+00:00",
+   "size": 100,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "count",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:18.497+00:00",
+   "$updatedAt": "2026-10-29T22:32:18.669+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  }
+ ],
+ "indexes": [
+  {
+   "$id": "34240_20_idx_counter_name",
+   "$createdAt": "2026-10-29T22:34:10.161+00:00",
+   "$updatedAt": "2026-10-29T22:34:10.291+00:00",
+   "key": "idx_counter_name",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "counterName"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "ASC"
+   ]
+  }
+ ],
+ "documentSecurity": false,
+ "permissions": [
+  "read(\"any\")",
+  "create(\"any\")",
+  "update(\"any\")",
+  "delete(\"any\")"
+ ]
+}

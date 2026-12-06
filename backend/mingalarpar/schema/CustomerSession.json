@@ -1,0 +1,239 @@
+{
+  "$id": "CustomerSession",
+  "$createdAt": "2026-10-30T17:02:33.706+00:00",
+  "$updatedAt": "2026-10-30T17:02:33.706+00:00",
+  "$permissions": [],
+  "databaseId": "mingalarpartaxi",
+  "name": "CustomerSession",
+  "description": "",
+  "enabled": true,
+  "documentSecurity": true,
+  "attributes": [
+    {
+      "key": "tokenHash",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T17:05:12.940+00:00",
+      "$updatedAt": "2026-10-30T17:05:13.111+00:00",
+      "size": 64,
+      "default": "",
+      "encrypt": false
+    },
+    {
+      "key": "accountDocumentId",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T17:05:13.134+00:00",
+      "$updatedAt": "2026-10-30T17:05:13.310+00:00",
+      "size": 128,
+      "default": "",
+      "encrypt": false
+    },
+    {
+      "key": "userId",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T17:05:13.352+00:00",
+      "$updatedAt": "2026-10-30T17:05:13.557+00:00",
+      "size": 32,
+      "default": "",
+      "encrypt": false
+    },
+    {
+      "key": "phone",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T17:05:14.047+00:00",
+      "$updatedAt": "2026-10-30T17:05:14.232+00:00",
+      "size": 32,
+      "default": "",
+      "encrypt": false
+    },
+    {
+      "key": "role",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T17:05:14.386+00:00",
+      "$updatedAt": "2026-10-30T17:05:14.560+00:00",
+      "size": 32,
+      "default": "",
+      "encrypt": false
+    },
+    {
+      "key": "deviceIdHash",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T17:05:14.602+00:00",
+      "$updatedAt": "2026-10-30T17:05:14.801+00:00",
+      "size": 64,
+      "default": "",
+      "encrypt": false
+    },
+    {
+      "key": "issuedAt",
+      "description": "",
+      "type": "bigint",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T17:05:14.788+00:00",
+      "$updatedAt": "2026-10-30T17:05:14.987+00:00",
+      "min": 0,
+      "max": 9007199254740991,
+      "default": 0
+    },
+    {
+      "key": "expiresAt",
+      "description": "",
+      "type": "bigint",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T17:05:14.965+00:00",
+      "$updatedAt": "2026-10-30T17:05:15.149+00:00",
+      "min": 0,
+      "max": 9007199254740991,
+      "default": 0
+    },
+    {
+      "key": "revoked",
+      "description": "",
+      "type": "boolean",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T17:05:15.165+00:00",
+      "$updatedAt": "2026-10-30T17:05:15.379+00:00",
+      "default": false
+    }
+  ],
+  "indexes": [
+    {
+      "$id": "34272_37_tokenHash",
+      "$createdAt": "2026-10-30T17:05:17.538+00:00",
+      "$updatedAt": "2026-10-30T17:05:17.643+00:00",
+      "key": "tokenHash",
+      "description": "",
+      "type": "key",
+      "status": "available",
+      "error": "",
+      "attributes": [
+        "tokenHash"
+      ],
+      "lengths": [
+        0
+      ],
+      "orders": [
+        "ASC"
+      ]
+    },
+    {
+      "$id": "34272_37_accountSessions",
+      "$createdAt": "2026-10-30T17:05:17.788+00:00",
+      "$updatedAt": "2026-10-30T17:05:17.953+00:00",
+      "key": "accountSessions",
+      "description": "",
+      "type": "key",
+      "status": "available",
+      "error": "",
+      "attributes": [
+        "accountDocumentId",
+        "revoked"
+      ],
+      "lengths": [
+        0,
+        0
+      ],
+      "orders": [
+        "ASC",
+        "ASC"
+      ]
+    },
+    {
+      "$id": "34272_37_userId",
+      "$createdAt": "2026-10-30T17:05:18.461+00:00",
+      "$updatedAt": "2026-10-30T17:05:18.575+00:00",
+      "key": "userId",
+      "description": "",
+      "type": "key",
+      "status": "available",
+      "error": "",
+      "attributes": [
+        "userId"
+      ],
+      "lengths": [
+        0
+      ],
+      "orders": [
+        "ASC"
+      ]
+    },
+    {
+      "$id": "34272_37_expiresAt",
+      "$createdAt": "2026-10-30T17:05:18.779+00:00",
+      "$updatedAt": "2026-10-30T17:05:18.886+00:00",
+      "key": "expiresAt",
+      "description": "",
+      "type": "key",
+      "status": "available",
+      "error": "",
+      "attributes": [
+        "expiresAt"
+      ],
+      "lengths": [
+        0
+      ],
+      "orders": [
+        "ASC"
+      ]
+    },
+    {
+      "$id": "34272_37_idx_delete_phone_v1",
+      "$createdAt": "2026-10-30T17:05:19.085+00:00",
+      "$updatedAt": "2026-10-30T17:05:19.228+00:00",
+      "key": "idx_delete_phone_v1",
+      "description": "",
+      "type": "key",
+      "status": "available",
+      "error": "",
+      "attributes": [
+        "phone"
+      ],
+      "lengths": [
+        0
+      ],
+      "orders": [
+        "ASC"
+      ]
+    }
+  ],
+  "bytesMax": 65535,
+  "bytesUsed": 2498
+}

@@ -1,0 +1,173 @@
+{
+  "$id": "AdminCommissionApprovalV2",
+  "$createdAt": "2026-10-30T15:33:57.730+00:00",
+  "$updatedAt": "2026-10-30T15:33:57.730+00:00",
+  "$permissions": [],
+  "databaseId": "mingalarpartaxi",
+  "name": "AdminCommissionApprovalV2",
+  "description": "",
+  "enabled": true,
+  "documentSecurity": false,
+  "attributes": [
+    {
+      "key": "approvalKey",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T15:33:58.241+00:00",
+      "$updatedAt": "2026-10-30T15:33:58.444+00:00",
+      "size": 160,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "requestId",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T15:33:58.418+00:00",
+      "$updatedAt": "2026-10-30T15:33:58.608+00:00",
+      "size": 64,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "adminAccountId",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T15:33:58.568+00:00",
+      "$updatedAt": "2026-10-30T15:33:58.758+00:00",
+      "size": 64,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "adminUserId",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T15:33:58.713+00:00",
+      "$updatedAt": "2026-10-30T15:33:58.914+00:00",
+      "size": 32,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "adminName",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T15:33:58.835+00:00",
+      "$updatedAt": "2026-10-30T15:33:59.066+00:00",
+      "size": 255,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "approved",
+      "description": "",
+      "type": "boolean",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:33:58.955+00:00",
+      "$updatedAt": "2026-10-30T15:33:59.222+00:00",
+      "default": false
+    },
+    {
+      "key": "approvedAt",
+      "description": "",
+      "type": "bigint",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:33:59.077+00:00",
+      "$updatedAt": "2026-10-30T15:33:59.406+00:00",
+      "min": -9223372036854775808,
+      "max": 9223372036854775807,
+      "default": 0
+    }
+  ],
+  "indexes": [
+    {
+      "$id": "34272_3_approval_key_unique",
+      "$createdAt": "2026-10-30T15:34:01.729+00:00",
+      "$updatedAt": "2026-10-30T15:34:01.865+00:00",
+      "key": "approval_key_unique",
+      "description": "",
+      "type": "unique",
+      "status": "available",
+      "error": "",
+      "attributes": [
+        "approvalKey"
+      ],
+      "lengths": [
+        0
+      ],
+      "orders": [
+        "ASC"
+      ]
+    },
+    {
+      "$id": "34272_3_request_admin_unique",
+      "$createdAt": "2026-10-30T15:34:01.911+00:00",
+      "$updatedAt": "2026-10-30T15:34:02.052+00:00",
+      "key": "request_admin_unique",
+      "description": "",
+      "type": "unique",
+      "status": "available",
+      "error": "",
+      "attributes": [
+        "requestId",
+        "adminAccountId"
+      ],
+      "lengths": [
+        0,
+        0
+      ],
+      "orders": [
+        "ASC",
+        "ASC"
+      ]
+    },
+    {
+      "$id": "34272_3_request_idx",
+      "$createdAt": "2026-10-30T15:34:02.143+00:00",
+      "$updatedAt": "2026-10-30T15:34:02.267+00:00",
+      "key": "request_idx",
+      "description": "",
+      "type": "key",
+      "status": "available",
+      "error": "",
+      "attributes": [
+        "requestId"
+      ],
+      "lengths": [
+        0
+      ],
+      "orders": [
+        "ASC"
+      ]
+    }
+  ],
+  "bytesMax": 65535,
+  "bytesUsed": 3381
+}

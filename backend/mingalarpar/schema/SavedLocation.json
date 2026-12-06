@@ -1,0 +1,160 @@
+{
+  "$id": "SavedLocation",
+  "$createdAt": "2026-10-30T17:02:29.202+00:00",
+  "$updatedAt": "2026-10-30T17:02:29.202+00:00",
+  "$permissions": [],
+  "databaseId": "mingalarpartaxi",
+  "name": "Saved Locations",
+  "description": "",
+  "enabled": true,
+  "documentSecurity": false,
+  "attributes": [
+    {
+      "key": "name",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T17:03:59.870+00:00",
+      "$updatedAt": "2026-10-30T17:04:00.060+00:00",
+      "size": 128,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "latitude",
+      "description": "",
+      "type": "double",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T17:04:00.143+00:00",
+      "$updatedAt": "2026-10-30T17:04:00.386+00:00",
+      "min": -90,
+      "max": 90,
+      "default": null
+    },
+    {
+      "key": "longitude",
+      "description": "",
+      "type": "double",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T17:04:00.451+00:00",
+      "$updatedAt": "2026-10-30T17:04:00.663+00:00",
+      "min": -180,
+      "max": 180,
+      "default": null
+    },
+    {
+      "key": "mapLink",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T17:04:00.677+00:00",
+      "$updatedAt": "2026-10-30T17:04:00.922+00:00",
+      "size": 1000,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "createdByUserId",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T17:04:00.912+00:00",
+      "$updatedAt": "2026-10-30T17:04:01.104+00:00",
+      "size": 16,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "updatedByUserId",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T17:04:01.154+00:00",
+      "$updatedAt": "2026-10-30T17:04:01.394+00:00",
+      "size": 16,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "createdAtMs",
+      "description": "",
+      "type": "bigint",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T17:04:02.374+00:00",
+      "$updatedAt": "2026-10-30T17:04:02.563+00:00",
+      "min": 0,
+      "max": 9007199254740991,
+      "default": null
+    },
+    {
+      "key": "updatedAtMs",
+      "description": "",
+      "type": "bigint",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T17:04:02.758+00:00",
+      "$updatedAt": "2026-10-30T17:04:02.972+00:00",
+      "min": 0,
+      "max": 9007199254740991,
+      "default": null
+    },
+    {
+      "key": "enabled",
+      "description": "",
+      "type": "boolean",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T17:04:03.026+00:00",
+      "$updatedAt": "2026-10-30T17:04:03.198+00:00",
+      "default": null
+    }
+  ],
+  "indexes": [
+    {
+      "$id": "34272_26_name_asc",
+      "$createdAt": "2026-10-30T17:04:08.018+00:00",
+      "$updatedAt": "2026-10-30T17:04:08.135+00:00",
+      "key": "name_asc",
+      "description": "",
+      "type": "key",
+      "status": "available",
+      "error": "",
+      "attributes": [
+        "name"
+      ],
+      "lengths": [
+        0
+      ],
+      "orders": [
+        "ASC"
+      ]
+    }
+  ],
+  "bytesMax": 65535,
+  "bytesUsed": 5745
+}

@@ -1,0 +1,107 @@
+{
+ "id": "CommissionExemption",
+ "name": "CommissionExemption",
+ "attributes": [
+  {
+   "key": "userId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:41.062+00:00",
+   "$updatedAt": "2026-10-29T22:32:41.557+00:00",
+   "size": 16,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "exemptAppCommission",
+   "description": "",
+   "type": "boolean",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:41.515+00:00",
+   "$updatedAt": "2026-10-29T22:32:41.853+00:00",
+   "default": null
+  },
+  {
+   "key": "exemptAdminCommission",
+   "description": "",
+   "type": "boolean",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:41.949+00:00",
+   "$updatedAt": "2026-10-29T22:32:42.363+00:00",
+   "default": null
+  },
+  {
+   "key": "enabled",
+   "description": "",
+   "type": "boolean",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:42.470+00:00",
+   "$updatedAt": "2026-10-29T22:32:42.691+00:00",
+   "default": null
+  },
+  {
+   "key": "effectiveFromMs",
+   "description": "",
+   "type": "bigint",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:42.719+00:00",
+   "$updatedAt": "2026-10-29T22:32:42.895+00:00",
+   "min": 0,
+   "max": 9007199254740991,
+   "default": null
+  },
+  {
+   "key": "note",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:42.933+00:00",
+   "$updatedAt": "2026-10-29T22:32:43.102+00:00",
+   "size": 160,
+   "default": null,
+   "encrypt": false
+  }
+ ],
+ "indexes": [
+  {
+   "$id": "34240_25_userId_unique",
+   "$createdAt": "2026-10-29T22:34:16.519+00:00",
+   "$updatedAt": "2026-10-29T22:34:16.633+00:00",
+   "key": "userId_unique",
+   "description": "",
+   "type": "unique",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "userId"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "ASC"
+   ]
+  }
+ ],
+ "documentSecurity": false,
+ "permissions": []
+}

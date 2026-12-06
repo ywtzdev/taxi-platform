@@ -1,0 +1,214 @@
+{
+ "id": "DispatchClaim",
+ "name": "Dispatch Claim",
+ "attributes": [
+  {
+   "key": "carNo",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:49.155+00:00",
+   "$updatedAt": "2026-10-29T22:32:49.568+00:00",
+   "size": 50,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "claimedAt",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:49.657+00:00",
+   "$updatedAt": "2026-10-29T22:32:50.160+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": 0
+  },
+  {
+   "key": "dispatchType",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:50.178+00:00",
+   "$updatedAt": "2026-10-29T22:32:50.658+00:00",
+   "size": 16,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "orderId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:50.808+00:00",
+   "$updatedAt": "2026-10-29T22:32:51.257+00:00",
+   "size": 128,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "published",
+   "description": "",
+   "type": "boolean",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:51.273+00:00",
+   "$updatedAt": "2026-10-29T22:32:51.602+00:00",
+   "default": false
+  },
+  {
+   "key": "revealAt",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:51.689+00:00",
+   "$updatedAt": "2026-10-29T22:32:51.902+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": 0
+  },
+  {
+   "key": "winnerName",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:52.013+00:00",
+   "$updatedAt": "2026-10-29T22:32:52.290+00:00",
+   "size": 255,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "winnerPhone",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:52.311+00:00",
+   "$updatedAt": "2026-10-29T22:32:52.592+00:00",
+   "size": 50,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "winnerUserId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:52.654+00:00",
+   "$updatedAt": "2026-10-29T22:32:52.823+00:00",
+   "size": 50,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "acceptanceLat",
+   "description": "",
+   "type": "double",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:52.908+00:00",
+   "$updatedAt": "2026-10-29T22:32:53.104+00:00",
+   "min": -1.7976931348623157e+308,
+   "max": 1.7976931348623157e+308,
+   "default": 0
+  },
+  {
+   "key": "acceptanceLng",
+   "description": "",
+   "type": "double",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:53.182+00:00",
+   "$updatedAt": "2026-10-29T22:32:53.360+00:00",
+   "min": -1.7976931348623157e+308,
+   "max": 1.7976931348623157e+308,
+   "default": 0
+  },
+  {
+   "key": "acceptanceLocationAt",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:53.430+00:00",
+   "$updatedAt": "2026-10-29T22:32:53.596+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": 0
+  }
+ ],
+ "indexes": [
+  {
+   "$id": "34240_27_idx_order",
+   "$createdAt": "2026-10-29T22:34:17.849+00:00",
+   "$updatedAt": "2026-10-29T22:34:17.955+00:00",
+   "key": "idx_order",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "orderId"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "ASC"
+   ]
+  },
+  {
+   "$id": "34240_27_idx_published",
+   "$createdAt": "2026-10-29T22:34:18.044+00:00",
+   "$updatedAt": "2026-10-29T22:34:18.143+00:00",
+   "key": "idx_published",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "published"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "ASC"
+   ]
+  }
+ ],
+ "documentSecurity": false,
+ "permissions": []
+}

@@ -1,0 +1,79 @@
+{
+ "id": "AdminCommissionAccountV2",
+ "name": "AdminCommissionAccountV2",
+ "attributes": [
+  {
+   "key": "balance",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:30:51.629+00:00",
+   "$updatedAt": "2026-10-29T22:30:51.842+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": 0
+  },
+  {
+   "key": "lifetimeEarned",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:30:51.833+00:00",
+   "$updatedAt": "2026-10-29T22:30:52.033+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": 0
+  },
+  {
+   "key": "lifetimeCleared",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:30:52.051+00:00",
+   "$updatedAt": "2026-10-29T22:30:52.213+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": 0
+  },
+  {
+   "key": "updatedAt",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:30:52.284+00:00",
+   "$updatedAt": "2026-10-29T22:30:52.445+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": 0
+  },
+  {
+   "key": "lastLedgerAt",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:30:52.493+00:00",
+   "$updatedAt": "2026-10-29T22:30:52.663+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": 0
+  }
+ ],
+ "indexes": [],
+ "documentSecurity": false,
+ "permissions": []
+}

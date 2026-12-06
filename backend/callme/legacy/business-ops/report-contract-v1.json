@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "collection": "ReportCarryFactV1",
+  "fields": {
+    "TopUpRecord": [
+      "customId",
+      "userId",
+      "driverPhone",
+      "amount",
+      "paymentMethod",
+      "slipUrl",
+      "timestamp",
+      "type",
+      "status"
+    ],
+    "WalletHistory": [
+      "userId",
+      "type",
+      "amount",
+      "timestamp",
+      "description"
+    ],
+    "CashWithdrawalV2": [
+      "requesterName",
+      "requesterUserId",
+      "requesterPhone",
+      "kpayNumber",
+      "amount",
+      "status",
+      "requestedAt",
+      "processedAt",
+      "payoutUrl",
+      "processedByName"
+    ],
+    "RedeemCode": [
+      "code",
+      "amount",
+      "timestamp",
+      "status",
+      "createdByName",
+      "createdBy",
+      "usedBy"
+    ],
+    "TripRecord": [
+      "customId",
+      "orderDisplayIdV2",
+      "visibleOrderId",
+      "driverId",
+      "driverPhone",
+      "driverName",
+      "creatorId",
+      "createdBy",
+      "creatorName",
+      "timestamp",
+      "endTime",
+      "distance",
+      "cost",
+      "isManualTrip",
+      "isDongOrder",
+      "isAdminOrder",
+      "appCommission",
+      "adminOrderCommission",
+      "serviceFee",
+      "customServiceFee",
+      "domeFee",
+      "extraChargesMap"
+    ],
+    "AdminCommissionLedgerV2": [
+      "orderDisplayIdV2",
+      "visibleOrderId",
+      "tripId",
+      "driverName",
+      "driverId",
+      "source",
+      "amount",
+      "timestamp"
+    ],
+    "AdminCommissionClearV2": [
+      "requestedByName",
+      "amount",
+      "status",
+      "requestedAt",
+      "completedAt",
+      "approvedCount",
+      "requiredApproverCount",
+      "balanceAfter"
+    ],
+    "RideOrder": [
+      "creatorId",
+      "createdBy",
+      "creatorName",
+      "timestamp",
+      "status",
+      "isManualTrip"
+    ],
+    "DirectTransferV2": [
+      "targetName",
+      "targetUserId",
+      "processedByName",
+      "direction",
+      "amount",
+      "timestamp"
+    ]
+  },
+  "maxPayloadBytes": 24000,
+  "maxRowsPerKind": 100000
+}

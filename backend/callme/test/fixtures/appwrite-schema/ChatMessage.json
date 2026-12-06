@@ -1,0 +1,357 @@
+{
+ "id": "ChatMessage",
+ "name": "ChatMessage",
+ "attributes": [
+  {
+   "key": "customId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:17.524+00:00",
+   "$updatedAt": "2026-10-29T22:31:17.700+00:00",
+   "size": 100,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "chatCategory",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:17.763+00:00",
+   "$updatedAt": "2026-10-29T22:31:17.955+00:00",
+   "size": 100,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "channelId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:17.965+00:00",
+   "$updatedAt": "2026-10-29T22:31:18.144+00:00",
+   "size": 100,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "senderId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:18.180+00:00",
+   "$updatedAt": "2026-10-29T22:31:18.377+00:00",
+   "size": 100,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "senderName",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:18.406+00:00",
+   "$updatedAt": "2026-10-29T22:31:18.591+00:00",
+   "size": 255,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "senderPhone",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:18.596+00:00",
+   "$updatedAt": "2026-10-29T22:31:18.810+00:00",
+   "size": 50,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "senderRole",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:18.800+00:00",
+   "$updatedAt": "2026-10-29T22:31:19.012+00:00",
+   "size": 50,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "text",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:18.987+00:00",
+   "$updatedAt": "2026-10-29T22:31:19.223+00:00",
+   "size": 5000,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "message",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:19.163+00:00",
+   "$updatedAt": "2026-10-29T22:31:19.428+00:00",
+   "size": 5000,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "imageBase64",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:19.394+00:00",
+   "$updatedAt": "2026-10-29T22:31:19.656+00:00",
+   "size": 2000000,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "audioBase64",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:19.612+00:00",
+   "$updatedAt": "2026-10-29T22:31:19.825+00:00",
+   "size": 2000000,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "timestamp",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:19.822+00:00",
+   "$updatedAt": "2026-10-29T22:31:20.035+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  },
+  {
+   "key": "type",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:19.999+00:00",
+   "$updatedAt": "2026-10-29T22:31:20.230+00:00",
+   "size": 50,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "isRead",
+   "description": "",
+   "type": "boolean",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:20.167+00:00",
+   "$updatedAt": "2026-10-29T22:31:20.438+00:00",
+   "default": null
+  }
+ ],
+ "indexes": [
+  {
+   "$id": "34240_9_idx_delta",
+   "$createdAt": "2026-10-29T22:33:56.537+00:00",
+   "$updatedAt": "2026-10-29T22:33:56.643+00:00",
+   "key": "idx_delta",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "timestamp"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "DESC"
+   ]
+  },
+  {
+   "$id": "34240_9_idx_channel_time",
+   "$createdAt": "2026-10-29T22:33:56.709+00:00",
+   "$updatedAt": "2026-10-29T22:33:56.807+00:00",
+   "key": "idx_channel_time",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "channelId",
+    "timestamp"
+   ],
+   "lengths": [
+    0,
+    0
+   ],
+   "orders": [
+    "ASC",
+    "DESC"
+   ]
+  },
+  {
+   "$id": "34240_9_idx_category_time",
+   "$createdAt": "2026-10-29T22:33:56.865+00:00",
+   "$updatedAt": "2026-10-29T22:33:56.965+00:00",
+   "key": "idx_category_time",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "chatCategory",
+    "timestamp"
+   ],
+   "lengths": [
+    0,
+    0
+   ],
+   "orders": [
+    "ASC",
+    "DESC"
+   ]
+  },
+  {
+   "$id": "34240_9_idx_sender_time",
+   "$createdAt": "2026-10-29T22:33:57.027+00:00",
+   "$updatedAt": "2026-10-29T22:33:57.133+00:00",
+   "key": "idx_sender_time",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "senderId",
+    "timestamp"
+   ],
+   "lengths": [
+    0,
+    0
+   ],
+   "orders": [
+    "ASC",
+    "DESC"
+   ]
+  },
+  {
+   "$id": "34240_9_idx_read_time",
+   "$createdAt": "2026-10-29T22:33:57.189+00:00",
+   "$updatedAt": "2026-10-29T22:33:57.287+00:00",
+   "key": "idx_read_time",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "isRead",
+    "timestamp"
+   ],
+   "lengths": [
+    0,
+    0
+   ],
+   "orders": [
+    "ASC",
+    "DESC"
+   ]
+  },
+  {
+   "$id": "34240_9_idx_sync_updated_at",
+   "$createdAt": "2026-10-29T22:33:57.381+00:00",
+   "$updatedAt": "2026-10-29T22:33:57.496+00:00",
+   "key": "idx_sync_updated_at",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "$updatedAt"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "DESC"
+   ]
+  },
+  {
+   "$id": "34240_9_idx_sync_category_updated_at",
+   "$createdAt": "2026-10-29T22:33:57.565+00:00",
+   "$updatedAt": "2026-10-29T22:33:57.690+00:00",
+   "key": "idx_sync_category_updated_at",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "chatCategory",
+    "$updatedAt"
+   ],
+   "lengths": [
+    0,
+    0
+   ],
+   "orders": [
+    "ASC",
+    "ASC"
+   ]
+  }
+ ],
+ "documentSecurity": false,
+ "permissions": [
+  "read(\"any\")",
+  "create(\"any\")",
+  "update(\"any\")",
+  "delete(\"any\")"
+ ]
+}

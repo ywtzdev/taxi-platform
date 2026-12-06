@@ -1,0 +1,219 @@
+{
+ "id": "FinanceOperationV2",
+ "name": "FinanceOperationV2",
+ "attributes": [
+  {
+   "key": "operationKeyHash",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:30.081+00:00",
+   "$updatedAt": "2026-10-29T22:31:30.260+00:00",
+   "size": 128,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "operationType",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:30.297+00:00",
+   "$updatedAt": "2026-10-29T22:31:30.468+00:00",
+   "size": 64,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "status",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:30.489+00:00",
+   "$updatedAt": "2026-10-29T22:31:30.666+00:00",
+   "size": 32,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "actorAccountId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:30.702+00:00",
+   "$updatedAt": "2026-10-29T22:31:30.870+00:00",
+   "size": 64,
+   "default": "",
+   "encrypt": false
+  },
+  {
+   "key": "actorUserId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:30.905+00:00",
+   "$updatedAt": "2026-10-29T22:31:31.073+00:00",
+   "size": 32,
+   "default": "",
+   "encrypt": false
+  },
+  {
+   "key": "targetAccountId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:31.126+00:00",
+   "$updatedAt": "2026-10-29T22:31:31.299+00:00",
+   "size": 64,
+   "default": "",
+   "encrypt": false
+  },
+  {
+   "key": "targetUserId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:31.353+00:00",
+   "$updatedAt": "2026-10-29T22:31:31.531+00:00",
+   "size": 32,
+   "default": "",
+   "encrypt": false
+  },
+  {
+   "key": "amount",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:31.558+00:00",
+   "$updatedAt": "2026-10-29T22:31:31.716+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": 0
+  },
+  {
+   "key": "referenceId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:31.767+00:00",
+   "$updatedAt": "2026-10-29T22:31:31.938+00:00",
+   "size": 64,
+   "default": "",
+   "encrypt": false
+  },
+  {
+   "key": "errorCode",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:32.015+00:00",
+   "$updatedAt": "2026-10-29T22:31:32.199+00:00",
+   "size": 64,
+   "default": "",
+   "encrypt": false
+  },
+  {
+   "key": "createdAt",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:32.249+00:00",
+   "$updatedAt": "2026-10-29T22:31:32.568+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  },
+  {
+   "key": "completedAt",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:32.658+00:00",
+   "$updatedAt": "2026-10-29T22:31:32.828+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": 0
+  }
+ ],
+ "indexes": [
+  {
+   "$id": "34240_12_operation_unique",
+   "$createdAt": "2026-10-29T22:33:59.827+00:00",
+   "$updatedAt": "2026-10-29T22:33:59.936+00:00",
+   "key": "operation_unique",
+   "description": "",
+   "type": "unique",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "operationKeyHash"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "ASC"
+   ]
+  },
+  {
+   "$id": "34240_12_status_created_idx",
+   "$createdAt": "2026-10-29T22:34:00.062+00:00",
+   "$updatedAt": "2026-10-29T22:34:00.265+00:00",
+   "key": "status_created_idx",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "status",
+    "createdAt"
+   ],
+   "lengths": [
+    0,
+    0
+   ],
+   "orders": [
+    "ASC",
+    "DESC"
+   ]
+  }
+ ],
+ "documentSecurity": false,
+ "permissions": []
+}

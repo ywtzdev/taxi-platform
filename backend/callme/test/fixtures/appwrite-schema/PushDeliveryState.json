@@ -1,0 +1,104 @@
+{
+ "id": "PushDeliveryState",
+ "name": "PushDeliveryState",
+ "attributes": [
+  {
+   "key": "fingerprint",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:45.199+00:00",
+   "$updatedAt": "2026-10-29T22:31:45.373+00:00",
+   "size": 255,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "resourceType",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:45.386+00:00",
+   "$updatedAt": "2026-10-29T22:31:45.561+00:00",
+   "size": 50,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "resourceId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:45.580+00:00",
+   "$updatedAt": "2026-10-29T22:31:45.747+00:00",
+   "size": 255,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "updatedAt",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:45.819+00:00",
+   "$updatedAt": "2026-10-29T22:31:45.997+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  }
+ ],
+ "indexes": [
+  {
+   "$id": "34240_16_idx_updated",
+   "$createdAt": "2026-10-29T22:34:04.325+00:00",
+   "$updatedAt": "2026-10-29T22:34:04.589+00:00",
+   "key": "idx_updated",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "updatedAt"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "DESC"
+   ]
+  },
+  {
+   "$id": "34240_16_idx_fingerprint",
+   "$createdAt": "2026-10-29T22:34:04.783+00:00",
+   "$updatedAt": "2026-10-29T22:34:04.910+00:00",
+   "key": "idx_fingerprint",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "fingerprint"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "ASC"
+   ]
+  }
+ ],
+ "documentSecurity": false,
+ "permissions": []
+}

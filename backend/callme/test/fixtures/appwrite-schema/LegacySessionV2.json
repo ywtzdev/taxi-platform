@@ -1,0 +1,216 @@
+{
+ "id": "LegacySessionV2",
+ "name": "LegacySessionV2",
+ "attributes": [
+  {
+   "key": "tokenHash",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:33.231+00:00",
+   "$updatedAt": "2026-10-29T22:31:33.418+00:00",
+   "size": 128,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "accountDocumentId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:33.441+00:00",
+   "$updatedAt": "2026-10-29T22:31:33.655+00:00",
+   "size": 64,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "userId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:33.671+00:00",
+   "$updatedAt": "2026-10-29T22:31:33.845+00:00",
+   "size": 32,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "phone",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:33.887+00:00",
+   "$updatedAt": "2026-10-29T22:31:34.058+00:00",
+   "size": 32,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "role",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:34.082+00:00",
+   "$updatedAt": "2026-10-29T22:31:34.252+00:00",
+   "size": 32,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "deviceIdHash",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:34.262+00:00",
+   "$updatedAt": "2026-10-29T22:31:34.438+00:00",
+   "size": 128,
+   "default": "",
+   "encrypt": false
+  },
+  {
+   "key": "issuedAt",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:34.446+00:00",
+   "$updatedAt": "2026-10-29T22:31:34.615+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  },
+  {
+   "key": "expiresAt",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:34.659+00:00",
+   "$updatedAt": "2026-10-29T22:31:34.831+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  },
+  {
+   "key": "revoked",
+   "description": "",
+   "type": "boolean",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:34.845+00:00",
+   "$updatedAt": "2026-10-29T22:31:35.021+00:00",
+   "default": false
+  }
+ ],
+ "indexes": [
+  {
+   "$id": "34240_13_token_hash_unique",
+   "$createdAt": "2026-10-29T22:34:00.903+00:00",
+   "$updatedAt": "2026-10-29T22:34:01.041+00:00",
+   "key": "token_hash_unique",
+   "description": "",
+   "type": "unique",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "tokenHash"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "ASC"
+   ]
+  },
+  {
+   "$id": "34240_13_account_expiry_idx",
+   "$createdAt": "2026-10-29T22:34:01.104+00:00",
+   "$updatedAt": "2026-10-29T22:34:01.217+00:00",
+   "key": "account_expiry_idx",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "accountDocumentId",
+    "expiresAt"
+   ],
+   "lengths": [
+    0,
+    0
+   ],
+   "orders": [
+    "ASC",
+    "DESC"
+   ]
+  },
+  {
+   "$id": "34240_13_idx_active_users_revoked_updated_v44",
+   "$createdAt": "2026-10-29T22:34:01.320+00:00",
+   "$updatedAt": "2026-10-29T22:34:01.433+00:00",
+   "key": "idx_active_users_revoked_updated_v44",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "revoked",
+    "$updatedAt"
+   ],
+   "lengths": [
+    0,
+    0
+   ],
+   "orders": [
+    "ASC",
+    "DESC"
+   ]
+  },
+  {
+   "$id": "34240_13_idx_session_expires_at",
+   "$createdAt": "2026-10-29T22:34:01.516+00:00",
+   "$updatedAt": "2026-10-29T22:34:01.639+00:00",
+   "key": "idx_session_expires_at",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "expiresAt"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "ASC"
+   ]
+  }
+ ],
+ "documentSecurity": false,
+ "permissions": []
+}

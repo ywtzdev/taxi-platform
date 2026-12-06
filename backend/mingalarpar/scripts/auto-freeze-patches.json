@@ -1,0 +1,98 @@
+{
+ "expiry/expiry.mjs": [
+  [
+   "}\nexport function eligibility(order, nowMs = Date.now()) {\n",
+   "}\n// MINGALARPAR_AUTO_FREEZE_SCHEDULE_V1: Admin/SuperAdmin set the default minutes and up to\n// four Myanmar-time windows (each FREEZE or CANCEL after N minutes). The window is chosen by the\n// order's own start time; a missing/unreadable setting falls back to the old 3-minute freeze.\nexport const AUTO_FREEZE_DEFAULT_MINUTES = 3;\nexport const AUTO_FREEZE_MIN_MINUTES = 1;\nexport const AUTO_FREEZE_MAX_MINUTES = 60;\nexport const AUTO_FREEZE_MAX_RULES = 4;\nexport const MYANMAR_OFFSET_MS = 390 * 60_000;\nexport const AUTO_FREEZE_DEFAULT_DOC = \"mp-auto-freeze-default-v1\";\nexport const AUTO_FREEZE_RULE_DOCS = [1, 2, 3, 4].map(i => `mp-auto-freeze-rule-${i}-v1`);\nexport const AUTO_FREEZE_ACTIONS = new Set([\"FREEZE\", \"CANCEL\"]);\nconst HM = /^([01]\\d|2[0-3]):([0-5]\\d)$/;\nexport function hmMinutes(value) { const m = HM.exec(text(value)); return m ? Number(m[1]) * 60 + Number(m[2]) : NaN; }\nexport function validMinutes(value) {\n  const n = Number(value);\n  return Number.isInteger(n) && n >= AUTO_FREEZE_MIN_MINUTES && n <= AUTO_FREEZE_MAX_MINUTES ? n : NaN;\n}\nexport function defaultPolicy() { return { defaultMinutes: AUTO_FREEZE_DEFAULT_MINUTES, rules: [] }; }\n// Rule rows are SystemCounters: counterName \"AFR|HH:MM|HH:MM|FREEZE|1\", count = minutes.\nexport function parseRuleRow(row, index) {\n  const parts = text(row?.counterName).split(\"|\");\n  if (parts.length !== 5 || parts[0] !== \"AFR\") return null;\n  const [, from, to, action, enabled] = parts;\n  const minutes = validMinutes(row?.count);\n  const f = hmMinutes(from), t = hmMinutes(to);\n  if (!Number.isFinite(f) || !Number.isFinite(t) || f === t || !AUTO_FREEZE_ACTIONS.has(action) || !Number.isFinite(minutes)) return null;\n  return { index, from, to, action, minutes, enabled: enabled === \"1\" };\n}\nexport function policyFromRows(rows) {\n  const byId = new Map((Array.isArray(rows) ? rows : []).map(r => [text(r?.$id), r]));\n  const fallback = validMinutes(byId.get(AUTO_FREEZE_DEFAULT_DOC)?.count);\n  const rules = [];\n  AUTO_FREEZE_RULE_DOCS.forEach((id, i) => { const r = parseRuleRow(byId.get(id), i + 1); if (r) rules.push(r); });\n  return { defaultMinutes: Number.isFinite(fallback) ? fallback : AUTO_FREEZE_DEFAULT_MINUTES, rules };\n}\nexport function myanmarMinuteOfDay(ms) { const d = new Date(ms + MYANMAR_OFFSET_MS); return d.getUTCHours() * 60 + d.getUTCMinutes(); }\nexport function ruleCovers(rule, minuteOfDay) {\n  const f = hmMinutes(rule.from), t = hmMinutes(rule.to);\n  if (!Number.isFinite(f) || !Number.isFinite(t) || f === t) return false;\n  return f < t ? (minuteOfDay >= f && minuteOfDay < t) : (minuteOfDay >= f || minuteOfDay < t);\n}\nexport function effectiveExpiry(order, policy = defaultPolicy()) {\n  const p = policy && typeof policy === \"object\" ? policy : defaultPolicy();\n  const minutes = validMinutes(p.defaultMinutes);\n  const base = { ms: (Number.isFinite(minutes) ? minutes : AUTO_FREEZE_DEFAULT_MINUTES) * 60_000, action: \"FREEZE\", rule: 0 };\n  const start = activeStartMs(order);\n  if (!Number.isFinite(start)) return base;\n  const minuteOfDay = myanmarMinuteOfDay(start);\n  for (const r of Array.isArray(p.rules) ? p.rules : []) {\n    if (r && r.enabled === true && ruleCovers(r, minuteOfDay) && AUTO_FREEZE_ACTIONS.has(r.action) && Number.isFinite(validMinutes(r.minutes)))\n      return { ms: r.minutes * 60_000, action: r.action, rule: r.index };\n  }\n  return base;\n}\nexport function minimumExpiryMs(policy = defaultPolicy()) {\n  const p = policy && typeof policy === \"object\" ? policy : defaultPolicy();\n  const values = [validMinutes(p.defaultMinutes), ...(Array.isArray(p.rules) ? p.rules : []).filter(r => r?.enabled === true).map(r => validMinutes(r.minutes))].filter(Number.isFinite);\n  return (values.length ? Math.min(...values) : AUTO_FREEZE_DEFAULT_MINUTES) * 60_000;\n}\n\nexport function eligibility(order, nowMs = Date.now(), policy = defaultPolicy()) {\n"
+  ],
+  [
+   "  const age = nowMs - start;\n  if (age < AUTO_FREEZE_MS) return {eligible:false, reason:\"too_young\", ageMs:age, deadlineMs:start + AUTO_FREEZE_MS};\n  return {eligible:true, reason:\"expired_unaccepted_app\", ageMs:age, deadlineMs:start + AUTO_FREEZE_MS};\n",
+   "  const age = nowMs - start;\n  const expiry = effectiveExpiry(order, policy);\n  if (age < expiry.ms) return {eligible:false, reason:\"too_young\", ageMs:age, deadlineMs:start + expiry.ms, action:expiry.action, rule:expiry.rule};\n  return {eligible:true, reason:expiry.action === \"CANCEL\" ? \"expired_unaccepted_app_cancel\" : \"expired_unaccepted_app\", ageMs:age, deadlineMs:start + expiry.ms, action:expiry.action, rule:expiry.rule};\n"
+  ],
+  [
+   "}\nexport function deadlineMs(order) {\n  const start = activeStartMs(order); return Number.isFinite(start) ? start + AUTO_FREEZE_MS : NaN;\n",
+   "}\nexport function deadlineMs(order, policy = defaultPolicy()) {\n  const start = activeStartMs(order); return Number.isFinite(start) ? start + effectiveExpiry(order, policy).ms : NaN;\n"
+  ]
+ ],
+ "expiry/runtime-v2.mjs": [
+  [
+   "import crypto from \"node:crypto\";\nimport { eligibility, customerGlobalDeadlineMs } from \"./expiry.mjs\";\n",
+   "import crypto from \"node:crypto\";\nimport { eligibility, customerGlobalDeadlineMs, defaultPolicy, policyFromRows, AUTO_FREEZE_DEFAULT_DOC, AUTO_FREEZE_RULE_DOCS } from \"./expiry.mjs\";\n"
+  ],
+  [
+   "}\nexport async function freezeAtomic(req,id,nowMs=Date.now()) {\n",
+   "}\n// MINGALARPAR_AUTO_FREEZE_SCHEDULE_V1: one read of the Admin settings per execution. Any read\n// failure keeps the previous behaviour (3-minute freeze) instead of stopping expiry.\nexport async function loadPolicy(req,log) {\n  try {\n    const qs=[{method:\"equal\",attribute:\"$id\",values:[AUTO_FREEZE_DEFAULT_DOC,...AUTO_FREEZE_RULE_DOCS]},{method:\"limit\",values:[10]}]\n      .map(q=>\"queries[]=\"+encodeURIComponent(JSON.stringify(q))).join(\"&\");\n    const page=await api(req,\"GET\",`/databases/${DB}/collections/SystemCounters/documents?${qs}`,undefined,[200]);\n    return policyFromRows(page.documents);\n  } catch(e) { log?.(`AUTO_FREEZE_POLICY_FALLBACK ${e?.message||e}`); return defaultPolicy(); }\n}\nexport async function freezeAtomic(req,id,nowMs=Date.now(),policy=defaultPolicy()) {\n"
+  ],
+  [
+   "    const order=await getOrder(req,id,tid);\n    const verdict=eligibility(order,nowMs);\n",
+   "    const order=await getOrder(req,id,tid);\n    const verdict=eligibility(order,nowMs,policy);\n"
+  ],
+  [
+   "    await api(req,\"POST\",`/databases/transactions/${tid}/operations`,{operations:[{\n      action:\"update\",databaseId:DB,collectionId:ORDERS,documentId:id,data:{status:\"frozen\",iceOrder:true}\n",
+   "    await api(req,\"POST\",`/databases/transactions/${tid}/operations`,{operations:[{\n      action:\"update\",databaseId:DB,collectionId:ORDERS,documentId:id,\n      data:verdict.action===\"CANCEL\"?{status:\"cancelled\",iceOrder:false}:{status:\"frozen\",iceOrder:true}\n"
+  ],
+  [
+   "    try { await api(req,\"PATCH\",`/databases/transactions/${tid}`,{commit:true,rollback:false},[200]); closed=true; }\n    catch(e){ if(e.status===409) return {frozen:false,reason:\"race_conflict\"}; throw e; }\n    return {frozen:true,reason:\"expired_unaccepted_app\"};\n",
+   "    try { await api(req,\"PATCH\",`/databases/transactions/${tid}`,{commit:true,rollback:false},[200]); closed=true; }\n    catch(e){ if(e.status===409) return {frozen:false,cancelled:false,reason:\"race_conflict\"}; throw e; }\n    const cancelled=verdict.action===\"CANCEL\";\n    return {frozen:!cancelled,cancelled,action:verdict.action,rule:verdict.rule,reason:verdict.reason};\n"
+  ]
+ ],
+ "expiry/scheduler.mjs": [
+  [
+   "import { deadlineMs, eligibility, customerGlobalDeadlineMs } from \"./expiry.mjs\";\nimport { scheduleWorker } from \"./runtime-v2.mjs\";\n",
+   "import { deadlineMs, eligibility, customerGlobalDeadlineMs } from \"./expiry.mjs\";\nimport { scheduleWorker, loadPolicy } from \"./runtime-v2.mjs\";\n"
+  ],
+  [
+   "  }\n  const dl=deadlineMs(o); if(!Number.isFinite(dl))return res.json({ok:true,skipped:\"BAD_DEADLINE\"});\n",
+   "  }\n  const policy=await loadPolicy(req,log);\n  const dl=deadlineMs(o,policy); if(!Number.isFinite(dl))return res.json({ok:true,skipped:\"BAD_DEADLINE\"});\n"
+  ],
+  [
+   "  // without rejecting a fresh order merely because it is younger than three minutes now.\n  const gate=eligibility(o,dl); if(!gate.eligible)return res.json({ok:true,skipped:gate.reason});\n",
+   "  // without rejecting a fresh order merely because it is younger than three minutes now.\n  const gate=eligibility(o,dl,policy); if(!gate.eligible)return res.json({ok:true,skipped:gate.reason});\n"
+  ]
+ ],
+ "expiry/worker.mjs": [
+  [
+   "import { deadlineMs, customerGlobalDeadlineMs } from \"./expiry.mjs\";\nimport { freezeAtomic, getOrder, releaseCustomerGlobalAtomic } from \"./runtime-v2.mjs\";\n",
+   "import { deadlineMs, customerGlobalDeadlineMs } from \"./expiry.mjs\";\nimport { freezeAtomic, getOrder, releaseCustomerGlobalAtomic, loadPolicy, scheduleWorker } from \"./runtime-v2.mjs\";\n"
+  ],
+  [
+   "    }\n    const o=await getOrder(req,id); const dl=deadlineMs(o); if(Number.isFinite(dl)){const rem=dl-Date.now(); if(rem>0 && rem<=65000)await sleep(rem);}\n    const out=await freezeAtomic(req,id,Date.now()); log?.(`AUTO_FROZEN_3M order=${id} frozen=${out.frozen} reason=${out.reason}`); return res.json({ok:true,orderId:id,...out});\n",
+   "    }\n    const policy=await loadPolicy(req,log);\n    const o=await getOrder(req,id); const dl=deadlineMs(o,policy);\n    if(Number.isFinite(dl)){\n      const rem=dl-Date.now();\n      // The Admin may have lengthened the time after this run was scheduled: run again at the new deadline.\n      if(rem>65000){const d=new Date(dl);d.setUTCSeconds(0,0);await scheduleWorker(req,id,d.toISOString());log?.(`AUTO_FROZEN_RESCHEDULE order=${id} at=${d.toISOString()}`);return res.json({ok:true,orderId:id,frozen:false,rescheduled:true});}\n      if(rem>0)await sleep(rem);\n    }\n    const out=await freezeAtomic(req,id,Date.now(),policy); log?.(`AUTO_FROZEN_3M order=${id} frozen=${out.frozen} cancelled=${out.cancelled===true} reason=${out.reason}`); return res.json({ok:true,orderId:id,...out});\n"
+  ]
+ ],
+ "expiry/watchdog.mjs": [
+  [
+   "// MINGALARPAR_UNACCEPTED_APP_AUTOFROZEN_3M_V1 watchdog\nimport { AUTO_FREEZE_MS, customerGlobalDeadlineMs, eligibility, policyEnabled, policyNotBeforeMs } from \"./expiry.mjs\";\nimport { freezeAtomic, listExpiredCandidates, listCustomerGlobalCandidates, releaseCustomerGlobalAtomic } from \"./runtime-v2.mjs\";\n",
+   "// MINGALARPAR_UNACCEPTED_APP_AUTOFROZEN_3M_V1 watchdog\nimport { customerGlobalDeadlineMs, eligibility, minimumExpiryMs, policyEnabled, policyNotBeforeMs } from \"./expiry.mjs\";\nimport { freezeAtomic, listExpiredCandidates, listCustomerGlobalCandidates, releaseCustomerGlobalAtomic, loadPolicy } from \"./runtime-v2.mjs\";\n"
+  ],
+  [
+   "  try{\n    const now=Date.now();const floor=policyNotBeforeMs();const cutoffMs=now-AUTO_FREEZE_MS;\n",
+   "  try{\n    const policy=await loadPolicy(req,log);\n    const now=Date.now();const floor=policyNotBeforeMs();const cutoffMs=now-minimumExpiryMs(policy);\n"
+  ],
+  [
+   "    if(cutoffMs<floor)return res.json({ok:true,policy:\"UNACCEPTED_APP_180000\",scanned:0,eligible:0,frozen:0,conflicts:0,...customerRecovery});\n    const cutoff=new Date(cutoffMs).toISOString();const notBefore=new Date(floor).toISOString();let cursor=\"\";let scanned=0,eligible=0,frozen=0,conflicts=0;\n",
+   "    if(cutoffMs<floor)return res.json({ok:true,policy:\"UNACCEPTED_APP_180000\",scanned:0,eligible:0,frozen:0,conflicts:0,...customerRecovery});\n    const cutoff=new Date(cutoffMs).toISOString();const notBefore=new Date(floor).toISOString();let cursor=\"\";let scanned=0,eligible=0,frozen=0,cancelled=0,conflicts=0;\n"
+  ],
+  [
+   "      for(const o of docs){\n        scanned++;const first=eligibility(o,now);if(!first.eligible)continue;eligible++;\n        const out=await freezeAtomic(req,String(o.$id),Date.now());if(out.frozen)frozen++;if(out.reason===\"race_conflict\")conflicts++;\n",
+   "      for(const o of docs){\n        scanned++;const first=eligibility(o,now,policy);if(!first.eligible)continue;eligible++;\n        const out=await freezeAtomic(req,String(o.$id),Date.now(),policy);if(out.frozen)frozen++;if(out.cancelled)cancelled++;if(out.reason===\"race_conflict\")conflicts++;\n"
+  ],
+  [
+   "    }\n    log?.(`AUTO_FROZEN_3M_WATCHDOG scanned=${scanned} eligible=${eligible} frozen=${frozen} conflicts=${conflicts}`);return res.json({ok:true,policy:\"UNACCEPTED_APP_180000\",scanned,eligible,frozen,conflicts,...customerRecovery});\n",
+   "    }\n    log?.(`AUTO_FROZEN_3M_WATCHDOG scanned=${scanned} eligible=${eligible} frozen=${frozen} cancelled=${cancelled} conflicts=${conflicts}`);return res.json({ok:true,policy:\"UNACCEPTED_APP_180000\",scanned,eligible,frozen,cancelled,conflicts,...customerRecovery});\n"
+  ]
+ ],
+ "business-ops/main.js": [
+  [
+   "export const testHooks = Object.freeze({\n",
+   "export const testHooks = Object.freeze({\n  getAutoFreezeSettings, updateAutoFreezeSettings,\n"
+  ],
+  [
+   "  return { distanceRelaySeconds, globalRelaySeconds };\n}\n\n",
+   "  return { distanceRelaySeconds, globalRelaySeconds };\n}\n\n// MINGALARPAR_AUTO_FREEZE_SETTINGS_V1: Admin/SuperAdmin adjust the unaccepted-order timeout.\n// Read by mingalarpar-order-expiry-v2 (same SystemCounters ids and encoding). Myanmar time.\nconst MP_AUTO_FREEZE_DEFAULT_DOC = \"mp-auto-freeze-default-v1\";\nconst MP_AUTO_FREEZE_RULE_DOCS = [1, 2, 3, 4].map(i => `mp-auto-freeze-rule-${i}-v1`);\nconst MP_AUTO_FREEZE_DEFAULT_MINUTES = 3;\nconst MP_AUTO_FREEZE_MIN = 1;\nconst MP_AUTO_FREEZE_MAX = 60;\nconst MP_AUTO_FREEZE_HM = /^([01]\\d|2[0-3]):[0-5]\\d$/;\n\nfunction mpAutoFreezeMinutes(value, label) {\n  const n = Number(value);\n  if (!Number.isInteger(n) || n < MP_AUTO_FREEZE_MIN || n > MP_AUTO_FREEZE_MAX)\n    throw new ClientError(`${label} must be ${MP_AUTO_FREEZE_MIN} to ${MP_AUTO_FREEZE_MAX} minutes`, 400, \"AUTO_FREEZE_SETTING_INVALID\");\n  return n;\n}\nfunction mpAutoFreezeRuleFromRow(row, index) {\n  const blank = { index, enabled: false, from: \"00:00\", to: \"05:00\", action: \"FREEZE\", minutes: MP_AUTO_FREEZE_DEFAULT_MINUTES };\n  const parts = text(row?.counterName).split(\"|\");\n  const minutes = Number(row?.count);\n  if (parts.length !== 5 || parts[0] !== \"AFR\" || !MP_AUTO_FREEZE_HM.test(parts[1]) || !MP_AUTO_FREEZE_HM.test(parts[2]) ||\n      parts[1] === parts[2] || ![\"FREEZE\", \"CANCEL\"].includes(parts[3]) ||\n      !Number.isInteger(minutes) || minutes < MP_AUTO_FREEZE_MIN || minutes > MP_AUTO_FREEZE_MAX) return blank;\n  return { index, enabled: parts[4] === \"1\", from: parts[1], to: parts[2], action: parts[3], minutes };\n}\nasync function getAutoFreezeSettings(api, actor) {\n  hasRole(actor, [\"superadmin\", \"admin\"]);\n  const fallback = await api.maybeGet(MP_RELAY_COUNTERS, MP_AUTO_FREEZE_DEFAULT_DOC);\n  const minutes = Number(fallback?.count);\n  const rules = [];\n  for (let i = 0; i < MP_AUTO_FREEZE_RULE_DOCS.length; i++)\n    rules.push(mpAutoFreezeRuleFromRow(await api.maybeGet(MP_RELAY_COUNTERS, MP_AUTO_FREEZE_RULE_DOCS[i]), i + 1));\n  return {\n    defaultMinutes: Number.isInteger(minutes) && minutes >= MP_AUTO_FREEZE_MIN && minutes <= MP_AUTO_FREEZE_MAX ? minutes : MP_AUTO_FREEZE_DEFAULT_MINUTES,\n    rules, minMinutes: MP_AUTO_FREEZE_MIN, maxMinutes: MP_AUTO_FREEZE_MAX, timeZone: \"Asia/Yangon\"\n  };\n}\nasync function updateAutoFreezeSettings(api, actor, body) {\n  hasRole(actor, [\"superadmin\", \"admin\"]);\n  const defaultMinutes = mpAutoFreezeMinutes(body.defaultMinutes, \"Default time\");\n  const input = Array.isArray(body.rules) ? body.rules : [];\n  if (input.length > MP_AUTO_FREEZE_RULE_DOCS.length) throw new ClientError(\"At most 4 time windows\", 400, \"AUTO_FREEZE_SETTING_INVALID\");\n  const rows = MP_AUTO_FREEZE_RULE_DOCS.map((documentId, i) => {\n    const r = input[i] && typeof input[i] === \"object\" ? input[i] : { enabled: false, from: \"00:00\", to: \"05:00\", action: \"FREEZE\", minutes: MP_AUTO_FREEZE_DEFAULT_MINUTES };\n    const from = text(r.from).trim(), to = text(r.to).trim(), action = text(r.action).trim().toUpperCase();\n    if (!MP_AUTO_FREEZE_HM.test(from) || !MP_AUTO_FREEZE_HM.test(to)) throw new ClientError(`Window ${i + 1}: time must be HH:MM`, 400, \"AUTO_FREEZE_SETTING_INVALID\");\n    if (from === to) throw new ClientError(`Window ${i + 1}: start and end must differ`, 400, \"AUTO_FREEZE_SETTING_INVALID\");\n    if (![\"FREEZE\", \"CANCEL\"].includes(action)) throw new ClientError(`Window ${i + 1}: action must be FREEZE or CANCEL`, 400, \"AUTO_FREEZE_SETTING_INVALID\");\n    const minutes = mpAutoFreezeMinutes(r.minutes, `Window ${i + 1}`);\n    return [documentId, `AFR|${from}|${to}|${action}|${r.enabled === true ? 1 : 0}`, minutes];\n  });\n  const transaction = await api.createTransaction();\n  const transactionId = transaction.$id;\n  try {\n    for (const [documentId, counterName, value] of [[MP_AUTO_FREEZE_DEFAULT_DOC, \"AUTO_FREEZE_DEFAULT_MINUTES\", defaultMinutes], ...rows]) {\n      const current = await api.maybeGet(MP_RELAY_COUNTERS, documentId);\n      if (current) await api.update(MP_RELAY_COUNTERS, documentId, { counterName, count: value }, transactionId);\n      else await api.create(MP_RELAY_COUNTERS, documentId, { counterName, count: value }, transactionId);\n    }\n    await api.commit(transactionId);\n  } catch (error) {\n    try { await api.rollback(transactionId); } catch {}\n    throw error;\n  }\n  return getAutoFreezeSettings(api, actor);\n}\n\n"
+  ],
+  [
+   "      return updateOrderRelaySettings(api, actor, body);\n",
+   "      return updateOrderRelaySettings(api, actor, body);\n    case \"AUTO_FREEZE_SETTINGS_GET\":\n      return getAutoFreezeSettings(api, actor);\n    case \"AUTO_FREEZE_SETTINGS_UPDATE\":\n      return updateAutoFreezeSettings(api, actor, body);\n"
+  ]
+ ]
+}

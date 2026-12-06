@@ -1,0 +1,12 @@
+package com.chris.mingalarpar.ui.screens.finance
+
+import androidx.compose.runtime.Composable
+import com.taxi.core.models.UserAccount
+
+@Composable
+fun AdminCashCreditScreen(
+    currentUserAccount: UserAccount?,
+    onBack: () -> Unit
+) {
+    CashCreditScreenV39(currentUserAccount = currentUserAccount, onBack = onBack)
+}

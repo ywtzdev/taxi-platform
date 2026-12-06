@@ -1,0 +1,311 @@
+{
+ "id": "RegistrationRequest",
+ "name": "RegistrationRequest",
+ "attributes": [
+  {
+   "key": "phone",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:48.324+00:00",
+   "$updatedAt": "2026-10-29T22:31:48.484+00:00",
+   "size": 50,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "passcode",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:48.529+00:00",
+   "$updatedAt": "2026-10-29T22:31:48.691+00:00",
+   "size": 255,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "name",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:48.762+00:00",
+   "$updatedAt": "2026-10-29T22:31:48.944+00:00",
+   "size": 255,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "licenseNo",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:49.001+00:00",
+   "$updatedAt": "2026-10-29T22:31:49.204+00:00",
+   "size": 100,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "carType",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:49.251+00:00",
+   "$updatedAt": "2026-10-29T22:31:49.413+00:00",
+   "size": 100,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "carNo",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:49.432+00:00",
+   "$updatedAt": "2026-10-29T22:31:49.610+00:00",
+   "size": 50,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "township",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:49.649+00:00",
+   "$updatedAt": "2026-10-29T22:31:49.813+00:00",
+   "size": 100,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "hasCng",
+   "description": "",
+   "type": "boolean",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:49.870+00:00",
+   "$updatedAt": "2026-10-29T22:31:50.041+00:00",
+   "default": null
+  },
+  {
+   "key": "status",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:50.096+00:00",
+   "$updatedAt": "2026-10-29T22:31:50.285+00:00",
+   "size": 50,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "selectedRole",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:50.279+00:00",
+   "$updatedAt": "2026-10-29T22:31:50.491+00:00",
+   "size": 50,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "initialWallet",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:50.482+00:00",
+   "$updatedAt": "2026-10-29T22:31:50.700+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  },
+  {
+   "key": "userId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:50.679+00:00",
+   "$updatedAt": "2026-10-29T22:31:50.904+00:00",
+   "size": 50,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "requestedAt",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:50.900+00:00",
+   "$updatedAt": "2026-10-29T22:31:51.111+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  },
+  {
+   "key": "reviewedAt",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:51.102+00:00",
+   "$updatedAt": "2026-10-29T22:31:51.309+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  },
+  {
+   "key": "reviewedBy",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:51.297+00:00",
+   "$updatedAt": "2026-10-29T22:31:51.521+00:00",
+   "size": 50,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "declineReason",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:51.466+00:00",
+   "$updatedAt": "2026-10-29T22:31:51.913+00:00",
+   "size": 1000,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "fcmToken",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:51.646+00:00",
+   "$updatedAt": "2026-10-29T22:31:52.098+00:00",
+   "size": 2048,
+   "default": "",
+   "encrypt": false
+  }
+ ],
+ "indexes": [
+  {
+   "$id": "34240_18_phone_unique",
+   "$createdAt": "2026-10-29T22:34:06.624+00:00",
+   "$updatedAt": "2026-10-29T22:34:06.740+00:00",
+   "key": "phone_unique",
+   "description": "",
+   "type": "unique",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "phone"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "ASC"
+   ]
+  },
+  {
+   "$id": "34240_18_status_index",
+   "$createdAt": "2026-10-29T22:34:06.820+00:00",
+   "$updatedAt": "2026-10-29T22:34:06.937+00:00",
+   "key": "status_index",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "status"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "ASC"
+   ]
+  },
+  {
+   "$id": "34240_18_idx_status_requested",
+   "$createdAt": "2026-10-29T22:34:07.020+00:00",
+   "$updatedAt": "2026-10-29T22:34:07.125+00:00",
+   "key": "idx_status_requested",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "status",
+    "requestedAt"
+   ],
+   "lengths": [
+    0,
+    0
+   ],
+   "orders": [
+    "ASC",
+    "DESC"
+   ]
+  }
+ ],
+ "documentSecurity": false,
+ "permissions": [
+  "read(\"any\")",
+  "create(\"any\")",
+  "update(\"any\")",
+  "delete(\"any\")"
+ ]
+}

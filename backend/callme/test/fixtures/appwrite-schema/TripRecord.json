@@ -1,0 +1,703 @@
+{
+ "id": "TripRecord",
+ "name": "TripRecord",
+ "attributes": [
+  {
+   "key": "customId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:25.809+00:00",
+   "$updatedAt": "2026-10-29T22:32:25.990+00:00",
+   "size": 100,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "driverPhone",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:26.147+00:00",
+   "$updatedAt": "2026-10-29T22:32:26.366+00:00",
+   "size": 50,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "driverName",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:26.394+00:00",
+   "$updatedAt": "2026-10-29T22:32:26.560+00:00",
+   "size": 255,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "driverId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:26.594+00:00",
+   "$updatedAt": "2026-10-29T22:32:26.761+00:00",
+   "size": 50,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "carNo",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:26.802+00:00",
+   "$updatedAt": "2026-10-29T22:32:26.963+00:00",
+   "size": 50,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "startPoint",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:27.037+00:00",
+   "$updatedAt": "2026-10-29T22:32:27.203+00:00",
+   "size": 1000,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "endPoint",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:27.255+00:00",
+   "$updatedAt": "2026-10-29T22:32:27.423+00:00",
+   "size": 1000,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "startLat",
+   "description": "",
+   "type": "double",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:27.433+00:00",
+   "$updatedAt": "2026-10-29T22:32:27.628+00:00",
+   "min": -1.7976931348623157e+308,
+   "max": 1.7976931348623157e+308,
+   "default": null
+  },
+  {
+   "key": "startLng",
+   "description": "",
+   "type": "double",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:27.631+00:00",
+   "$updatedAt": "2026-10-29T22:32:27.815+00:00",
+   "min": -1.7976931348623157e+308,
+   "max": 1.7976931348623157e+308,
+   "default": null
+  },
+  {
+   "key": "endLat",
+   "description": "",
+   "type": "double",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:27.792+00:00",
+   "$updatedAt": "2026-10-29T22:32:28.036+00:00",
+   "min": -1.7976931348623157e+308,
+   "max": 1.7976931348623157e+308,
+   "default": null
+  },
+  {
+   "key": "endLng",
+   "description": "",
+   "type": "double",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:28.010+00:00",
+   "$updatedAt": "2026-10-29T22:32:28.229+00:00",
+   "min": -1.7976931348623157e+308,
+   "max": 1.7976931348623157e+308,
+   "default": null
+  },
+  {
+   "key": "distance",
+   "description": "",
+   "type": "double",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:28.199+00:00",
+   "$updatedAt": "2026-10-29T22:32:28.427+00:00",
+   "min": -1.7976931348623157e+308,
+   "max": 1.7976931348623157e+308,
+   "default": null
+  },
+  {
+   "key": "cost",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:28.411+00:00",
+   "$updatedAt": "2026-10-29T22:32:28.628+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  },
+  {
+   "key": "date",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:28.616+00:00",
+   "$updatedAt": "2026-10-29T22:32:28.825+00:00",
+   "size": 100,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "timestamp",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:28.817+00:00",
+   "$updatedAt": "2026-10-29T22:32:29.035+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  },
+  {
+   "key": "startTime",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:29.014+00:00",
+   "$updatedAt": "2026-10-29T22:32:29.241+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  },
+  {
+   "key": "endTime",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:29.247+00:00",
+   "$updatedAt": "2026-10-29T22:32:29.418+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  },
+  {
+   "key": "waitingFare",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:29.444+00:00",
+   "$updatedAt": "2026-10-29T22:32:29.609+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  },
+  {
+   "key": "distanceFare",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:29.698+00:00",
+   "$updatedAt": "2026-10-29T22:32:29.872+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  },
+  {
+   "key": "isManualTrip",
+   "description": "",
+   "type": "boolean",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:29.909+00:00",
+   "$updatedAt": "2026-10-29T22:32:30.088+00:00",
+   "default": null
+  },
+  {
+   "key": "isDongOrder",
+   "description": "",
+   "type": "boolean",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:30.114+00:00",
+   "$updatedAt": "2026-10-29T22:32:30.325+00:00",
+   "default": null
+  },
+  {
+   "key": "dongPrice",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:30.338+00:00",
+   "$updatedAt": "2026-10-29T22:32:30.551+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  },
+  {
+   "key": "visibleOrderId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:30.608+00:00",
+   "$updatedAt": "2026-10-29T22:32:30.811+00:00",
+   "size": 50,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "demandFare",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:30.867+00:00",
+   "$updatedAt": "2026-10-29T22:32:31.060+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  },
+  {
+   "key": "locations",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:31.127+00:00",
+   "$updatedAt": "2026-10-29T22:32:31.302+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  },
+  {
+   "key": "minusStops",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:31.349+00:00",
+   "$updatedAt": "2026-10-29T22:32:31.539+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  },
+  {
+   "key": "minusDemandFare",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:31.601+00:00",
+   "$updatedAt": "2026-10-29T22:32:31.765+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  },
+  {
+   "key": "totalExtraChargesFare",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:31.825+00:00",
+   "$updatedAt": "2026-10-29T22:32:32.032+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  },
+  {
+   "key": "serviceFee",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:32.143+00:00",
+   "$updatedAt": "2026-10-29T22:32:32.361+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  },
+  {
+   "key": "customServiceFee",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:32.396+00:00",
+   "$updatedAt": "2026-10-29T22:32:32.789+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  },
+  {
+   "key": "appCommission",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:32.669+00:00",
+   "$updatedAt": "2026-10-29T22:32:32.996+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  },
+  {
+   "key": "isAdminOrder",
+   "description": "",
+   "type": "boolean",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:32.886+00:00",
+   "$updatedAt": "2026-10-29T22:32:33.223+00:00",
+   "default": null
+  },
+  {
+   "key": "adminOrderCommission",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:33.100+00:00",
+   "$updatedAt": "2026-10-29T22:32:33.441+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  },
+  {
+   "key": "domeFee",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:33.300+00:00",
+   "$updatedAt": "2026-10-29T22:32:33.640+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  },
+  {
+   "key": "routePath",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:33.499+00:00",
+   "$updatedAt": "2026-10-29T22:32:33.844+00:00",
+   "size": 1000000,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "extraChargesMap",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:33.702+00:00",
+   "$updatedAt": "2026-10-29T22:32:34.034+00:00",
+   "size": 100000,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "extraChargesRemovedMap",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:33.933+00:00",
+   "$updatedAt": "2026-10-29T22:32:34.241+00:00",
+   "size": 100000,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "orderDisplayIdV2",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:34.208+00:00",
+   "$updatedAt": "2026-10-29T22:32:34.429+00:00",
+   "size": 50,
+   "default": "",
+   "encrypt": false
+  },
+  {
+   "key": "orderIdSchemeVersion",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:34.508+00:00",
+   "$updatedAt": "2026-10-29T22:32:34.697+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": 0
+  },
+  {
+   "key": "pickupMapLink",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:34.769+00:00",
+   "$updatedAt": "2026-10-29T22:32:34.980+00:00",
+   "size": 1000,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "dropoffMapLink",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:35.001+00:00",
+   "$updatedAt": "2026-10-29T22:32:35.202+00:00",
+   "size": 1000,
+   "default": null,
+   "encrypt": false
+  }
+ ],
+ "indexes": [
+  {
+   "$id": "34240_22_idx_delta",
+   "$createdAt": "2026-10-29T22:34:12.237+00:00",
+   "$updatedAt": "2026-10-29T22:34:12.360+00:00",
+   "key": "idx_delta",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "timestamp"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "DESC"
+   ]
+  },
+  {
+   "$id": "34240_22_idx_driver_time",
+   "$createdAt": "2026-10-29T22:34:12.457+00:00",
+   "$updatedAt": "2026-10-29T22:34:12.586+00:00",
+   "key": "idx_driver_time",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "driverId",
+    "timestamp"
+   ],
+   "lengths": [
+    0,
+    0
+   ],
+   "orders": [
+    "ASC",
+    "DESC"
+   ]
+  },
+  {
+   "$id": "34240_22_idx_visible_id",
+   "$createdAt": "2026-10-29T22:34:12.671+00:00",
+   "$updatedAt": "2026-10-29T22:34:12.805+00:00",
+   "key": "idx_visible_id",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "visibleOrderId"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "ASC"
+   ]
+  },
+  {
+   "$id": "34240_22_idx_custom_id",
+   "$createdAt": "2026-10-29T22:34:12.883+00:00",
+   "$updatedAt": "2026-10-29T22:34:13.043+00:00",
+   "key": "idx_custom_id",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "customId"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "ASC"
+   ]
+  },
+  {
+   "$id": "34240_22_idx_sync_updated_at",
+   "$createdAt": "2026-10-29T22:34:13.114+00:00",
+   "$updatedAt": "2026-10-29T22:34:13.243+00:00",
+   "key": "idx_sync_updated_at",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "$updatedAt"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "DESC"
+   ]
+  },
+  {
+   "$id": "34240_22_idx_personal_phone_time_v1",
+   "$createdAt": "2026-11-02T11:21:52.899+00:00",
+   "$updatedAt": "2026-11-02T11:21:53.179+00:00",
+   "key": "idx_personal_phone_time_v1",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "driverPhone",
+    "timestamp"
+   ],
+   "lengths": [
+    0,
+    0
+   ],
+   "orders": [
+    "ASC",
+    "ASC"
+   ]
+  }
+ ],
+ "documentSecurity": false,
+ "permissions": [
+  "read(\"any\")",
+  "create(\"any\")",
+  "update(\"any\")",
+  "delete(\"any\")"
+ ]
+}

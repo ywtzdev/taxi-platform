@@ -1,0 +1,2 @@
+ALTER TABLE app."DispatchOffer" ADD COLUMN IF NOT EXISTS "customerAudioCompletedAt" bigint;
+UPDATE app._schema SET schema=jsonb_set(schema,'{attributes}',coalesce(schema->'attributes','[]'::jsonb)||jsonb_build_array(jsonb_build_object('key','customerAudioCompletedAt','type','integer','status','available','required',false,'array',false,'min',0,'max',9007199254740991,'default',null))) WHERE collection='DispatchOffer' AND NOT EXISTS(SELECT 1 FROM jsonb_array_elements(coalesce(schema->'attributes','[]'::jsonb)) a WHERE a->>'key'='customerAudioCompletedAt');

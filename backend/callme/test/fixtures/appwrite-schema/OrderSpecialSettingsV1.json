@@ -1,0 +1,37 @@
+{
+ "id": "OrderSpecialSettingsV1",
+ "name": "Order Special Settings V1",
+ "attributes": [
+  {
+   "key": "revision",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:33:42.471+00:00",
+   "$updatedAt": "2026-10-29T22:33:42.656+00:00",
+   "min": 0,
+   "max": 2147483647,
+   "default": 0
+  },
+  {
+   "key": "payloadJson",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:33:42.692+00:00",
+   "$updatedAt": "2026-10-29T22:33:42.857+00:00",
+   "size": 32768,
+   "default": "{\"sessions\":[],\"customerOfferTimeoutSeconds\":10}",
+   "encrypt": false
+  }
+ ],
+ "indexes": [],
+ "documentSecurity": true,
+ "permissions": []
+}

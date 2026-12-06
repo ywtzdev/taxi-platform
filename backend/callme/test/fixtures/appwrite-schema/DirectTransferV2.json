@@ -1,0 +1,216 @@
+{
+ "id": "DirectTransferV2",
+ "name": "DirectTransferV2",
+ "attributes": [
+  {
+   "key": "targetAccountId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:22.767+00:00",
+   "$updatedAt": "2026-10-29T22:31:22.953+00:00",
+   "size": 64,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "targetUserId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:22.990+00:00",
+   "$updatedAt": "2026-10-29T22:31:23.158+00:00",
+   "size": 32,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "targetName",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:23.205+00:00",
+   "$updatedAt": "2026-10-29T22:31:23.380+00:00",
+   "size": 255,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "targetPhone",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:23.410+00:00",
+   "$updatedAt": "2026-10-29T22:31:23.599+00:00",
+   "size": 32,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "amount",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:23.634+00:00",
+   "$updatedAt": "2026-10-29T22:31:23.814+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  },
+  {
+   "key": "direction",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:23.830+00:00",
+   "$updatedAt": "2026-10-29T22:31:24.017+00:00",
+   "size": 16,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "walletType",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:24.053+00:00",
+   "$updatedAt": "2026-10-29T22:31:24.231+00:00",
+   "size": 32,
+   "default": "DRIVER_WALLET",
+   "encrypt": false
+  },
+  {
+   "key": "processedByAccountId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:24.270+00:00",
+   "$updatedAt": "2026-10-29T22:31:24.421+00:00",
+   "size": 64,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "processedById",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:24.432+00:00",
+   "$updatedAt": "2026-10-29T22:31:24.617+00:00",
+   "size": 32,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "processedByName",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:24.636+00:00",
+   "$updatedAt": "2026-10-29T22:31:24.810+00:00",
+   "size": 255,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "timestamp",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:24.852+00:00",
+   "$updatedAt": "2026-10-29T22:31:25.027+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  },
+  {
+   "key": "operationKeyHash",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:25.098+00:00",
+   "$updatedAt": "2026-10-29T22:31:25.262+00:00",
+   "size": 128,
+   "default": null,
+   "encrypt": false
+  }
+ ],
+ "indexes": [
+  {
+   "$id": "34240_10_operation_unique",
+   "$createdAt": "2026-10-29T22:33:58.292+00:00",
+   "$updatedAt": "2026-10-29T22:33:58.405+00:00",
+   "key": "operation_unique",
+   "description": "",
+   "type": "unique",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "operationKeyHash"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "ASC"
+   ]
+  },
+  {
+   "$id": "34240_10_timestamp_idx",
+   "$createdAt": "2026-10-29T22:33:58.487+00:00",
+   "$updatedAt": "2026-10-29T22:33:58.593+00:00",
+   "key": "timestamp_idx",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "timestamp"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "DESC"
+   ]
+  }
+ ],
+ "documentSecurity": false,
+ "permissions": []
+}

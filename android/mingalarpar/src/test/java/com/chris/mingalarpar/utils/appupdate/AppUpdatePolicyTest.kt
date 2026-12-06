@@ -1,0 +1,137 @@
+package com.chris.mingalarpar.utils.appupdate
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import com.taxi.core.utils.appupdate.AppUpdatePolicy
+import com.taxi.core.utils.appupdate.AppUpdateSettings
+import com.taxi.core.utils.appupdate.UpdateEvaluation
+
+class AppUpdatePolicyTest {
+
+    @Test
+    fun outdatedVersionTriggersRequiredUpdateBeforeLogin() {
+        val settings = AppUpdateSettings(
+            latestVersionCode = 52,
+            latestVersionName = "1.8.1",
+            minimumSupportedVersionCode = 49,
+            apkUrl = "",
+            forceUpdate = false,
+            updatesEnabled = true,
+            maintenanceMode = false
+        )
+
+        val evaluation = AppUpdatePolicy.evaluate(settings, currentVersionCode = 49)
+        assertTrue(evaluation is UpdateEvaluation.Required)
+
+        val current = AppUpdatePolicy.evaluate(settings, currentVersionCode = 52)
+        assertTrue(current is UpdateEvaluation.UpToDate)
+    }
+
+    @Test
+    fun disabledUpdatesAndMaintenanceAreRespected() {
+        val disabled = AppUpdateSettings(latestVersionCode = 99, updatesEnabled = false)
+        assertTrue(AppUpdatePolicy.evaluate(disabled, 49) is UpdateEvaluation.UpToDate)
+
+        val maintenance = AppUpdateSettings(latestVersionCode = 99, updatesEnabled = true, maintenanceMode = true)
+        assertTrue(AppUpdatePolicy.evaluate(maintenance, 49) is UpdateEvaluation.Maintenance)
+    }
+
+    @Test
+    fun playStoreTargetsFallbackToMingalarparPackageWhenApkUrlIsBlank() {
+        val blankFallback = AppUpdatePolicy.resolvePlayStoreTargets(
+            configuredUrl = "",
+            packageName = "com.chris.mingalarpar"
+        )
+        assertEquals("market://details?id=com.chris.mingalarpar", blankFallback.marketUri)
+        assertEquals("https://play.google.com/store/apps/details?id=com.chris.mingalarpar", blankFallback.webUrl)
+
+        val configured = AppUpdatePolicy.resolvePlayStoreTargets(
+            configuredUrl = "https://play.google.com/store/apps/details?id=com.chris.mingalarpar",
+            packageName = "com.chris.mingalarpar"
+        )
+        assertEquals("market://details?id=com.chris.mingalarpar", configured.marketUri)
+        assertEquals("https://play.google.com/store/apps/details?id=com.chris.mingalarpar", configured.webUrl)
+
+        val attempts = AppUpdatePolicy.buildPlayStoreLaunchAttempts(
+            configuredUrl = "",
+            packageName = "com.chris.mingalarpar"
+        )
+        // Play installed: Play-only, HTTPS first (OEM ROMs hijack market://), never a generic intent.
+        assertEquals(2, attempts.size)
+        assertEquals("https://play.google.com/store/apps/details?id=com.chris.mingalarpar", attempts[0].uri)
+        assertEquals(AppUpdatePolicy.GOOGLE_PLAY_STORE_PACKAGE, attempts[0].targetPackage)
+        assertEquals("market://details?id=com.chris.mingalarpar", attempts[1].uri)
+        assertEquals(AppUpdatePolicy.GOOGLE_PLAY_STORE_PACKAGE, attempts[1].targetPackage)
+        assertTrue(attempts.all { it.targetPackage == AppUpdatePolicy.GOOGLE_PLAY_STORE_PACKAGE })
+
+        val noPlay = AppUpdatePolicy.buildPlayStoreLaunchAttempts(
+            configuredUrl = "",
+            packageName = "com.chris.mingalarpar",
+            playStoreInstalled = false
+        )
+        assertEquals(1, noPlay.size)
+        assertEquals("https://play.google.com/store/apps/details?id=com.chris.mingalarpar", noPlay[0].uri)
+        assertEquals(null, noPlay[0].targetPackage)
+    }
+
+    @Test
+    fun parsesPublicAppUpdateDocumentsJsonCleanly() {
+        val raw = """
+            {"total":1,"documents":[{"${'$'}id":"stable-release-settings","latestVersionCode":52,"latestVersionName":"1.8.1","minimumSupportedVersionCode":49,"apkUrl":"","forceUpdate":true,"releaseNotes":"Performance & Map updates","apkFileSize":"","apkChecksum":"","updateChannel":"stable","updatesEnabled":true,"maintenanceMode":false}]}
+        """.trimIndent()
+
+        val parsed = AppUpdatePolicy.parseSettingsFromDocumentsJson(raw, "stable")
+        assertNotNull(parsed)
+        assertEquals(52, parsed!!.latestVersionCode)
+        assertEquals("1.8.1", parsed.latestVersionName)
+        assertEquals("Performance & Map updates", parsed.releaseNotes)
+        assertTrue(parsed.updatesEnabled)
+    }
+
+    @Test
+    fun defersUpdateDialogDuringActiveManualOrTaxiTripAndAllowsWhenIdleOrLoggedOut() {
+        org.junit.Assert.assertFalse(
+            AppUpdatePolicy.shouldDeferBlockingPrompt(
+                isMeterTracking = false,
+                hasOpenTripReceipt = false,
+                hasActiveAssignedOrder = false
+            )
+        )
+        assertTrue(
+            AppUpdatePolicy.shouldDeferBlockingPrompt(
+                isMeterTracking = true,
+                hasOpenTripReceipt = false,
+                hasActiveAssignedOrder = false
+            )
+        )
+        assertTrue(
+            AppUpdatePolicy.shouldDeferBlockingPrompt(
+                isMeterTracking = false,
+                hasOpenTripReceipt = true,
+                hasActiveAssignedOrder = false
+            )
+        )
+        assertTrue(
+            AppUpdatePolicy.isActiveAssignedDriverOrder(
+                status = "accepted",
+                iceOrder = false,
+                acceptedByPhone = "09123456789",
+                acceptedById = "0005",
+                currentPhone = "09123456789",
+                currentUserId = "0005"
+            )
+        )
+        org.junit.Assert.assertFalse(
+            AppUpdatePolicy.isActiveAssignedDriverOrder(
+                status = "completed",
+                iceOrder = false,
+                acceptedByPhone = "09123456789",
+                acceptedById = "0005",
+                currentPhone = "09123456789",
+                currentUserId = "0005"
+            )
+        )
+    }
+}

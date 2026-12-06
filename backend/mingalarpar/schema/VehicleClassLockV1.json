@@ -1,0 +1,120 @@
+{
+  "$id": "VehicleClassLockV1",
+  "$createdAt": "2026-10-30T17:02:32.494+00:00",
+  "$updatedAt": "2026-10-30T17:02:32.494+00:00",
+  "$permissions": [],
+  "databaseId": "mingalarpartaxi",
+  "name": "Vehicle Class Lock V1",
+  "description": "",
+  "enabled": true,
+  "documentSecurity": false,
+  "attributes": [
+    {
+      "key": "userAccountId",
+      "description": "",
+      "type": "varchar",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T17:04:55.615+00:00",
+      "$updatedAt": "2026-10-30T17:04:55.799+00:00",
+      "size": 64,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "userId",
+      "description": "",
+      "type": "varchar",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T17:04:55.841+00:00",
+      "$updatedAt": "2026-10-30T17:04:56.067+00:00",
+      "size": 64,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "phone",
+      "description": "",
+      "type": "varchar",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T17:04:57.050+00:00",
+      "$updatedAt": "2026-10-30T17:04:57.255+00:00",
+      "size": 32,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "vehicleClass",
+      "description": "",
+      "type": "varchar",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T17:04:57.378+00:00",
+      "$updatedAt": "2026-10-30T17:04:57.561+00:00",
+      "size": 16,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "lockedAt",
+      "description": "",
+      "type": "varchar",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T17:04:57.566+00:00",
+      "$updatedAt": "2026-10-30T17:04:57.783+00:00",
+      "size": 64,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "source",
+      "description": "",
+      "type": "varchar",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T17:04:57.795+00:00",
+      "$updatedAt": "2026-10-30T17:04:57.955+00:00",
+      "size": 64,
+      "default": null,
+      "encrypt": false
+    }
+  ],
+  "indexes": [
+    {
+      "$id": "34272_34_idx_delete_phone_v1",
+      "$createdAt": "2026-10-30T17:04:59.784+00:00",
+      "$updatedAt": "2026-10-30T17:04:59.923+00:00",
+      "key": "idx_delete_phone_v1",
+      "description": "",
+      "type": "key",
+      "status": "available",
+      "error": "",
+      "attributes": [
+        "phone"
+      ],
+      "lengths": [
+        0
+      ],
+      "orders": [
+        "ASC"
+      ]
+    }
+  ],
+  "bytesMax": 65535,
+  "bytesUsed": 2289
+}

@@ -1,0 +1,187 @@
+{
+ "id": "RedeemCode",
+ "name": "RedeemCode",
+ "attributes": [
+  {
+   "key": "code",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:46.385+00:00",
+   "$updatedAt": "2026-10-29T22:31:46.548+00:00",
+   "size": 50,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "amount",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:46.568+00:00",
+   "$updatedAt": "2026-10-29T22:31:46.741+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  },
+  {
+   "key": "status",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:46.787+00:00",
+   "$updatedAt": "2026-10-29T22:31:46.963+00:00",
+   "size": 50,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "usedBy",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:46.997+00:00",
+   "$updatedAt": "2026-10-29T22:31:47.158+00:00",
+   "size": 50,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "createdBy",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:47.206+00:00",
+   "$updatedAt": "2026-10-29T22:31:47.379+00:00",
+   "size": 50,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "timestamp",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:47.394+00:00",
+   "$updatedAt": "2026-10-29T22:31:47.562+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  },
+  {
+   "key": "createdByName",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:47.597+00:00",
+   "$updatedAt": "2026-10-29T22:31:47.757+00:00",
+   "size": 255,
+   "default": "",
+   "encrypt": false
+  },
+  {
+   "key": "createdByAccountId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:47.798+00:00",
+   "$updatedAt": "2026-10-29T22:31:47.969+00:00",
+   "size": 64,
+   "default": "",
+   "encrypt": false
+  }
+ ],
+ "indexes": [
+  {
+   "$id": "34240_17_idx_code",
+   "$createdAt": "2026-10-29T22:34:05.417+00:00",
+   "$updatedAt": "2026-10-29T22:34:05.533+00:00",
+   "key": "idx_code",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "code"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "ASC"
+   ]
+  },
+  {
+   "$id": "34240_17_idx_status_time",
+   "$createdAt": "2026-10-29T22:34:05.736+00:00",
+   "$updatedAt": "2026-10-29T22:34:05.873+00:00",
+   "key": "idx_status_time",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "status",
+    "timestamp"
+   ],
+   "lengths": [
+    0,
+    0
+   ],
+   "orders": [
+    "ASC",
+    "DESC"
+   ]
+  },
+  {
+   "$id": "34240_17_idx_sync_updated_at",
+   "$createdAt": "2026-10-29T22:34:05.958+00:00",
+   "$updatedAt": "2026-10-29T22:34:06.099+00:00",
+   "key": "idx_sync_updated_at",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "$updatedAt"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "DESC"
+   ]
+  }
+ ],
+ "documentSecurity": false,
+ "permissions": [
+  "read(\"any\")",
+  "create(\"any\")",
+  "update(\"any\")",
+  "delete(\"any\")"
+ ]
+}

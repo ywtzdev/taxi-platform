@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Compatibility resource names retained for existing themes and launcher XML. -->
+    <color name="mp_white">#FFFFFF</color>
+
+    <!-- Approved semantic resources for native Android views and system chrome. -->
+    <color name="mp_navy">#081626</color>
+</resources>

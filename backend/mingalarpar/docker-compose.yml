@@ -1,0 +1,349 @@
+{
+  "name": "mingalarpar",
+  "services": {
+    "db": {
+      "image": "postgis/postgis:16-3.6@sha256:d07ce3f06f657b6516c7511412232e97174d7e9dcf4c9fe520109b682b44a201",
+      "restart": "unless-stopped",
+      "command": [
+        "postgres",
+        "-c",
+        "max_connections=70",
+        "-c",
+        "shared_buffers=1GB",
+        "-c",
+        "work_mem=8MB",
+        "-c",
+        "maintenance_work_mem=128MB",
+        "-c",
+        "jit=off",
+        "-c",
+        "log_lock_waits=on",
+        "-c",
+        "shared_preload_libraries=pg_stat_statements"
+      ],
+      "entrypoint": [
+        "docker-entrypoint.sh"
+      ],
+      "read_only": false,
+      "mem_limit": 3221225472,
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "pg_isready -U mingalarpar -d mingalarpar"
+        ],
+        "interval": "5000ms",
+        "retries": 20
+      },
+      "volumes": [
+        "mingalarpar_pgdata:/var/lib/postgresql/data:rw"
+      ],
+      "networks": [
+        "mingalarpar_database"
+      ],
+      "env_file": [
+        {
+          "path": "./.database.env",
+          "format": "raw"
+        }
+      ]
+    },
+    "api": {
+      "image": "mingalarpar-primary:20261115-jobs-65f1522e4def",
+      "restart": "unless-stopped",
+      "command": [
+        "node",
+        "src/server.js"
+      ],
+      "entrypoint": [
+        "docker-entrypoint.sh"
+      ],
+      "user": "node",
+      "working_dir": "/app",
+      "read_only": true,
+      "mem_limit": 1073741824,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "tmpfs": [
+        "/tmp:size=128m,mode=1777"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "node",
+          "-e",
+          "fetch(\"http://127.0.0.1:8080/healthz\").then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+        ],
+        "interval": "15000ms",
+        "retries": 3
+      },
+      "volumes": [
+        "mingalarpar_storage:/data/storage",
+        "/opt/mingalar-backend/secrets/firebase.json:/run/firebase.json:ro",
+        "/opt/mingalar-backend/secrets/console-password:/run/console/password.hash:ro"
+      ],
+      "networks": [
+        "mingalarpar_database",
+        "mingalarpar_egress",
+        "mingalarpar_ingress"
+      ],
+      "stop_grace_period": "30s",
+      "labels": {
+        "net.taxi.primary-only": "true",
+        "net.taxi.source-sha256": "fbf4f4d9a12ce5c0acdbd019216a642c8bcf2445b9ece250c048207ea3953343"
+      },
+      "env_file": [
+        {
+          "path": "./.app.env",
+          "format": "raw"
+        }
+      ]
+    },
+    "worker": {
+      "image": "mingalarpar-primary:20261115-jobs-65f1522e4def",
+      "restart": "unless-stopped",
+      "command": [
+        "node",
+        "src/worker.js"
+      ],
+      "entrypoint": [
+        "docker-entrypoint.sh"
+      ],
+      "user": "node",
+      "working_dir": "/app",
+      "read_only": true,
+      "mem_limit": 805306368,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "tmpfs": [
+        "/tmp:size=128m,mode=1777"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "node",
+          "scripts/worker-health.js"
+        ],
+        "interval": "15s",
+        "timeout": "5s",
+        "retries": 4,
+        "start_period": "15s"
+      },
+      "volumes": [
+        "mingalarpar_storage:/data/storage",
+        "/opt/mingalar-backend/secrets/firebase.json:/run/firebase.json:ro"
+      ],
+      "networks": [
+        "mingalarpar_database",
+        "mingalarpar_egress"
+      ],
+      "stop_grace_period": "45s",
+      "labels": {
+        "net.taxi.primary-only": "true",
+        "net.taxi.source-sha256": "fbf4f4d9a12ce5c0acdbd019216a642c8bcf2445b9ece250c048207ea3953343"
+      },
+      "env_file": [
+        {
+          "path": "./.worker.env",
+          "format": "raw"
+        }
+      ]
+    },
+    "realtime": {
+      "image": "mingalarpar-primary:20261115-jobs-65f1522e4def",
+      "restart": "unless-stopped",
+      "command": [
+        "node",
+        "src/realtime-server.js"
+      ],
+      "entrypoint": [
+        "docker-entrypoint.sh"
+      ],
+      "user": "node",
+      "working_dir": "/app",
+      "read_only": true,
+      "mem_limit": 536870912,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "tmpfs": [
+        "/tmp:size=128m,mode=1777"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "node",
+          "-e",
+          "fetch(\"http://127.0.0.1:8081/healthz\").then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+        ],
+        "interval": "15000ms",
+        "retries": 3
+      },
+      "volumes": [
+        "mingalarpar_storage:/data/storage",
+        "/opt/mingalar-backend/secrets/firebase.json:/run/firebase.json:ro"
+      ],
+      "networks": [
+        "mingalarpar_database",
+        "mingalarpar_egress",
+        "mingalarpar_ingress"
+      ],
+      "stop_grace_period": "30s",
+      "labels": {
+        "net.taxi.primary-only": "true",
+        "net.taxi.source-sha256": "fbf4f4d9a12ce5c0acdbd019216a642c8bcf2445b9ece250c048207ea3953343"
+      },
+      "env_file": [
+        {
+          "path": "./.realtime.env",
+          "format": "raw"
+        }
+      ]
+    },
+    "geo-relay": {
+      "image": "caddy:2.11.9@sha256:0c2243efcf437ab7f7a978f1027fcf0d4f9be8a75df27b1b3fbc5dbe0ffa8cf0",
+      "restart": "unless-stopped",
+      "command": [
+        "caddy",
+        "run",
+        "--config",
+        "/etc/caddy/Caddyfile",
+        "--adapter",
+        "caddyfile"
+      ],
+      "user": "1000:1000",
+      "working_dir": "/srv",
+      "read_only": true,
+      "mem_limit": 67108864,
+      "cpus": 0.1,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "tmpfs": [
+        "/tmp:size=16m,mode=1777"
+      ],
+      "volumes": [
+        "/opt/mingalar-backend/deploy/geo-relay.Caddyfile:/etc/caddy/Caddyfile:ro",
+        "/opt/mingalar-backend/secrets/geo:/run/geo:ro"
+      ],
+      "networks": [
+        "mingalarpar_egress",
+        "mingalarpar_ingress"
+      ]
+    },
+    "caddy": {
+      "image": "caddy:2.11.9@sha256:0c2243efcf437ab7f7a978f1027fcf0d4f9be8a75df27b1b3fbc5dbe0ffa8cf0",
+      "restart": "unless-stopped",
+      "command": [
+        "caddy",
+        "run",
+        "--config",
+        "/etc/caddy/Caddyfile",
+        "--adapter",
+        "caddyfile"
+      ],
+      "working_dir": "/srv",
+      "read_only": false,
+      "mem_limit": 268435456,
+      "ports": [
+        {
+          "target": 443,
+          "published": "443",
+          "host_ip": "0.0.0.0",
+          "protocol": "tcp"
+        },
+        {
+          "target": 443,
+          "published": "443",
+          "host_ip": "0.0.0.0",
+          "protocol": "udp"
+        },
+        {
+          "target": 80,
+          "published": "80",
+          "host_ip": "0.0.0.0",
+          "protocol": "tcp"
+        }
+      ],
+      "volumes": [
+        "/opt/mingalar-backend/deploy/Caddyfile:/etc/caddy/Caddyfile:ro",
+        "mingalarpar_caddy_data:/data:rw",
+        "mingalarpar_caddy_config:/config:rw"
+      ],
+      "networks": [
+        "mingalarpar_egress",
+        "mingalarpar_ingress"
+      ]
+    },
+    "migrate": {
+      "image": "mingalarpar-primary:20261115-jobs-65f1522e4def",
+      "profiles": [
+        "tools"
+      ],
+      "command": [
+        "node",
+        "scripts/migrate.js"
+      ],
+      "networks": [
+        "mingalarpar_database",
+        "mingalarpar_egress",
+        "mingalarpar_ingress"
+      ],
+      "read_only": true,
+      "tmpfs": [
+        "/tmp:size=64m"
+      ],
+      "env_file": [
+        {
+          "path": "./.migration.env",
+          "format": "raw"
+        }
+      ]
+    }
+  },
+  "networks": {
+    "mingalarpar_database": {
+      "external": true,
+      "name": "mingalarpar_database"
+    },
+    "mingalarpar_egress": {
+      "external": true,
+      "name": "mingalarpar_egress"
+    },
+    "mingalarpar_ingress": {
+      "external": true,
+      "name": "mingalarpar_ingress"
+    }
+  },
+  "volumes": {
+    "mingalarpar_pgdata": {
+      "external": true,
+      "name": "mingalarpar_pgdata"
+    },
+    "mingalarpar_storage": {
+      "external": true,
+      "name": "mingalarpar_storage"
+    },
+    "mingalarpar_caddy_data": {
+      "external": true,
+      "name": "mingalarpar_caddy_data"
+    },
+    "mingalarpar_caddy_config": {
+      "external": true,
+      "name": "mingalarpar_caddy_config"
+    }
+  }
+}

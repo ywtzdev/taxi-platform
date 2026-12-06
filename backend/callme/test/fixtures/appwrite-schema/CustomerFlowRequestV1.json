@@ -1,0 +1,208 @@
+{
+ "id": "CustomerFlowRequestV1",
+ "name": "CustomerFlowRequestV1",
+ "attributes": [
+  {
+   "key": "kind",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:33:45.419+00:00",
+   "$updatedAt": "2026-10-29T22:33:45.649+00:00",
+   "size": 24,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "ownerAccountId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:33:45.666+00:00",
+   "$updatedAt": "2026-10-29T22:33:45.850+00:00",
+   "size": 64,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "ownerUserId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:33:45.896+00:00",
+   "$updatedAt": "2026-10-29T22:33:46.069+00:00",
+   "size": 64,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "orderId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:33:46.101+00:00",
+   "$updatedAt": "2026-10-29T22:33:46.268+00:00",
+   "size": 128,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "assignedDriverId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:33:46.310+00:00",
+   "$updatedAt": "2026-10-29T22:33:46.498+00:00",
+   "size": 64,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "state",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:33:46.616+00:00",
+   "$updatedAt": "2026-10-29T22:33:46.780+00:00",
+   "size": 24,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "payload",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:33:46.801+00:00",
+   "$updatedAt": "2026-10-29T22:33:46.983+00:00",
+   "size": 20000,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "createdAt",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:33:47.017+00:00",
+   "$updatedAt": "2026-10-29T22:33:47.179+00:00",
+   "min": 0,
+   "max": 9007199254740991,
+   "default": null
+  },
+  {
+   "key": "decidedAt",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:33:47.252+00:00",
+   "$updatedAt": "2026-10-29T22:33:47.427+00:00",
+   "min": 0,
+   "max": 9007199254740991,
+   "default": null
+  }
+ ],
+ "indexes": [
+  {
+   "$id": "34240_39_flow_owner_pending",
+   "$createdAt": "2026-10-29T22:34:29.332+00:00",
+   "$updatedAt": "2026-10-29T22:34:29.445+00:00",
+   "key": "flow_owner_pending",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "kind",
+    "state",
+    "ownerAccountId"
+   ],
+   "lengths": [
+    0,
+    0,
+    0
+   ],
+   "orders": [
+    "ASC",
+    "ASC",
+    "ASC"
+   ]
+  },
+  {
+   "$id": "34240_39_flow_driver_pending",
+   "$createdAt": "2026-10-29T22:34:29.511+00:00",
+   "$updatedAt": "2026-10-29T22:34:29.616+00:00",
+   "key": "flow_driver_pending",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "kind",
+    "state",
+    "assignedDriverId"
+   ],
+   "lengths": [
+    0,
+    0,
+    0
+   ],
+   "orders": [
+    "ASC",
+    "ASC",
+    "ASC"
+   ]
+  },
+  {
+   "$id": "34240_39_flow_staff_pending",
+   "$createdAt": "2026-10-29T22:34:29.735+00:00",
+   "$updatedAt": "2026-10-29T22:34:29.840+00:00",
+   "key": "flow_staff_pending",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "kind",
+    "state"
+   ],
+   "lengths": [
+    0,
+    0
+   ],
+   "orders": [
+    "ASC",
+    "ASC"
+   ]
+  }
+ ],
+ "documentSecurity": false,
+ "permissions": []
+}

@@ -1,0 +1,71 @@
+{
+ "id": "OrderIdV2Counter",
+ "name": "OrderIdV2Counter",
+ "attributes": [
+  {
+   "key": "counterKey",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:37.515+00:00",
+   "$updatedAt": "2026-10-29T22:31:37.697+00:00",
+   "size": 64,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "count",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:37.826+00:00",
+   "$updatedAt": "2026-10-29T22:31:38.257+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": 0
+  },
+  {
+   "key": "updatedAt",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:38.080+00:00",
+   "$updatedAt": "2026-10-29T22:31:38.648+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": 0
+  }
+ ],
+ "indexes": [
+  {
+   "$id": "34240_14_counter_key_unique",
+   "$createdAt": "2026-10-29T22:34:02.340+00:00",
+   "$updatedAt": "2026-10-29T22:34:02.538+00:00",
+   "key": "counter_key_unique",
+   "description": "",
+   "type": "unique",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "counterKey"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "ASC"
+   ]
+  }
+ ],
+ "documentSecurity": false,
+ "permissions": []
+}

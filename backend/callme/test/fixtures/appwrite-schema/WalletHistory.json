@@ -1,0 +1,189 @@
+{
+ "id": "WalletHistory",
+ "name": "WalletHistory",
+ "attributes": [
+  {
+   "key": "userId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:39.074+00:00",
+   "$updatedAt": "2026-10-29T22:32:39.351+00:00",
+   "size": 100,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "amount",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:39.396+00:00",
+   "$updatedAt": "2026-10-29T22:32:39.552+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  },
+  {
+   "key": "type",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:39.742+00:00",
+   "$updatedAt": "2026-10-29T22:32:39.940+00:00",
+   "size": 100,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "description",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:39.959+00:00",
+   "$updatedAt": "2026-10-29T22:32:40.110+00:00",
+   "size": 1000,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "timestamp",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:40.143+00:00",
+   "$updatedAt": "2026-10-29T22:32:40.326+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  }
+ ],
+ "indexes": [
+  {
+   "$id": "34240_24_idx_delta",
+   "$createdAt": "2026-10-29T22:34:15.136+00:00",
+   "$updatedAt": "2026-10-29T22:34:15.247+00:00",
+   "key": "idx_delta",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "timestamp"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "DESC"
+   ]
+  },
+  {
+   "$id": "34240_24_idx_user_time",
+   "$createdAt": "2026-10-29T22:34:15.325+00:00",
+   "$updatedAt": "2026-10-29T22:34:15.428+00:00",
+   "key": "idx_user_time",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "userId",
+    "timestamp"
+   ],
+   "lengths": [
+    0,
+    0
+   ],
+   "orders": [
+    "ASC",
+    "DESC"
+   ]
+  },
+  {
+   "$id": "34240_24_idx_type_time",
+   "$createdAt": "2026-10-29T22:34:15.546+00:00",
+   "$updatedAt": "2026-10-29T22:34:15.644+00:00",
+   "key": "idx_type_time",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "type",
+    "timestamp"
+   ],
+   "lengths": [
+    0,
+    0
+   ],
+   "orders": [
+    "ASC",
+    "DESC"
+   ]
+  },
+  {
+   "$id": "34240_24_idx_sync_updated_at",
+   "$createdAt": "2026-10-29T22:34:15.708+00:00",
+   "$updatedAt": "2026-10-29T22:34:15.809+00:00",
+   "key": "idx_sync_updated_at",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "$updatedAt"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "DESC"
+   ]
+  },
+  {
+   "$id": "34240_24_idx_sync_type_updated_at",
+   "$createdAt": "2026-10-29T22:34:15.880+00:00",
+   "$updatedAt": "2026-10-29T22:34:15.983+00:00",
+   "key": "idx_sync_type_updated_at",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "type",
+    "$updatedAt"
+   ],
+   "lengths": [
+    0,
+    0
+   ],
+   "orders": [
+    "ASC",
+    "ASC"
+   ]
+  }
+ ],
+ "documentSecurity": false,
+ "permissions": [
+  "read(\"any\")",
+  "create(\"any\")",
+  "update(\"any\")",
+  "delete(\"any\")"
+ ]
+}

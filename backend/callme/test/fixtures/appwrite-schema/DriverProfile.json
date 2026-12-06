@@ -1,0 +1,158 @@
+{
+ "id": "DriverProfile",
+ "name": "DriverProfile",
+ "attributes": [
+  {
+   "key": "phone",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:25.708+00:00",
+   "$updatedAt": "2026-10-29T22:31:25.882+00:00",
+   "size": 50,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "name",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:25.946+00:00",
+   "$updatedAt": "2026-10-29T22:31:26.126+00:00",
+   "size": 255,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "licenseNo",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:26.184+00:00",
+   "$updatedAt": "2026-10-29T22:31:26.382+00:00",
+   "size": 100,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "carType",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:26.406+00:00",
+   "$updatedAt": "2026-10-29T22:31:26.578+00:00",
+   "size": 100,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "carNo",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:26.581+00:00",
+   "$updatedAt": "2026-10-29T22:31:26.785+00:00",
+   "size": 50,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "township",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:26.791+00:00",
+   "$updatedAt": "2026-10-29T22:31:27.007+00:00",
+   "size": 100,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "profilePicBase64",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:26.980+00:00",
+   "$updatedAt": "2026-10-29T22:31:27.227+00:00",
+   "size": 1000000,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "profileImageUrl",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:27.184+00:00",
+   "$updatedAt": "2026-10-29T22:31:27.432+00:00",
+   "size": 2000,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "hasCng",
+   "description": "",
+   "type": "boolean",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:27.365+00:00",
+   "$updatedAt": "2026-10-29T22:31:27.634+00:00",
+   "default": null
+  }
+ ],
+ "indexes": [
+  {
+   "$id": "34240_11_idx_phone",
+   "$createdAt": "2026-10-29T22:33:59.131+00:00",
+   "$updatedAt": "2026-10-29T22:33:59.239+00:00",
+   "key": "idx_phone",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "phone"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "ASC"
+   ]
+  }
+ ],
+ "documentSecurity": false,
+ "permissions": [
+  "read(\"any\")",
+  "create(\"any\")",
+  "update(\"any\")",
+  "delete(\"any\")"
+ ]
+}

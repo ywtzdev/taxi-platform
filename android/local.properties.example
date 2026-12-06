@@ -1,0 +1,4 @@
+# Copy to local.properties (git-ignored) and fill in your local SDK path and per-brand Maps keys.
+sdk.dir=/path/to/Android/Sdk
+CALLME_MAPS_API_KEY=REPLACE_WITH_CALLME_MAPS_API_KEY
+MINGALARPAR_MAPS_API_KEY=REPLACE_WITH_MINGALARPAR_MAPS_API_KEY

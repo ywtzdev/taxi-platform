@@ -1,0 +1,72 @@
+{
+  "$id": "DispatchRuntimeConfig",
+  "$createdAt": "2026-10-30T17:02:32.211+00:00",
+  "$updatedAt": "2026-10-30T17:02:32.211+00:00",
+  "$permissions": [],
+  "databaseId": "mingalarpartaxi",
+  "name": "Dispatch Runtime Config",
+  "description": "",
+  "enabled": true,
+  "documentSecurity": false,
+  "attributes": [
+    {
+      "key": "distanceWaveSeconds",
+      "description": "",
+      "type": "integer",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T17:04:51.476+00:00",
+      "$updatedAt": "2026-10-30T17:04:51.701+00:00",
+      "min": 1,
+      "max": 30,
+      "default": null
+    },
+    {
+      "key": "globalStaffSeconds",
+      "description": "",
+      "type": "integer",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T17:04:51.746+00:00",
+      "$updatedAt": "2026-10-30T17:04:52.001+00:00",
+      "min": 1,
+      "max": 120,
+      "default": null
+    },
+    {
+      "key": "updatedAt",
+      "description": "",
+      "type": "bigint",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T17:04:52.001+00:00",
+      "$updatedAt": "2026-10-30T17:04:52.197+00:00",
+      "min": 0,
+      "max": 9223372036854775807,
+      "default": null
+    },
+    {
+      "key": "updatedBy",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T17:04:52.210+00:00",
+      "$updatedAt": "2026-10-30T17:04:52.422+00:00",
+      "size": 64,
+      "default": null,
+      "encrypt": false
+    }
+  ],
+  "indexes": [],
+  "bytesMax": 65535,
+  "bytesUsed": 1340
+}

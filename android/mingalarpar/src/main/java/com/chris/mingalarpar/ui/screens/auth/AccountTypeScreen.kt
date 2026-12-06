@@ -1,0 +1,114 @@
+package com.chris.mingalarpar.ui.screens.auth
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.DirectionsCar
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.chris.mingalarpar.R
+
+private val AccountBlack = Color(0xFF981414)
+private val AccountMilk = Color(0xFFFFFFFF)
+private val AccountLine = Color(0xFFF2C14E)
+
+@Composable
+fun AccountTypeScreen(
+    onCustomer: () -> Unit,
+    onDriver: () -> Unit,
+    onBack: () -> Unit
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(AccountBlack)
+            .statusBarsPadding()
+            .navigationBarsPadding()
+    ) {
+        IconButton(
+            onClick = onBack,
+            modifier = Modifier.align(Alignment.TopStart).padding(start = 12.dp, top = 8.dp)
+        ) {
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back", tint = AccountMilk)
+        }
+
+        Column(
+            modifier = Modifier
+                .align(Alignment.Center)
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 28.dp, vertical = 28.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Image(painterResource(R.drawable.mingalar_customer_emblem), "Mingalar Par Taxi logo",
+                modifier = Modifier.size(112.dp), contentScale = ContentScale.Fit)
+            Spacer(Modifier.height(20.dp))
+            Text(
+                "MINGALAR PAR TAXI",
+                color = AccountMilk,
+                fontSize = 27.sp,
+                fontWeight = FontWeight.Black,
+                letterSpacing = 1.7.sp
+            )
+            Spacer(Modifier.height(30.dp))
+            Text("Get Started", color = AccountMilk, fontSize = 30.sp, fontWeight = FontWeight.Black)
+            Spacer(Modifier.height(24.dp))
+
+            Button(
+                onClick = onCustomer,
+                modifier = Modifier.fillMaxWidth().height(68.dp),
+                shape = RoundedCornerShape(20.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = AccountMilk,
+                    contentColor = AccountBlack
+                )
+            ) {
+                Icon(Icons.Default.Person, null, modifier = Modifier.size(25.dp))
+                Spacer(Modifier.width(12.dp))
+                Text("Customer", fontSize = 20.sp, fontWeight = FontWeight.Black)
+            }
+
+            Spacer(Modifier.height(14.dp))
+
+            OutlinedButton(
+                onClick = onDriver,
+                modifier = Modifier.fillMaxWidth().height(68.dp),
+                shape = RoundedCornerShape(20.dp),
+                border = androidx.compose.foundation.BorderStroke(
+                    1.4.dp,
+                    AccountMilk.copy(alpha = 0.72f)
+                ),
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = AccountMilk)
+            ) {
+                Icon(Icons.Default.DirectionsCar, null, modifier = Modifier.size(25.dp))
+                Spacer(Modifier.width(12.dp))
+                Text("Driver", fontSize = 20.sp, fontWeight = FontWeight.Black)
+            }
+
+            Spacer(Modifier.height(14.dp))
+            WelcomeContactUsSection(onDarkBrand = true)
+
+            Spacer(Modifier.height(20.dp))
+            Box(
+                Modifier.width(44.dp).height(3.dp)
+                    .clip(RoundedCornerShape(100))
+                    .background(AccountLine)
+            )
+        }
+    }
+}

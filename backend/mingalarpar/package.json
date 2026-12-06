@@ -1,0 +1,29 @@
+{
+  "name": "mingalarpar-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "migrate": "node scripts/migrate.js",
+    "api": "node src/server.js",
+    "worker": "node src/worker.js",
+    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "bootstrap": "node scripts/bootstrap.js",
+    "realtime": "node src/realtime-server.js"
+  },
+  "dependencies": {
+    "@fastify/websocket": "^11.3.6",
+    "@node-rs/argon2": "^2.2.2",
+    "@node-rs/argon2-linux-x64-gnu": "2.2.2",
+    "fastify": "^5.12.8",
+    "pg": "^8.23.1",
+    "node-appwrite": "27.1.0",
+    "firebase-admin": "14.5.0"
+  },
+  "devDependencies": {
+    "ws": "^8.22.1"
+  }
+}

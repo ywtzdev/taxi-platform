@@ -1,0 +1,200 @@
+{
+  "$id": "ActiveDriverLocation",
+  "$createdAt": "2026-10-30T15:33:47.404+00:00",
+  "$updatedAt": "2026-10-30T15:33:47.404+00:00",
+  "$permissions": [
+    "read(\"any\")",
+    "create(\"any\")",
+    "update(\"any\")",
+    "delete(\"any\")"
+  ],
+  "databaseId": "mingalarpartaxi",
+  "name": "ActiveDriverLocation",
+  "description": "",
+  "enabled": true,
+  "documentSecurity": false,
+  "attributes": [
+    {
+      "key": "phone",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T15:33:47.803+00:00",
+      "$updatedAt": "2026-10-30T15:33:49.911+00:00",
+      "size": 50,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "lastUpdated",
+      "description": "",
+      "type": "bigint",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T15:33:48.914+00:00",
+      "$updatedAt": "2026-10-30T15:33:50.067+00:00",
+      "min": -9223372036854775808,
+      "max": 9223372036854775807,
+      "default": null
+    },
+    {
+      "key": "isTracking",
+      "description": "",
+      "type": "boolean",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:33:50.123+00:00",
+      "$updatedAt": "2026-10-30T15:33:50.356+00:00",
+      "default": null
+    },
+    {
+      "key": "role",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:33:50.302+00:00",
+      "$updatedAt": "2026-10-30T15:33:50.535+00:00",
+      "size": 50,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "lat",
+      "description": "",
+      "type": "double",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:55:30.952+00:00",
+      "$updatedAt": "2026-10-30T15:55:31.159+00:00",
+      "min": -1.7976931348623157e+308,
+      "max": 1.7976931348623157e+308,
+      "default": null
+    },
+    {
+      "key": "lng",
+      "description": "",
+      "type": "double",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:55:31.061+00:00",
+      "$updatedAt": "2026-10-30T15:55:31.343+00:00",
+      "min": -1.7976931348623157e+308,
+      "max": 1.7976931348623157e+308,
+      "default": null
+    },
+    {
+      "key": "bearing",
+      "description": "",
+      "type": "double",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:55:31.191+00:00",
+      "$updatedAt": "2026-10-30T15:55:31.537+00:00",
+      "min": -1.7976931348623157e+308,
+      "max": 1.7976931348623157e+308,
+      "default": null
+    }
+  ],
+  "indexes": [
+    {
+      "$id": "34272_1_idx_delta",
+      "$createdAt": "2026-10-30T15:33:52.966+00:00",
+      "$updatedAt": "2026-10-30T15:33:53.083+00:00",
+      "key": "idx_delta",
+      "description": "",
+      "type": "key",
+      "status": "available",
+      "error": "",
+      "attributes": [
+        "lastUpdated"
+      ],
+      "lengths": [
+        0
+      ],
+      "orders": [
+        "DESC"
+      ]
+    },
+    {
+      "$id": "34272_1_idx_phone",
+      "$createdAt": "2026-10-30T15:33:53.121+00:00",
+      "$updatedAt": "2026-10-30T15:33:53.231+00:00",
+      "key": "idx_phone",
+      "description": "",
+      "type": "key",
+      "status": "available",
+      "error": "",
+      "attributes": [
+        "phone"
+      ],
+      "lengths": [
+        0
+      ],
+      "orders": [
+        "ASC"
+      ]
+    },
+    {
+      "$id": "34272_1_idx_tracking_time",
+      "$createdAt": "2026-10-30T15:33:53.353+00:00",
+      "$updatedAt": "2026-10-30T15:33:53.460+00:00",
+      "key": "idx_tracking_time",
+      "description": "",
+      "type": "key",
+      "status": "available",
+      "error": "",
+      "attributes": [
+        "isTracking",
+        "lastUpdated"
+      ],
+      "lengths": [
+        0,
+        0
+      ],
+      "orders": [
+        "ASC",
+        "DESC"
+      ]
+    },
+    {
+      "$id": "34272_1_customerPhoneFresh",
+      "$createdAt": "2026-10-30T15:33:53.564+00:00",
+      "$updatedAt": "2026-10-30T15:33:53.660+00:00",
+      "key": "customerPhoneFresh",
+      "description": "",
+      "type": "key",
+      "status": "available",
+      "error": "",
+      "attributes": [
+        "phone",
+        "lastUpdated"
+      ],
+      "lengths": [
+        0,
+        0
+      ],
+      "orders": [
+        "ASC",
+        "DESC"
+      ]
+    }
+  ],
+  "bytesMax": 65535,
+  "bytesUsed": 1502
+}

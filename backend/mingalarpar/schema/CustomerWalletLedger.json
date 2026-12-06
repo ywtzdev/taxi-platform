@@ -1,0 +1,137 @@
+{
+  "$id": "CustomerWalletLedger",
+  "$createdAt": "2026-10-30T17:02:31.878+00:00",
+  "$updatedAt": "2026-10-30T17:02:31.878+00:00",
+  "$permissions": [],
+  "databaseId": "mingalarpartaxi",
+  "name": "Customer Wallet Ledger",
+  "description": "",
+  "enabled": true,
+  "documentSecurity": false,
+  "attributes": [
+    {
+      "key": "userId",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T17:04:43.553+00:00",
+      "$updatedAt": "2026-10-30T17:04:43.716+00:00",
+      "size": 50,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "amount",
+      "description": "",
+      "type": "bigint",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T17:04:44.776+00:00",
+      "$updatedAt": "2026-10-30T17:04:44.959+00:00",
+      "min": -9223372036854775808,
+      "max": 9223372036854775807,
+      "default": null
+    },
+    {
+      "key": "type",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T17:04:45.133+00:00",
+      "$updatedAt": "2026-10-30T17:04:45.304+00:00",
+      "size": 50,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "referenceId",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T17:04:45.337+00:00",
+      "$updatedAt": "2026-10-30T17:04:45.527+00:00",
+      "size": 128,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "balanceAfter",
+      "description": "",
+      "type": "bigint",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T17:04:45.541+00:00",
+      "$updatedAt": "2026-10-30T17:04:45.706+00:00",
+      "min": 0,
+      "max": 9223372036854775807,
+      "default": null
+    },
+    {
+      "key": "timestamp",
+      "description": "",
+      "type": "bigint",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T17:04:46.696+00:00",
+      "$updatedAt": "2026-10-30T17:04:46.854+00:00",
+      "min": 0,
+      "max": 9223372036854775807,
+      "default": null
+    },
+    {
+      "key": "description",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T17:04:47.074+00:00",
+      "$updatedAt": "2026-10-30T17:04:47.266+00:00",
+      "size": 500,
+      "default": "",
+      "encrypt": false
+    }
+  ],
+  "indexes": [
+    {
+      "$id": "34272_32_cj1_d0fbcce211a790430b6eb67f",
+      "$createdAt": "2026-10-30T17:04:50.278+00:00",
+      "$updatedAt": "2026-10-30T17:04:50.377+00:00",
+      "key": "cj1_d0fbcce211a790430b6eb67f",
+      "description": "",
+      "type": "key",
+      "status": "available",
+      "error": "",
+      "attributes": [
+        "userId",
+        "timestamp"
+      ],
+      "lengths": [
+        0,
+        0
+      ],
+      "orders": [
+        "ASC",
+        "DESC"
+      ]
+    }
+  ],
+  "bytesMax": 65535,
+  "bytesUsed": 4008
+}

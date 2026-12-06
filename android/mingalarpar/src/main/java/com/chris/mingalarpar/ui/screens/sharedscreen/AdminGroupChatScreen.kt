@@ -1,0 +1,248 @@
+package com.chris.mingalarpar.ui.screens.chat
+
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+
+import android.widget.Toast
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import com.chris.mingalarpar.feature.chat.*
+import com.chris.mingalarpar.utils.SessionEventGate
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import coil.compose.AsyncImage
+import com.chris.mingalarpar.ui.components.audio.AudioPlayerRow
+import com.taxi.core.ui.components.chat.LinkifiedText
+import com.chris.mingalarpar.ui.components.chat.ChatInputArea
+import com.chris.mingalarpar.ui.components.media.Base64ImageLoadState
+import com.chris.mingalarpar.ui.components.media.rememberBase64ImageBitmap
+import com.chris.mingalarpar.ui.components.media.rememberBase64ImageState
+import com.chris.mingalarpar.ui.theme.BackgroundColor
+import com.chris.mingalarpar.ui.theme.PrimaryColor
+import com.chris.mingalarpar.ui.theme.SecondaryColor
+import com.chris.mingalarpar.ui.theme.TextPrimary
+import com.chris.mingalarpar.utils.AppwriteClient
+import io.appwrite.ID
+import io.appwrite.models.InputFile
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.io.FileOutputStream
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.UUID
+import com.taxi.core.feature.chat.ChatTimelinePolicy
+import com.taxi.core.feature.chat.ObserveChatViewport
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AdminGroupChatScreen(currentPhone: String, currentUserId: String, currentUserName: String, currentUserRole: String, onBack: () -> Unit) {
+    val listState = rememberLazyListState()
+    val context = LocalContext.current
+    val clipboardManager = remember(context) { context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager }
+    val timeFormat = remember { SimpleDateFormat("hh:mm a", Locale.getDefault()) }
+    val epoch by SessionEventGate.sessionEpoch.collectAsState()
+    val receivedState by remember("global", epoch) { ChatStreams.watch("admin_group_chat", "global", details = true) }
+        .collectAsState(initial = ChatStreamState())
+    val chatState = receivedState.takeIf { it.sessionEpoch == epoch && SessionEventGate.isCurrent(epoch) }
+        ?: ChatStreamState()
+    val messages = remember(chatState.rows) { chatState.rows.map { it.message } }
+    ObserveChatViewport("admin_group_chat", "global", messages, staff = true, listState = listState,
+        ready = !chatState.loading && chatState.error == null && chatState.sessionEpoch == epoch, epoch = epoch)
+    var expandedImageUrl by remember { mutableStateOf<String?>(null) }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(com.chris.mingalarpar.utils.AppText.t("Admin Group Chat", "Admin Group (အဖွဲ့လိုက်)"), fontWeight = FontWeight.Bold, color = com.chris.mingalarpar.ui.theme.MPBrand.White, fontSize = 18.sp) },
+                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "", tint = com.chris.mingalarpar.ui.theme.MPBrand.White) } },
+                colors = com.chris.mingalarpar.ui.components.brand.mpPremiumTopAppBarColors()
+            )
+        },
+        bottomBar = {
+            Surface(shadowElevation = 8.dp) {
+                ChatInputArea(context = context) { text, imageBase64, audioBase64 ->
+                    if (text.isEmpty() && imageBase64.isEmpty() && audioBase64.isEmpty()) return@ChatInputArea false
+                    try {
+                        withContext(Dispatchers.IO) {
+                            var imgUrl = ""
+                            if (imageBase64.isNotEmpty()) {
+                                val bytes = android.util.Base64.decode(imageBase64, android.util.Base64.DEFAULT)
+                                val tempFile = File.createTempFile("img_${System.currentTimeMillis()}", ".jpg", context.cacheDir)
+                                try {
+                                    FileOutputStream(tempFile).use { it.write(bytes) }
+                                    val file = AppwriteClient.storage.createFile(AppwriteClient.BUCKET_ID, ID.unique(), InputFile.fromFile(tempFile))
+                                    imgUrl = "${AppwriteClient.ENDPOINT}/storage/buckets/${AppwriteClient.BUCKET_ID}/files/${file.id}/view?project=${AppwriteClient.PROJECT_ID}"
+                                } finally {
+                                    tempFile.delete()
+                                }
+                            }
+
+                            var audUrl = ""
+                            if (audioBase64.isNotEmpty()) {
+                                val bytes = android.util.Base64.decode(audioBase64, android.util.Base64.DEFAULT)
+                                val tempFile = File.createTempFile("audio_${System.currentTimeMillis()}", ".m4a", context.cacheDir)
+                                try {
+                                    FileOutputStream(tempFile).use { it.write(bytes) }
+                                    val file = AppwriteClient.storage.createFile(AppwriteClient.BUCKET_ID, ID.unique(), InputFile.fromFile(tempFile))
+                                    audUrl = "${AppwriteClient.ENDPOINT}/storage/buckets/${AppwriteClient.BUCKET_ID}/files/${file.id}/view?project=${AppwriteClient.PROJECT_ID}"
+                                } finally {
+                                    tempFile.delete()
+                                }
+                            }
+
+                            AppwriteClient.databases.createDocument(
+                                AppwriteClient.DATABASE_ID, AppwriteClient.COL_CHATS, ID.unique(),
+                                mapOf(
+                                    "customId" to UUID.randomUUID().toString(),
+                                    "chatCategory" to "admin_group_chat",
+                                    "channelId" to "global",
+                                    "senderId" to currentUserId,
+                                    "senderName" to currentUserName,
+                                    "senderPhone" to currentPhone,
+                                    "senderRole" to currentUserRole,
+                                    "text" to text,
+                                    "message" to text,
+                                    "imageBase64" to imgUrl,
+                                    "audioBase64" to audUrl,
+                                    "timestamp" to System.currentTimeMillis(),
+                                    "type" to "group",
+                                    "isRead" to false
+                                )
+                            )
+                        }
+                        true
+                    } catch (e: Exception) {
+                        com.taxi.core.core.logging.AppLog.w("AdminGroupChat", "Send failed", e)
+                        Toast.makeText(context, com.chris.mingalarpar.utils.AppText.t("Failed to send message. Please try again.", "စာပို့၍မရပါ။ ကွန်ရက်စစ်ဆေးပြီး ထပ်ကြိုးစားပါ။"), Toast.LENGTH_SHORT).show()
+                        false
+                    }
+                }
+            }
+        },
+        containerColor = com.chris.mingalarpar.ui.theme.BackgroundColor
+    ) { padding ->
+        Column(modifier = Modifier.fillMaxSize().padding(padding).background(BackgroundColor)) {
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.weight(1f).padding(horizontal = 16.dp),
+                contentPadding = PaddingValues(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                items(messages, key = { ChatTimelinePolicy.key(it) }) { msg ->
+                    val isMe = msg.senderPhone == currentPhone
+                    val displayMsg = if (msg.text.isNotEmpty()) msg.text else msg.message
+
+                    val actualName = msg.senderName
+                    val senderDisplayName = when (msg.senderRole) {
+                        "SuperAdmin", "Super Admin" -> if (actualName.equals("SuperAdmin", true) || actualName.equals("Admin", true)) "👑 Admin" else "👑 Admin ($actualName)"
+                        "Admin" -> if (actualName.equals("Admin", true)) "👑 Admin" else "👑 Admin ($actualName)"
+                        "Monitor" -> if (actualName.equals("Monitor", true)) "👁️ Monitor" else "👁️ Monitor ($actualName)"
+                        else -> if (actualName.equals("Driver", true)) "🚕 Driver" else "🚕 Driver ($actualName)"
+                    }
+
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalAlignment = if (isMe) Alignment.End else Alignment.Start
+                    ) {
+                        Card(
+                            shape = RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp, bottomStart = if (isMe) 12.dp else 0.dp, bottomEnd = if (isMe) 0.dp else 12.dp),
+                            colors = CardDefaults.cardColors(containerColor = if (isMe) PrimaryColor else Color.White)
+                        ) {
+                            Column(modifier = Modifier.widthIn(max = 280.dp).padding(12.dp)) {
+                                Text(if (isMe) com.chris.mingalarpar.utils.AppText.t("You", "သင်") else senderDisplayName, fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = if (isMe) SecondaryColor else PrimaryColor)
+                                Spacer(modifier = Modifier.height(6.dp))
+                                if (displayMsg.isNotEmpty()) {
+                                    Box(modifier = Modifier.clickable { clipboardManager.setPrimaryClip(android.content.ClipData.newPlainText("MingalarParTaxi", displayMsg)); Toast.makeText(context, com.chris.mingalarpar.utils.AppText.t("Copied.", "ကူးယူပြီးပါပြီ"), Toast.LENGTH_SHORT).show() }) {
+                                        LinkifiedText(text = displayMsg, textColor = if (isMe) Color.White else TextPrimary)
+                                    }
+                                }
+                                if (msg.imageBase64.isNotEmpty()) {
+                                    Spacer(modifier = Modifier.height(8.dp))
+                                    if (msg.imageBase64.startsWith("http://") || msg.imageBase64.startsWith("https://")) {
+                                        AsyncImage(model = msg.imageBase64, contentDescription = "", modifier = Modifier.size(150.dp).clip(RoundedCornerShape(12.dp)).clickable { expandedImageUrl = msg.imageBase64 }, contentScale = ContentScale.Crop)
+                                    } else {
+                                        val bmp = rememberBase64ImageBitmap(msg.imageBase64, maxEdge = 640)
+                                        if (bmp != null) { Image(bitmap = bmp, contentDescription = "", modifier = Modifier.size(150.dp).clip(RoundedCornerShape(12.dp)).clickable { expandedImageUrl = msg.imageBase64 }, contentScale = ContentScale.Crop) }
+                                    }
+                                }
+                                if (msg.audioBase64.isNotEmpty()) {
+                                    Spacer(modifier = Modifier.height(8.dp))
+                                    AudioPlayerRow(audioBase64 = msg.audioBase64, context = context)
+                                }
+                            }
+                        }
+                        Text(timeFormat.format(Date(msg.timestamp)), fontSize = 10.sp, color = Color.Gray, modifier = Modifier.padding(top = 2.dp))
+                    }
+                }
+            }
+
+            if (expandedImageUrl != null) {
+                Dialog(
+                    onDismissRequest = { expandedImageUrl = null },
+                    properties = DialogProperties(usePlatformDefaultWidth = false)
+                ) {
+                    Surface(modifier = Modifier.fillMaxSize(), color = Color.Black.copy(alpha = 0.9f)) {
+                        Column(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+                            if (expandedImageUrl!!.startsWith("http://") || expandedImageUrl!!.startsWith("https://")) {
+                                AsyncImage(model = expandedImageUrl, contentDescription = com.chris.mingalarpar.utils.AppText.t("Full image", "ပုံအပြည့်"), modifier = Modifier.fillMaxWidth().fillMaxHeight(0.85f), contentScale = ContentScale.Fit)
+                            } else {
+                                when (val imgState = rememberBase64ImageState(expandedImageUrl)) {
+                                    Base64ImageLoadState.Loading -> CircularProgressIndicator(color = Color.White)
+                                    is Base64ImageLoadState.Ready -> Image(bitmap = imgState.bitmap, contentDescription = com.chris.mingalarpar.utils.AppText.t("Full image", "ပုံအပြည့်"), modifier = Modifier.fillMaxWidth().fillMaxHeight(0.85f), contentScale = ContentScale.Fit)
+                                    Base64ImageLoadState.Empty, Base64ImageLoadState.Error -> Text(com.chris.mingalarpar.utils.AppText.t("Unable to display image", "ပုံဖော်ပြ၍မရပါ"), color = Color.White)
+                                }
+                            }
+                            Spacer(modifier = Modifier.height(16.dp))
+                            TextButton(onClick = { expandedImageUrl = null }) { Text("ပိတ်မည် (Close)", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold) }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

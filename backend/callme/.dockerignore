@@ -1,0 +1,11 @@
+node_modules
+.env*
+secrets
+private
+test
+loadtest
+ops
+*.tgz
+.git
+**/*.log
+# The legacy node-appwrite directory is an intentional in-process shim, not a dependency cache.

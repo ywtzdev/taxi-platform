@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Crashlytics reads its build ID by resource NAME at startup; the resource shrinker must not strip it
+     (without it the app crashes on launch: "The Crashlytics build ID is missing"). -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@string/com.google.firebase.crashlytics.mapping_file_id,@string/com_google_firebase_crashlytics_mapping_file_id,@string/com*crashlytics*" />

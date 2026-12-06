@@ -1,0 +1,69 @@
+{
+  "$id": "SystemCounters",
+  "$createdAt": "2026-10-30T15:35:42.633+00:00",
+  "$updatedAt": "2026-10-30T15:35:42.633+00:00",
+  "$permissions": [
+    "read(\"any\")",
+    "create(\"any\")",
+    "update(\"any\")",
+    "delete(\"any\")"
+  ],
+  "databaseId": "mingalarpartaxi",
+  "name": "SystemCounters",
+  "description": "",
+  "enabled": true,
+  "documentSecurity": false,
+  "attributes": [
+    {
+      "key": "counterName",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T15:35:42.991+00:00",
+      "$updatedAt": "2026-10-30T15:35:43.163+00:00",
+      "size": 128,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "count",
+      "description": "",
+      "type": "bigint",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T15:35:43.178+00:00",
+      "$updatedAt": "2026-10-30T15:35:43.336+00:00",
+      "min": -9223372036854775808,
+      "max": 9223372036854775807,
+      "default": null
+    }
+  ],
+  "indexes": [
+    {
+      "$id": "34272_20_idx_counter_name",
+      "$createdAt": "2026-10-30T15:35:45.757+00:00",
+      "$updatedAt": "2026-10-30T15:35:45.858+00:00",
+      "key": "idx_counter_name",
+      "description": "",
+      "type": "key",
+      "status": "available",
+      "error": "",
+      "attributes": [
+        "counterName"
+      ],
+      "lengths": [
+        0
+      ],
+      "orders": [
+        "ASC"
+      ]
+    }
+  ],
+  "bytesMax": 65535,
+  "bytesUsed": 1588
+}

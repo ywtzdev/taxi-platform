@@ -1,0 +1,95 @@
+[
+ {
+  "id": "callmetaxi-v39-business-ops-v1",
+  "name": "CallMeTaxi V39 Business Operations",
+  "runtime": "node-22",
+  "entrypoint": "src/main.js",
+  "events": [],
+  "schedule": "",
+  "timeout": 15,
+  "enabled": true,
+  "activeDeployment": "6ae8725722e07619dee7",
+  "variableNames": [
+   "CALLMETAXI_DATABASE_ID",
+   "CALLMETAXI_ORS_API_KEY",
+   "CALLMETAXI_CUSTOMER_QUOTE_SECRET",
+   "CALLME_REPORT_CARRY_ENABLED",
+   "CALLME_REPORT_STORAGE_ORIGINS"
+  ],
+  "updatedAt": "2026-11-02T11:22:10.549+00:00",
+  "deploymentCreatedAt": "2026-11-02T11:21:59.448+00:00",
+  "sourceSize": 88429,
+  "downloadedBytes": 88429
+ },
+ {
+  "id": "callmetaxi-trip-settlement-v1",
+  "name": "CallMeTaxi Trip Settlement V1",
+  "runtime": "node-22",
+  "entrypoint": "src/main.js",
+  "events": [],
+  "schedule": "",
+  "timeout": 15,
+  "enabled": true,
+  "activeDeployment": "6ae3da1e312805e71318",
+  "variableNames": [
+   "CALLMETAXI_DATABASE_ID"
+  ],
+  "updatedAt": "2026-11-01T19:19:28.593+00:00",
+  "deploymentCreatedAt": "2026-10-29T23:43:26.411+00:00",
+  "sourceSize": 13424,
+  "downloadedBytes": 13424
+ },
+ {
+  "id": "callmetaxi-push-events-v2",
+  "name": "CallMeTaxi Push Events V2",
+  "runtime": "node-22",
+  "entrypoint": "src/main.js",
+  "events": [
+   "databases.callmetaxi.collections.RideOrder.documents.*.create",
+   "databases.callmetaxi.collections.RideOrder.documents.*.update",
+   "databases.callmetaxi.collections.AnnouncementV1.documents.*.create",
+   "databases.callmetaxi.collections.AnnouncementV1.documents.*.update",
+   "databases.callmetaxi.collections.RegistrationRequest.documents.*.create",
+   "databases.callmetaxi.collections.RegistrationRequest.documents.*.update",
+   "databases.callmetaxi.collections.ChatMessage.documents.*.create",
+   "databases.callmetaxi.collections.ChatMessage.documents.*.update",
+   "databases.callmetaxi.collections.WalletHistory.documents.*.create",
+   "databases.callmetaxi.collections.WalletHistory.documents.*.update",
+   "databases.callmetaxi.collections.AppUpdateSettings.documents.*.create",
+   "databases.callmetaxi.collections.AppUpdateSettings.documents.*.update"
+  ],
+  "schedule": "",
+  "timeout": 15,
+  "enabled": true,
+  "activeDeployment": "6ae78ba1cc10c88a1b40",
+  "variableNames": [
+   "FIREBASE_SERVICE_ACCOUNT_B64",
+   "CALLMETAXI_DATABASE_ID"
+  ],
+  "updatedAt": "2026-11-02T10:49:50.958+00:00",
+  "deploymentCreatedAt": "2026-11-01T18:57:38.046+00:00",
+  "sourceSize": 50021,
+  "downloadedBytes": 50021
+ },
+ {
+  "id": "callmetaxi-order-alerts-v1",
+  "name": "CallMeTaxi Order Alerts V1",
+  "runtime": "node-22",
+  "entrypoint": "src/main.js",
+  "events": [
+   "databases.callmetaxi.collections.RideOrder.documents.*.update"
+  ],
+  "schedule": "",
+  "timeout": 15,
+  "enabled": true,
+  "activeDeployment": "6ae78bc5771bcd65053c",
+  "variableNames": [
+   "CALLMETAXI_DATABASE_ID",
+   "FIREBASE_SERVICE_ACCOUNT_B64"
+  ],
+  "updatedAt": "2026-11-02T10:49:53.193+00:00",
+  "deploymentCreatedAt": "2026-11-01T18:58:13.661+00:00",
+  "sourceSize": 26986,
+  "downloadedBytes": 26986
+ }
+]

@@ -1,0 +1,285 @@
+{
+ "id": "UserAccount",
+ "name": "UserAccount",
+ "attributes": [
+  {
+   "key": "phone",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:35.547+00:00",
+   "$updatedAt": "2026-10-29T22:32:35.709+00:00",
+   "size": 50,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "passcode",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:35.771+00:00",
+   "$updatedAt": "2026-10-29T22:32:35.972+00:00",
+   "size": 255,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "role",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:36.020+00:00",
+   "$updatedAt": "2026-10-29T22:32:36.207+00:00",
+   "size": 50,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "userId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:36.228+00:00",
+   "$updatedAt": "2026-10-29T22:32:36.416+00:00",
+   "size": 50,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "name",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:36.421+00:00",
+   "$updatedAt": "2026-10-29T22:32:36.607+00:00",
+   "size": 255,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "currentDeviceId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:36.646+00:00",
+   "$updatedAt": "2026-10-29T22:32:36.804+00:00",
+   "size": 255,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "fcmToken",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:36.845+00:00",
+   "$updatedAt": "2026-10-29T22:32:37.002+00:00",
+   "size": 1000,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "firstLogin",
+   "description": "",
+   "type": "boolean",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:37.077+00:00",
+   "$updatedAt": "2026-10-29T22:32:37.239+00:00",
+   "default": null
+  },
+  {
+   "key": "balance",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:37.276+00:00",
+   "$updatedAt": "2026-10-29T22:32:37.453+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  },
+  {
+   "key": "cashWallet",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:37.465+00:00",
+   "$updatedAt": "2026-10-29T22:32:37.639+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  },
+  {
+   "key": "bannedUntil",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:37.667+00:00",
+   "$updatedAt": "2026-10-29T22:32:37.847+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  },
+  {
+   "key": "connectedOrderId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:37.887+00:00",
+   "$updatedAt": "2026-10-29T22:32:38.063+00:00",
+   "size": 128,
+   "default": "",
+   "encrypt": false
+  },
+  {
+   "key": "customerTripBalance",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:38.078+00:00",
+   "$updatedAt": "2026-10-29T22:32:38.246+00:00",
+   "min": 0,
+   "max": 100000000,
+   "default": 0
+  },
+  {
+   "key": "vehicleClass",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:38.290+00:00",
+   "$updatedAt": "2026-10-29T22:32:38.483+00:00",
+   "size": 16,
+   "default": "",
+   "encrypt": false
+  }
+ ],
+ "indexes": [
+  {
+   "$id": "34240_23_idx_phone",
+   "$createdAt": "2026-10-29T22:34:13.823+00:00",
+   "$updatedAt": "2026-10-29T22:34:13.938+00:00",
+   "key": "idx_phone",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "phone"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "ASC"
+   ]
+  },
+  {
+   "$id": "34240_23_idx_userid",
+   "$createdAt": "2026-10-29T22:34:14.029+00:00",
+   "$updatedAt": "2026-10-29T22:34:14.137+00:00",
+   "key": "idx_userid",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "userId"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "ASC"
+   ]
+  },
+  {
+   "$id": "34240_23_idx_role",
+   "$createdAt": "2026-10-29T22:34:14.240+00:00",
+   "$updatedAt": "2026-10-29T22:34:14.349+00:00",
+   "key": "idx_role",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "role"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "ASC"
+   ]
+  },
+  {
+   "$id": "34240_23_idx_name",
+   "$createdAt": "2026-10-29T22:34:14.447+00:00",
+   "$updatedAt": "2026-10-29T22:34:14.572+00:00",
+   "key": "idx_name",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "name"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "ASC"
+   ]
+  }
+ ],
+ "documentSecurity": false,
+ "permissions": [
+  "read(\"any\")",
+  "create(\"any\")",
+  "update(\"any\")",
+  "delete(\"any\")"
+ ]
+}

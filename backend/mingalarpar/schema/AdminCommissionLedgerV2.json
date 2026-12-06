@@ -1,0 +1,228 @@
+{
+  "$id": "AdminCommissionLedgerV2",
+  "$createdAt": "2026-10-30T15:34:10.075+00:00",
+  "$updatedAt": "2026-10-30T15:34:10.075+00:00",
+  "$permissions": [],
+  "databaseId": "mingalarpartaxi",
+  "name": "AdminCommissionLedgerV2",
+  "description": "",
+  "enabled": true,
+  "documentSecurity": false,
+  "attributes": [
+    {
+      "key": "tripId",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:10.467+00:00",
+      "$updatedAt": "2026-10-30T15:34:10.647+00:00",
+      "size": 64,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "visibleOrderId",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:10.700+00:00",
+      "$updatedAt": "2026-10-30T15:34:10.975+00:00",
+      "size": 64,
+      "default": "",
+      "encrypt": false
+    },
+    {
+      "key": "orderDisplayIdV2",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:11.045+00:00",
+      "$updatedAt": "2026-10-30T15:34:11.251+00:00",
+      "size": 32,
+      "default": "",
+      "encrypt": false
+    },
+    {
+      "key": "amount",
+      "description": "",
+      "type": "bigint",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:11.275+00:00",
+      "$updatedAt": "2026-10-30T15:34:11.448+00:00",
+      "min": -9223372036854775808,
+      "max": 9223372036854775807,
+      "default": null
+    },
+    {
+      "key": "driverAccountId",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:11.460+00:00",
+      "$updatedAt": "2026-10-30T15:34:11.628+00:00",
+      "size": 64,
+      "default": "",
+      "encrypt": false
+    },
+    {
+      "key": "driverId",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:11.664+00:00",
+      "$updatedAt": "2026-10-30T15:34:11.849+00:00",
+      "size": 32,
+      "default": "",
+      "encrypt": false
+    },
+    {
+      "key": "driverName",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:11.799+00:00",
+      "$updatedAt": "2026-10-30T15:34:12.004+00:00",
+      "size": 255,
+      "default": "",
+      "encrypt": false
+    },
+    {
+      "key": "timestamp",
+      "description": "",
+      "type": "bigint",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:11.925+00:00",
+      "$updatedAt": "2026-10-30T15:34:12.195+00:00",
+      "min": -9223372036854775808,
+      "max": 9223372036854775807,
+      "default": null
+    },
+    {
+      "key": "source",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:12.070+00:00",
+      "$updatedAt": "2026-10-30T15:34:12.365+00:00",
+      "size": 32,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "settlementVersion",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:12.245+00:00",
+      "$updatedAt": "2026-10-30T15:34:12.546+00:00",
+      "size": 64,
+      "default": "",
+      "encrypt": false
+    },
+    {
+      "key": "operationKeyHash",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:12.403+00:00",
+      "$updatedAt": "2026-10-30T15:34:12.722+00:00",
+      "size": 128,
+      "default": null,
+      "encrypt": false
+    }
+  ],
+  "indexes": [
+    {
+      "$id": "34272_5_trip_unique",
+      "$createdAt": "2026-10-30T15:34:15.162+00:00",
+      "$updatedAt": "2026-10-30T15:34:15.259+00:00",
+      "key": "trip_unique",
+      "description": "",
+      "type": "unique",
+      "status": "available",
+      "error": "",
+      "attributes": [
+        "tripId"
+      ],
+      "lengths": [
+        0
+      ],
+      "orders": [
+        "ASC"
+      ]
+    },
+    {
+      "$id": "34272_5_operation_unique",
+      "$createdAt": "2026-10-30T15:34:15.269+00:00",
+      "$updatedAt": "2026-10-30T15:34:15.377+00:00",
+      "key": "operation_unique",
+      "description": "",
+      "type": "unique",
+      "status": "available",
+      "error": "",
+      "attributes": [
+        "operationKeyHash"
+      ],
+      "lengths": [
+        0
+      ],
+      "orders": [
+        "ASC"
+      ]
+    },
+    {
+      "$id": "34272_5_timestamp_idx",
+      "$createdAt": "2026-10-30T15:34:15.378+00:00",
+      "$updatedAt": "2026-10-30T15:34:15.490+00:00",
+      "key": "timestamp_idx",
+      "description": "",
+      "type": "key",
+      "status": "available",
+      "error": "",
+      "attributes": [
+        "timestamp"
+      ],
+      "lengths": [
+        0
+      ],
+      "orders": [
+        "DESC"
+      ]
+    }
+  ],
+  "bytesMax": 65535,
+  "bytesUsed": 4032
+}

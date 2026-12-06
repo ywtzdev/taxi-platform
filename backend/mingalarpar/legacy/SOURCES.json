@@ -1,0 +1,781 @@
+{
+  "capturedAt": "2026-11-08T14:30:19.587898+00:00",
+  "endpoint": "https://sgp.cloud.appwrite.io/v1",
+  "project": "6ae4b0900030be62d5e3",
+  "database": "mingalarpartaxi",
+  "functions": [
+    {
+      "$id": "callmetaxi-v39-business-ops-v1",
+      "name": "CallMeTaxi V39 Business Operations",
+      "runtime": "node-22",
+      "enabled": true,
+      "live": true,
+      "deploymentId": "6aee1ef482b1044f31f9",
+      "entrypoint": "src/main.js",
+      "events": [],
+      "schedule": "",
+      "timeout": 60,
+      "execute": [
+        "any"
+      ],
+      "scopes": [
+        "databases.read",
+        "databases.write",
+        "documents.read",
+        "documents.write",
+        "rows.read",
+        "rows.write",
+        "files.read",
+        "files.write"
+      ],
+      "$updatedAt": "2026-11-06T18:39:55.470+00:00",
+      "sourceFiles": [
+        {
+          "file": "package.json",
+          "sha256": "9279f9d57464f5dd9cf8a6cb8008bd4e60a865eebf132685881507485ac67be9"
+        },
+        {
+          "file": "src/customer-fixed-fare-v1.js",
+          "sha256": "f21b0dee208bcdfde2342a82e7cb9962fe92baff1eea5b75c553295578b6564b"
+        },
+        {
+          "file": "src/customer-fare-quote-v1.js",
+          "sha256": "10a52c760be87fbed9731df4d5fbf59dc92298425048504dba3a9938702b39ca"
+        },
+        {
+          "file": "src/main.js",
+          "sha256": "318e8fe3f450162689240ccb954716fc52d2cee00ec52a1603a8a18f5af8cce2"
+        }
+      ],
+      "deploymentCreatedAt": "2026-11-06T18:39:48.707+00:00",
+      "variableNames": [
+        "CALLMETAXI_CUSTOMER_QUOTE_SECRET",
+        "CALLMETAXI_DATABASE_ID",
+        "CALLMETAXI_ORS_API_KEY"
+      ]
+    },
+    {
+      "$id": "callmetaxi-trip-settlement-v1",
+      "name": "CallMeTaxi Trip Settlement V1",
+      "runtime": "node-22",
+      "enabled": true,
+      "live": true,
+      "deploymentId": "6ae4be0cf1665a135235",
+      "entrypoint": "src/main.js",
+      "events": [],
+      "schedule": "",
+      "timeout": 60,
+      "execute": [
+        "any"
+      ],
+      "scopes": [
+        "databases.read",
+        "databases.write",
+        "documents.read",
+        "documents.write",
+        "rows.read",
+        "rows.write"
+      ],
+      "$updatedAt": "2026-10-30T15:56:12.541+00:00",
+      "sourceFiles": [
+        {
+          "file": "package-lock.json",
+          "sha256": "6e91086aea6e808bf2ce883c01aa9ef80a3a41a39096caa5fb642a64f7428991"
+        },
+        {
+          "file": "package.json",
+          "sha256": "d8c3f3e802ea7f0779ba45f01ee587ebd0899155c8ae3477c723ca4721050f5a"
+        },
+        {
+          "file": "src/main.js",
+          "sha256": "0947c93b5f0ed50764d355a2e965714d851604b4a2b0e08834d314453d6654b4"
+        },
+        {
+          "file": "test/rules.test.js",
+          "sha256": "2c45f776107dcb94eee283daf0ada732703b04557db831b35813dad9b4ce23ef"
+        }
+      ],
+      "deploymentCreatedAt": "2026-10-30T15:55:57.100+00:00",
+      "variableNames": [
+        "CALLMETAXI_DATABASE_ID"
+      ]
+    },
+    {
+      "$id": "callmetaxi-push-events-v2",
+      "name": "CallMeTaxi Push Events V2",
+      "runtime": "node-22",
+      "enabled": true,
+      "live": true,
+      "deploymentId": "6aee2433aacafed2c399",
+      "entrypoint": "src/main.js",
+      "events": [
+        "databases.mingalarpartaxi.collections.RideOrder.documents.*.create",
+        "databases.mingalarpartaxi.collections.RideOrder.documents.*.update",
+        "databases.mingalarpartaxi.collections.RegistrationRequest.documents.*.create",
+        "databases.mingalarpartaxi.collections.RegistrationRequest.documents.*.update",
+        "databases.mingalarpartaxi.collections.ChatMessage.documents.*.create",
+        "databases.mingalarpartaxi.collections.WalletHistory.documents.*.create",
+        "databases.mingalarpartaxi.collections.AppUpdateSettings.documents.*.update",
+        "databases.mingalarpartaxi.collections.AnnouncementV1.documents.*.create",
+        "databases.mingalarpartaxi.collections.AnnouncementV1.documents.*.update"
+      ],
+      "schedule": "",
+      "timeout": 240,
+      "execute": [],
+      "scopes": [
+        "databases.read",
+        "databases.write",
+        "collections.read",
+        "documents.read",
+        "documents.write"
+      ],
+      "$updatedAt": "2026-11-06T19:02:41.368+00:00",
+      "sourceFiles": [
+        {
+          "file": "package.json",
+          "sha256": "451578f2c134331d3ba0b4bd9853fae20b42e44f2ebeebf4f07bf2057a8c72bb"
+        },
+        {
+          "file": "src/main.js",
+          "sha256": "d0c88fb7f527fa48b9be6e18b9fed1a5591606fccd8c603163ef44a9d699de06"
+        }
+      ],
+      "deploymentCreatedAt": "2026-11-06T19:02:11.863+00:00",
+      "variableNames": [
+        "CALLMETAXI_DATABASE_ID",
+        "FIREBASE_SERVICE_ACCOUNT_B64"
+      ]
+    },
+    {
+      "$id": "callmetaxi-order-alerts-v1",
+      "name": "CallMeTaxi Order Alerts V1",
+      "runtime": "node-22",
+      "enabled": true,
+      "live": true,
+      "deploymentId": "6aee1efebd961462554c",
+      "entrypoint": "src/main.js",
+      "events": [
+        "databases.mingalarpartaxi.collections.RideOrder.documents.*.update"
+      ],
+      "schedule": "* * * * *",
+      "timeout": 60,
+      "execute": [],
+      "scopes": [
+        "databases.read",
+        "databases.write",
+        "collections.read",
+        "documents.read",
+        "documents.write"
+      ],
+      "$updatedAt": "2026-11-06T18:40:25.692+00:00",
+      "sourceFiles": [
+        {
+          "file": "package.json",
+          "sha256": "aaef9361fb4e94bb4d27272a41e8b6937f228bc914e0aed529afeacbd953123e"
+        },
+        {
+          "file": "src/main.js",
+          "sha256": "e6c09fc94c0367a22ecab7fcb71299fed94814f6ed2a9852a5ba97bf0f43f972"
+        }
+      ],
+      "deploymentCreatedAt": "2026-11-06T18:39:58.955+00:00",
+      "variableNames": [
+        "CALLMETAXI_DATABASE_ID",
+        "FIREBASE_SERVICE_ACCOUNT_B64"
+      ]
+    },
+    {
+      "$id": "mingalarpar-dispatch-control-v1",
+      "name": "Mingalarpar Dispatch Control V1",
+      "runtime": "node-22",
+      "enabled": true,
+      "live": true,
+      "deploymentId": "6ae4be136e423c0fc1a9",
+      "entrypoint": "src/main.js",
+      "events": [],
+      "schedule": "",
+      "timeout": 60,
+      "execute": [
+        "any"
+      ],
+      "scopes": [
+        "databases.read",
+        "databases.write",
+        "documents.read",
+        "documents.write"
+      ],
+      "$updatedAt": "2026-10-30T15:56:21.068+00:00",
+      "sourceFiles": [
+        {
+          "file": "package.json",
+          "sha256": "8623faae0ba3e8f8ab1dbe43198192b36b58e45050191fc97073be34a30541e3"
+        },
+        {
+          "file": "src/core.mjs",
+          "sha256": "14f489cf856169eeaf3e301437d4bc0ef90d880e64c6454c0cb74cc22a098ad4"
+        },
+        {
+          "file": "src/main.js",
+          "sha256": "b37b94d17a6cc2ecfbd307654f932431e73a55b042cd8835057f27c0b7c42474"
+        }
+      ],
+      "deploymentCreatedAt": "2026-10-30T15:56:03.580+00:00",
+      "variableNames": [
+        "CALLMETAXI_DATABASE_ID"
+      ]
+    },
+    {
+      "$id": "mingalarpar-order-expiry-v2",
+      "name": "Mingalarpar Order Expiry V2",
+      "runtime": "node-22",
+      "enabled": true,
+      "live": true,
+      "deploymentId": "6ae4be157cda4e6d64c8",
+      "entrypoint": "src/worker.mjs",
+      "events": [],
+      "schedule": "",
+      "timeout": 120,
+      "execute": [],
+      "scopes": [
+        "databases.read",
+        "databases.write",
+        "documents.read",
+        "documents.write",
+        "executions.write"
+      ],
+      "$updatedAt": "2026-10-30T15:56:13.022+00:00",
+      "sourceFiles": [
+        {
+          "file": "package.json",
+          "sha256": "13560ba3496fa19c9eab66b163e2bdf364d8efd2f08161a7e2730a87eeef7339"
+        },
+        {
+          "file": "src/expiry.mjs",
+          "sha256": "2abb803738886bfccfd6a93d1c63d0be56bdf5421635d59396d02eaab51c51ac"
+        },
+        {
+          "file": "src/recovery.mjs",
+          "sha256": "d31d732fa02f9c325dfe671b12545483b5b249ecb01dd7bf526d58fb434cf4a9"
+        },
+        {
+          "file": "src/runtime-v2.mjs",
+          "sha256": "b66f7563345826ef5b175442ca7879f45b89dded0e7b0ebd50ffbeae708b24c9"
+        },
+        {
+          "file": "src/scheduler.mjs",
+          "sha256": "7d72d58ca63dda4a3f466b3de0b9eabefa5a348661b91f32bf43a154ed35fd49"
+        },
+        {
+          "file": "src/watchdog.mjs",
+          "sha256": "f6c27787c65621bc2a81843e6ca42ed81a2ef3b59653f16913677f15f2478340"
+        },
+        {
+          "file": "src/worker.mjs",
+          "sha256": "8a4ab33c7bd793de57bfa978ad8f5d55462845a00595f6b021fe50f741c4821c"
+        }
+      ],
+      "deploymentCreatedAt": "2026-10-30T15:56:05.647+00:00",
+      "variableNames": [
+        "CALLMETAXI_DATABASE_ID",
+        "MP_EXPIRY_ENABLED",
+        "MP_EXPIRY_NOT_BEFORE_UTC"
+      ]
+    },
+    {
+      "$id": "mingalarpar-expiry-scheduler-v2",
+      "name": "Mingalarpar Expiry Scheduler V2",
+      "runtime": "node-22",
+      "enabled": true,
+      "live": true,
+      "deploymentId": "6ae4be1794dc0e41a781",
+      "entrypoint": "src/scheduler.mjs",
+      "events": [
+        "databases.mingalarpartaxi.collections.RideOrder.documents.*.create",
+        "databases.mingalarpartaxi.collections.RideOrder.documents.*.update"
+      ],
+      "schedule": "",
+      "timeout": 60,
+      "execute": [],
+      "scopes": [
+        "databases.read",
+        "documents.read",
+        "execution.write",
+        "executions.write"
+      ],
+      "$updatedAt": "2026-10-30T15:56:14.015+00:00",
+      "sourceFiles": [
+        {
+          "file": "package.json",
+          "sha256": "13560ba3496fa19c9eab66b163e2bdf364d8efd2f08161a7e2730a87eeef7339"
+        },
+        {
+          "file": "src/expiry.mjs",
+          "sha256": "2abb803738886bfccfd6a93d1c63d0be56bdf5421635d59396d02eaab51c51ac"
+        },
+        {
+          "file": "src/recovery.mjs",
+          "sha256": "d31d732fa02f9c325dfe671b12545483b5b249ecb01dd7bf526d58fb434cf4a9"
+        },
+        {
+          "file": "src/runtime-v2.mjs",
+          "sha256": "b66f7563345826ef5b175442ca7879f45b89dded0e7b0ebd50ffbeae708b24c9"
+        },
+        {
+          "file": "src/scheduler.mjs",
+          "sha256": "7d72d58ca63dda4a3f466b3de0b9eabefa5a348661b91f32bf43a154ed35fd49"
+        },
+        {
+          "file": "src/watchdog.mjs",
+          "sha256": "f6c27787c65621bc2a81843e6ca42ed81a2ef3b59653f16913677f15f2478340"
+        },
+        {
+          "file": "src/worker.mjs",
+          "sha256": "8a4ab33c7bd793de57bfa978ad8f5d55462845a00595f6b021fe50f741c4821c"
+        }
+      ],
+      "deploymentCreatedAt": "2026-10-30T15:56:07.747+00:00",
+      "variableNames": [
+        "CALLMETAXI_DATABASE_ID",
+        "MP_EXPIRY_ENABLED",
+        "MP_EXPIRY_NOT_BEFORE_UTC"
+      ]
+    },
+    {
+      "$id": "mingalarpar-expiry-watchdog-v2",
+      "name": "Mingalarpar Expiry Watchdog V2",
+      "runtime": "node-22",
+      "enabled": true,
+      "live": true,
+      "deploymentId": "6ae4be195b1541bf712c",
+      "entrypoint": "src/watchdog.mjs",
+      "events": [],
+      "schedule": "* * * * *",
+      "timeout": 120,
+      "execute": [],
+      "scopes": [
+        "databases.read",
+        "databases.write",
+        "documents.read",
+        "documents.write",
+        "executions.write"
+      ],
+      "$updatedAt": "2026-10-30T15:56:17.034+00:00",
+      "sourceFiles": [
+        {
+          "file": "package.json",
+          "sha256": "13560ba3496fa19c9eab66b163e2bdf364d8efd2f08161a7e2730a87eeef7339"
+        },
+        {
+          "file": "src/expiry.mjs",
+          "sha256": "2abb803738886bfccfd6a93d1c63d0be56bdf5421635d59396d02eaab51c51ac"
+        },
+        {
+          "file": "src/recovery.mjs",
+          "sha256": "d31d732fa02f9c325dfe671b12545483b5b249ecb01dd7bf526d58fb434cf4a9"
+        },
+        {
+          "file": "src/runtime-v2.mjs",
+          "sha256": "e383e45b5869750d87ab776ecbd3d66fddc4f1f2226f4f38c7610121c8321adc"
+        },
+        {
+          "file": "src/scheduler.mjs",
+          "sha256": "7d72d58ca63dda4a3f466b3de0b9eabefa5a348661b91f32bf43a154ed35fd49"
+        },
+        {
+          "file": "src/watchdog.mjs",
+          "sha256": "4f7cf143b8bbb26905e6e726c406c0cb975411be1a16322a0c41caad5bc0fe7f"
+        },
+        {
+          "file": "src/worker.mjs",
+          "sha256": "8a4ab33c7bd793de57bfa978ad8f5d55462845a00595f6b021fe50f741c4821c"
+        }
+      ],
+      "deploymentCreatedAt": "2026-10-30T15:56:09.480+00:00",
+      "variableNames": [
+        "CALLMETAXI_DATABASE_ID",
+        "MP_EXPIRY_ENABLED",
+        "MP_EXPIRY_NOT_BEFORE_UTC"
+      ]
+    },
+    {
+      "$id": "mingalarpar-topup-id-guard-v1",
+      "name": "Mingalarpar TopUp Identity Guard V1",
+      "runtime": "node-22",
+      "enabled": true,
+      "live": true,
+      "deploymentId": "6ae4be1b460e1141d33f",
+      "entrypoint": "src/main.js",
+      "events": [
+        "tablesdb.mingalarpartaxi.tables.TopUpRecord.rows.*.create"
+      ],
+      "schedule": "",
+      "timeout": 15,
+      "execute": [],
+      "scopes": [
+        "documents.read",
+        "documents.write",
+        "rows.read",
+        "rows.write"
+      ],
+      "$updatedAt": "2026-10-30T15:56:18.112+00:00",
+      "sourceFiles": [
+        {
+          "file": "src/main.js",
+          "sha256": "5bdb0802cb9578a6f36a5c32f62e96d080b4260955f00d37c1c0014bf3e857f4"
+        },
+        {
+          "file": "package.json",
+          "sha256": "9b27cebf04ecb1f51c80f5c9972a16a7b109c00d5a1b059d78b1da6cd0e98a61"
+        }
+      ],
+      "deploymentCreatedAt": "2026-10-30T15:56:11.478+00:00",
+      "variableNames": [
+        "CALLMETAXI_DATABASE_ID"
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "id": "ActiveDriverLocation",
+      "attributes": 7,
+      "indexes": 4,
+      "documentSecurity": false,
+      "permissions": [
+        "read(\"any\")",
+        "create(\"any\")",
+        "update(\"any\")",
+        "delete(\"any\")"
+      ]
+    },
+    {
+      "id": "AdminCommissionAccountV2",
+      "attributes": 5,
+      "indexes": 0,
+      "documentSecurity": false,
+      "permissions": []
+    },
+    {
+      "id": "AdminCommissionApprovalV2",
+      "attributes": 7,
+      "indexes": 3,
+      "documentSecurity": false,
+      "permissions": []
+    },
+    {
+      "id": "AdminCommissionClearV2",
+      "attributes": 12,
+      "indexes": 2,
+      "documentSecurity": false,
+      "permissions": []
+    },
+    {
+      "id": "AdminCommissionLedgerV2",
+      "attributes": 11,
+      "indexes": 3,
+      "documentSecurity": false,
+      "permissions": []
+    },
+    {
+      "id": "AppSettings",
+      "attributes": 26,
+      "indexes": 0,
+      "documentSecurity": false,
+      "permissions": [
+        "read(\"any\")",
+        "create(\"any\")",
+        "update(\"any\")",
+        "delete(\"any\")"
+      ]
+    },
+    {
+      "id": "AppUpdateSettings",
+      "attributes": 11,
+      "indexes": 1,
+      "documentSecurity": false,
+      "permissions": [
+        "read(\"any\")",
+        "create(\"any\")",
+        "update(\"any\")",
+        "delete(\"any\")"
+      ]
+    },
+    {
+      "id": "CashWithdrawalV2",
+      "attributes": 16,
+      "indexes": 3,
+      "documentSecurity": false,
+      "permissions": []
+    },
+    {
+      "id": "ChatMessage",
+      "attributes": 14,
+      "indexes": 7,
+      "documentSecurity": false,
+      "permissions": [
+        "read(\"any\")",
+        "create(\"any\")",
+        "update(\"any\")",
+        "delete(\"any\")"
+      ]
+    },
+    {
+      "id": "DirectTransferV2",
+      "attributes": 12,
+      "indexes": 2,
+      "documentSecurity": false,
+      "permissions": []
+    },
+    {
+      "id": "DriverProfile",
+      "attributes": 10,
+      "indexes": 1,
+      "documentSecurity": false,
+      "permissions": [
+        "read(\"any\")",
+        "create(\"any\")",
+        "update(\"any\")",
+        "delete(\"any\")"
+      ]
+    },
+    {
+      "id": "FinanceOperationV2",
+      "attributes": 12,
+      "indexes": 2,
+      "documentSecurity": false,
+      "permissions": []
+    },
+    {
+      "id": "LegacySessionV2",
+      "attributes": 9,
+      "indexes": 4,
+      "documentSecurity": false,
+      "permissions": []
+    },
+    {
+      "id": "OrderIdV2Counter",
+      "attributes": 3,
+      "indexes": 1,
+      "documentSecurity": false,
+      "permissions": []
+    },
+    {
+      "id": "OrderIdV2Reservation",
+      "attributes": 8,
+      "indexes": 3,
+      "documentSecurity": false,
+      "permissions": []
+    },
+    {
+      "id": "PushDeliveryState",
+      "attributes": 4,
+      "indexes": 2,
+      "documentSecurity": false,
+      "permissions": []
+    },
+    {
+      "id": "RedeemCode",
+      "attributes": 8,
+      "indexes": 3,
+      "documentSecurity": false,
+      "permissions": [
+        "read(\"any\")",
+        "create(\"any\")",
+        "update(\"any\")",
+        "delete(\"any\")"
+      ]
+    },
+    {
+      "id": "RegistrationRequest",
+      "attributes": 18,
+      "indexes": 3,
+      "documentSecurity": false,
+      "permissions": [
+        "read(\"any\")",
+        "create(\"any\")",
+        "update(\"any\")",
+        "delete(\"any\")"
+      ]
+    },
+    {
+      "id": "RideOrder",
+      "attributes": 72,
+      "indexes": 12,
+      "documentSecurity": false,
+      "permissions": [
+        "read(\"any\")",
+        "create(\"any\")",
+        "update(\"any\")",
+        "delete(\"any\")"
+      ]
+    },
+    {
+      "id": "SystemCounters",
+      "attributes": 2,
+      "indexes": 1,
+      "documentSecurity": false,
+      "permissions": [
+        "read(\"any\")",
+        "create(\"any\")",
+        "update(\"any\")",
+        "delete(\"any\")"
+      ]
+    },
+    {
+      "id": "TopUpRecord",
+      "attributes": 10,
+      "indexes": 4,
+      "documentSecurity": false,
+      "permissions": [
+        "read(\"any\")",
+        "create(\"any\")",
+        "update(\"any\")",
+        "delete(\"any\")"
+      ]
+    },
+    {
+      "id": "TripRecord",
+      "attributes": 44,
+      "indexes": 5,
+      "documentSecurity": false,
+      "permissions": [
+        "read(\"any\")",
+        "create(\"any\")",
+        "update(\"any\")",
+        "delete(\"any\")"
+      ]
+    },
+    {
+      "id": "UserAccount",
+      "attributes": 15,
+      "indexes": 5,
+      "documentSecurity": false,
+      "permissions": [
+        "read(\"any\")",
+        "create(\"any\")",
+        "update(\"any\")",
+        "delete(\"any\")"
+      ]
+    },
+    {
+      "id": "WalletHistory",
+      "attributes": 5,
+      "indexes": 5,
+      "documentSecurity": false,
+      "permissions": [
+        "read(\"any\")",
+        "create(\"any\")",
+        "update(\"any\")",
+        "delete(\"any\")"
+      ]
+    },
+    {
+      "id": "CommissionExemption",
+      "attributes": 6,
+      "indexes": 1,
+      "documentSecurity": false,
+      "permissions": []
+    },
+    {
+      "id": "SavedLocation",
+      "attributes": 9,
+      "indexes": 1,
+      "documentSecurity": false,
+      "permissions": []
+    },
+    {
+      "id": "DispatchVip",
+      "attributes": 3,
+      "indexes": 2,
+      "documentSecurity": false,
+      "permissions": []
+    },
+    {
+      "id": "DispatchOffer",
+      "attributes": 11,
+      "indexes": 3,
+      "documentSecurity": false,
+      "permissions": []
+    },
+    {
+      "id": "DispatchClaim",
+      "attributes": 9,
+      "indexes": 2,
+      "documentSecurity": false,
+      "permissions": []
+    },
+    {
+      "id": "CoinLedger",
+      "attributes": 8,
+      "indexes": 0,
+      "documentSecurity": false,
+      "permissions": []
+    },
+    {
+      "id": "CoinRedemption",
+      "attributes": 8,
+      "indexes": 0,
+      "documentSecurity": false,
+      "permissions": []
+    },
+    {
+      "id": "CustomerWalletLedger",
+      "attributes": 7,
+      "indexes": 1,
+      "documentSecurity": false,
+      "permissions": []
+    },
+    {
+      "id": "DispatchRuntimeConfig",
+      "attributes": 4,
+      "indexes": 0,
+      "documentSecurity": false,
+      "permissions": []
+    },
+    {
+      "id": "VehicleClassLockV1",
+      "attributes": 6,
+      "indexes": 1,
+      "documentSecurity": false,
+      "permissions": []
+    },
+    {
+      "id": "AppGuideContentV1",
+      "attributes": 6,
+      "indexes": 0,
+      "documentSecurity": false,
+      "permissions": []
+    },
+    {
+      "id": "AppGuideUsageSectionV2",
+      "attributes": 12,
+      "indexes": 1,
+      "documentSecurity": false,
+      "permissions": []
+    },
+    {
+      "id": "CustomerSession",
+      "attributes": 9,
+      "indexes": 5,
+      "documentSecurity": true,
+      "permissions": []
+    },
+    {
+      "id": "CustomerOrder",
+      "attributes": 20,
+      "indexes": 2,
+      "documentSecurity": true,
+      "permissions": []
+    },
+    {
+      "id": "AnnouncementV1",
+      "attributes": 16,
+      "indexes": 1,
+      "documentSecurity": false,
+      "permissions": [
+        "read(\"any\")"
+      ]
+    }
+  ],
+  "bucketCount": 2,
+  "businessRowsExported": false
+}

@@ -1,0 +1,244 @@
+{
+  "$id": "TopUpRecord",
+  "$createdAt": "2026-10-30T15:35:45.979+00:00",
+  "$updatedAt": "2026-10-30T15:35:45.979+00:00",
+  "$permissions": [
+    "read(\"any\")",
+    "create(\"any\")",
+    "update(\"any\")",
+    "delete(\"any\")"
+  ],
+  "databaseId": "mingalarpartaxi",
+  "name": "TopUpRecord",
+  "description": "",
+  "enabled": true,
+  "documentSecurity": false,
+  "attributes": [
+    {
+      "key": "customId",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:35:46.579+00:00",
+      "$updatedAt": "2026-10-30T15:35:46.792+00:00",
+      "size": 100,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "userId",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:35:46.729+00:00",
+      "$updatedAt": "2026-10-30T15:35:46.964+00:00",
+      "size": 100,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "driverPhone",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T15:35:46.923+00:00",
+      "$updatedAt": "2026-10-30T15:35:47.201+00:00",
+      "size": 50,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "amount",
+      "description": "",
+      "type": "bigint",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T15:35:47.062+00:00",
+      "$updatedAt": "2026-10-30T15:35:47.452+00:00",
+      "min": -9223372036854775808,
+      "max": 9223372036854775807,
+      "default": null
+    },
+    {
+      "key": "paymentMethod",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:35:47.212+00:00",
+      "$updatedAt": "2026-10-30T15:35:47.696+00:00",
+      "size": 100,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "slipUrl",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:35:47.372+00:00",
+      "$updatedAt": "2026-10-30T15:35:48.005+00:00",
+      "size": 5000,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "timestamp",
+      "description": "",
+      "type": "bigint",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T15:35:47.520+00:00",
+      "$updatedAt": "2026-10-30T15:35:48.210+00:00",
+      "min": -9223372036854775808,
+      "max": 9223372036854775807,
+      "default": null
+    },
+    {
+      "key": "status",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:35:47.683+00:00",
+      "$updatedAt": "2026-10-30T15:35:48.367+00:00",
+      "size": 50,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "type",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:35:47.930+00:00",
+      "$updatedAt": "2026-10-30T15:35:48.528+00:00",
+      "size": 50,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "processedById",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:35:48.056+00:00",
+      "$updatedAt": "2026-10-30T15:35:48.698+00:00",
+      "size": 128,
+      "default": "",
+      "encrypt": false
+    }
+  ],
+  "indexes": [
+    {
+      "$id": "34272_21_idx_delta",
+      "$createdAt": "2026-10-30T15:35:50.749+00:00",
+      "$updatedAt": "2026-10-30T15:35:50.861+00:00",
+      "key": "idx_delta",
+      "description": "",
+      "type": "key",
+      "status": "available",
+      "error": "",
+      "attributes": [
+        "timestamp"
+      ],
+      "lengths": [
+        0
+      ],
+      "orders": [
+        "DESC"
+      ]
+    },
+    {
+      "$id": "34272_21_idx_status_time",
+      "$createdAt": "2026-10-30T15:35:50.883+00:00",
+      "$updatedAt": "2026-10-30T15:35:50.991+00:00",
+      "key": "idx_status_time",
+      "description": "",
+      "type": "key",
+      "status": "available",
+      "error": "",
+      "attributes": [
+        "status",
+        "timestamp"
+      ],
+      "lengths": [
+        0,
+        0
+      ],
+      "orders": [
+        "ASC",
+        "DESC"
+      ]
+    },
+    {
+      "$id": "34272_21_idx_user_time",
+      "$createdAt": "2026-10-30T15:35:50.993+00:00",
+      "$updatedAt": "2026-10-30T15:35:51.120+00:00",
+      "key": "idx_user_time",
+      "description": "",
+      "type": "key",
+      "status": "available",
+      "error": "",
+      "attributes": [
+        "userId",
+        "timestamp"
+      ],
+      "lengths": [
+        0,
+        0
+      ],
+      "orders": [
+        "ASC",
+        "DESC"
+      ]
+    },
+    {
+      "$id": "34272_21_idx_sync_updated_at",
+      "$createdAt": "2026-10-30T15:35:51.097+00:00",
+      "$updatedAt": "2026-10-30T15:35:51.225+00:00",
+      "key": "idx_sync_updated_at",
+      "description": "",
+      "type": "key",
+      "status": "available",
+      "error": "",
+      "attributes": [
+        "$updatedAt"
+      ],
+      "lengths": [
+        0
+      ],
+      "orders": [
+        "DESC"
+      ]
+    }
+  ],
+  "bytesMax": 65535,
+  "bytesUsed": 23404
+}

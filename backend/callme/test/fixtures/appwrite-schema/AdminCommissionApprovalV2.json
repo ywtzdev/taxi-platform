@@ -1,0 +1,166 @@
+{
+ "id": "AdminCommissionApprovalV2",
+ "name": "AdminCommissionApprovalV2",
+ "attributes": [
+  {
+   "key": "approvalKey",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:30:53.051+00:00",
+   "$updatedAt": "2026-10-29T22:30:53.210+00:00",
+   "size": 160,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "requestId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:30:53.225+00:00",
+   "$updatedAt": "2026-10-29T22:30:53.410+00:00",
+   "size": 64,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "adminAccountId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:30:53.430+00:00",
+   "$updatedAt": "2026-10-29T22:30:53.619+00:00",
+   "size": 64,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "adminUserId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:30:53.647+00:00",
+   "$updatedAt": "2026-10-29T22:30:53.822+00:00",
+   "size": 32,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "adminName",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:30:53.833+00:00",
+   "$updatedAt": "2026-10-29T22:30:54.016+00:00",
+   "size": 255,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "approved",
+   "description": "",
+   "type": "boolean",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:30:54.045+00:00",
+   "$updatedAt": "2026-10-29T22:30:54.217+00:00",
+   "default": false
+  },
+  {
+   "key": "approvedAt",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:30:54.226+00:00",
+   "$updatedAt": "2026-10-29T22:30:54.410+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": 0
+  }
+ ],
+ "indexes": [
+  {
+   "$id": "34240_3_approval_key_unique",
+   "$createdAt": "2026-10-29T22:33:50.145+00:00",
+   "$updatedAt": "2026-10-29T22:33:50.279+00:00",
+   "key": "approval_key_unique",
+   "description": "",
+   "type": "unique",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "approvalKey"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "ASC"
+   ]
+  },
+  {
+   "$id": "34240_3_request_admin_unique",
+   "$createdAt": "2026-10-29T22:33:50.378+00:00",
+   "$updatedAt": "2026-10-29T22:33:50.487+00:00",
+   "key": "request_admin_unique",
+   "description": "",
+   "type": "unique",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "requestId",
+    "adminAccountId"
+   ],
+   "lengths": [
+    0,
+    0
+   ],
+   "orders": [
+    "ASC",
+    "ASC"
+   ]
+  },
+  {
+   "$id": "34240_3_request_idx",
+   "$createdAt": "2026-10-29T22:33:50.552+00:00",
+   "$updatedAt": "2026-10-29T22:33:50.655+00:00",
+   "key": "request_idx",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "requestId"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "ASC"
+   ]
+  }
+ ],
+ "documentSecurity": false,
+ "permissions": []
+}

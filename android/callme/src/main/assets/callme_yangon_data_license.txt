@@ -1,0 +1,8 @@
+Yangon offline place search dataset
+Source: OpenStreetMap contributors; extracted once using the Yangon Region boundary ISO3166-2 MM-06.
+Data licence: Open Database License 1.0 (ODbL).
+Copyright and licence: https://www.openstreetmap.org/copyright
+Database licence text: https://opendatacommons.org/licenses/odbl/1-0/
+The included SQLite database is the machine-readable derived place index. Source names, aliases and coordinates may be incomplete or outdated. Way/relation pins are bounding-box centres, not confirmed entrances.
+The separate saved-location JSON contains the app operator's existing saved locations, not Google Places data extracted by this tool.
+No Google Maps tiles, satellite imagery or Google Places bulk content is downloaded.

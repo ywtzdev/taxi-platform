@@ -1,0 +1,111 @@
+{
+  "$id": "PushDeliveryState",
+  "$createdAt": "2026-10-30T15:35:11.356+00:00",
+  "$updatedAt": "2026-10-30T15:35:11.356+00:00",
+  "$permissions": [],
+  "databaseId": "mingalarpartaxi",
+  "name": "PushDeliveryState",
+  "description": "",
+  "enabled": true,
+  "documentSecurity": false,
+  "attributes": [
+    {
+      "key": "fingerprint",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T15:35:11.798+00:00",
+      "$updatedAt": "2026-10-30T15:35:11.987+00:00",
+      "size": 255,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "resourceType",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T15:35:11.932+00:00",
+      "$updatedAt": "2026-10-30T15:35:12.164+00:00",
+      "size": 50,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "resourceId",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T15:35:12.077+00:00",
+      "$updatedAt": "2026-10-30T15:35:12.348+00:00",
+      "size": 255,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "updatedAt",
+      "description": "",
+      "type": "bigint",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T15:35:12.247+00:00",
+      "$updatedAt": "2026-10-30T15:35:12.535+00:00",
+      "min": -9223372036854775808,
+      "max": 9223372036854775807,
+      "default": null
+    }
+  ],
+  "indexes": [
+    {
+      "$id": "34272_16_idx_updated",
+      "$createdAt": "2026-10-30T15:35:14.961+00:00",
+      "$updatedAt": "2026-10-30T15:35:15.176+00:00",
+      "key": "idx_updated",
+      "description": "",
+      "type": "key",
+      "status": "available",
+      "error": "",
+      "attributes": [
+        "updatedAt"
+      ],
+      "lengths": [
+        0
+      ],
+      "orders": [
+        "DESC"
+      ]
+    },
+    {
+      "$id": "34272_16_idx_fingerprint",
+      "$createdAt": "2026-10-30T15:35:15.183+00:00",
+      "$updatedAt": "2026-10-30T15:35:15.402+00:00",
+      "key": "idx_fingerprint",
+      "description": "",
+      "type": "key",
+      "status": "available",
+      "error": "",
+      "attributes": [
+        "fingerprint"
+      ],
+      "lengths": [
+        0
+      ],
+      "orders": [
+        "ASC"
+      ]
+    }
+  ],
+  "bytesMax": 65535,
+  "bytesUsed": 3318
+}

@@ -1,0 +1,171 @@
+{
+ "id": "ActiveDriverLocation",
+ "name": "ActiveDriverLocation",
+ "attributes": [
+  {
+   "key": "phone",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:30:49.731+00:00",
+   "$updatedAt": "2026-10-29T22:30:49.923+00:00",
+   "size": 50,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "lat",
+   "description": "",
+   "type": "double",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:30:49.952+00:00",
+   "$updatedAt": "2026-10-29T22:30:50.123+00:00",
+   "min": -1.7976931348623157e+308,
+   "max": 1.7976931348623157e+308,
+   "default": null
+  },
+  {
+   "key": "lng",
+   "description": "",
+   "type": "double",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:30:50.167+00:00",
+   "$updatedAt": "2026-10-29T22:30:50.354+00:00",
+   "min": -1.7976931348623157e+308,
+   "max": 1.7976931348623157e+308,
+   "default": null
+  },
+  {
+   "key": "bearing",
+   "description": "",
+   "type": "double",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:30:50.412+00:00",
+   "$updatedAt": "2026-10-29T22:30:50.590+00:00",
+   "min": -1.7976931348623157e+308,
+   "max": 1.7976931348623157e+308,
+   "default": null
+  },
+  {
+   "key": "lastUpdated",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:30:50.643+00:00",
+   "$updatedAt": "2026-10-29T22:30:50.820+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  },
+  {
+   "key": "isTracking",
+   "description": "",
+   "type": "boolean",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:30:50.843+00:00",
+   "$updatedAt": "2026-10-29T22:30:51.018+00:00",
+   "default": null
+  },
+  {
+   "key": "role",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:30:51.075+00:00",
+   "$updatedAt": "2026-10-29T22:30:51.257+00:00",
+   "size": 50,
+   "default": null,
+   "encrypt": false
+  }
+ ],
+ "indexes": [
+  {
+   "$id": "34240_1_idx_delta",
+   "$createdAt": "2026-10-29T22:33:48.428+00:00",
+   "$updatedAt": "2026-10-29T22:33:48.541+00:00",
+   "key": "idx_delta",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "lastUpdated"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "DESC"
+   ]
+  },
+  {
+   "$id": "34240_1_idx_phone",
+   "$createdAt": "2026-10-29T22:33:48.606+00:00",
+   "$updatedAt": "2026-10-29T22:33:48.743+00:00",
+   "key": "idx_phone",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "phone"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "ASC"
+   ]
+  },
+  {
+   "$id": "34240_1_idx_tracking_time",
+   "$createdAt": "2026-10-29T22:33:48.868+00:00",
+   "$updatedAt": "2026-10-29T22:33:49.009+00:00",
+   "key": "idx_tracking_time",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "isTracking",
+    "lastUpdated"
+   ],
+   "lengths": [
+    0,
+    0
+   ],
+   "orders": [
+    "ASC",
+    "DESC"
+   ]
+  }
+ ],
+ "documentSecurity": false,
+ "permissions": [
+  "read(\"any\")",
+  "create(\"any\")",
+  "update(\"any\")",
+  "delete(\"any\")"
+ ]
+}

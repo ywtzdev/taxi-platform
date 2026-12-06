@@ -1,0 +1,304 @@
+{
+  "$id": "CashWithdrawalV2",
+  "$createdAt": "2026-10-30T15:34:29.500+00:00",
+  "$updatedAt": "2026-10-30T15:34:29.500+00:00",
+  "$permissions": [],
+  "databaseId": "mingalarpartaxi",
+  "name": "CashWithdrawalV2",
+  "description": "",
+  "enabled": true,
+  "documentSecurity": false,
+  "attributes": [
+    {
+      "key": "requesterAccountId",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:29.957+00:00",
+      "$updatedAt": "2026-10-30T15:34:30.143+00:00",
+      "size": 64,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "requesterUserId",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:30.103+00:00",
+      "$updatedAt": "2026-10-30T15:34:30.313+00:00",
+      "size": 32,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "requesterName",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:30.245+00:00",
+      "$updatedAt": "2026-10-30T15:34:30.480+00:00",
+      "size": 255,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "requesterPhone",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:30.382+00:00",
+      "$updatedAt": "2026-10-30T15:34:30.646+00:00",
+      "size": 32,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "amount",
+      "description": "",
+      "type": "bigint",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:30.527+00:00",
+      "$updatedAt": "2026-10-30T15:34:30.812+00:00",
+      "min": -9223372036854775808,
+      "max": 9223372036854775807,
+      "default": null
+    },
+    {
+      "key": "kpayNumber",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:30.671+00:00",
+      "$updatedAt": "2026-10-30T15:34:30.973+00:00",
+      "size": 32,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "status",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:30.790+00:00",
+      "$updatedAt": "2026-10-30T15:34:31.140+00:00",
+      "size": 32,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "payoutFileId",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:30.907+00:00",
+      "$updatedAt": "2026-10-30T15:34:31.298+00:00",
+      "size": 64,
+      "default": "",
+      "encrypt": false
+    },
+    {
+      "key": "payoutUrl",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:31.040+00:00",
+      "$updatedAt": "2026-10-30T15:34:31.492+00:00",
+      "size": 2048,
+      "default": "",
+      "encrypt": false
+    },
+    {
+      "key": "requestedAt",
+      "description": "",
+      "type": "bigint",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:31.160+00:00",
+      "$updatedAt": "2026-10-30T15:34:31.644+00:00",
+      "min": -9223372036854775808,
+      "max": 9223372036854775807,
+      "default": null
+    },
+    {
+      "key": "processedByAccountId",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:31.283+00:00",
+      "$updatedAt": "2026-10-30T15:34:31.814+00:00",
+      "size": 64,
+      "default": "",
+      "encrypt": false
+    },
+    {
+      "key": "processedById",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:31.417+00:00",
+      "$updatedAt": "2026-10-30T15:34:31.992+00:00",
+      "size": 32,
+      "default": "",
+      "encrypt": false
+    },
+    {
+      "key": "processedByName",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:31.566+00:00",
+      "$updatedAt": "2026-10-30T15:34:32.152+00:00",
+      "size": 255,
+      "default": "",
+      "encrypt": false
+    },
+    {
+      "key": "processedAt",
+      "description": "",
+      "type": "bigint",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:31.696+00:00",
+      "$updatedAt": "2026-10-30T15:34:32.321+00:00",
+      "min": -9223372036854775808,
+      "max": 9223372036854775807,
+      "default": 0
+    },
+    {
+      "key": "rejectReason",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:31.824+00:00",
+      "$updatedAt": "2026-10-30T15:34:32.792+00:00",
+      "size": 500,
+      "default": "",
+      "encrypt": false
+    },
+    {
+      "key": "operationKeyHash",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": true,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:31.977+00:00",
+      "$updatedAt": "2026-10-30T15:34:32.991+00:00",
+      "size": 128,
+      "default": null,
+      "encrypt": false
+    }
+  ],
+  "indexes": [
+    {
+      "$id": "34272_8_operation_unique",
+      "$createdAt": "2026-10-30T15:34:34.571+00:00",
+      "$updatedAt": "2026-10-30T15:34:34.703+00:00",
+      "key": "operation_unique",
+      "description": "",
+      "type": "unique",
+      "status": "available",
+      "error": "",
+      "attributes": [
+        "operationKeyHash"
+      ],
+      "lengths": [
+        0
+      ],
+      "orders": [
+        "ASC"
+      ]
+    },
+    {
+      "$id": "34272_8_status_requested_idx",
+      "$createdAt": "2026-10-30T15:34:34.709+00:00",
+      "$updatedAt": "2026-10-30T15:34:34.811+00:00",
+      "key": "status_requested_idx",
+      "description": "",
+      "type": "key",
+      "status": "available",
+      "error": "",
+      "attributes": [
+        "status",
+        "requestedAt"
+      ],
+      "lengths": [
+        0,
+        0
+      ],
+      "orders": [
+        "ASC",
+        "DESC"
+      ]
+    },
+    {
+      "$id": "34272_8_requester_time_idx",
+      "$createdAt": "2026-10-30T15:34:34.842+00:00",
+      "$updatedAt": "2026-10-30T15:34:34.968+00:00",
+      "key": "requester_time_idx",
+      "description": "",
+      "type": "key",
+      "status": "available",
+      "error": "",
+      "attributes": [
+        "requesterAccountId",
+        "requestedAt"
+      ],
+      "lengths": [
+        0,
+        0
+      ],
+      "orders": [
+        "ASC",
+        "DESC"
+      ]
+    }
+  ],
+  "bytesMax": 65535,
+  "bytesUsed": 15258
+}

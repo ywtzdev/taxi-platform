@@ -1,0 +1,88 @@
+{
+ "id": "DispatchVip",
+ "name": "Dispatch VIP",
+ "attributes": [
+  {
+   "key": "enabled",
+   "description": "",
+   "type": "boolean",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:58.951+00:00",
+   "$updatedAt": "2026-10-29T22:32:59.127+00:00",
+   "default": true
+  },
+  {
+   "key": "updatedAt",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:59.118+00:00",
+   "$updatedAt": "2026-10-29T22:32:59.315+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": 0
+  },
+  {
+   "key": "userId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:32:59.306+00:00",
+   "$updatedAt": "2026-10-29T22:32:59.509+00:00",
+   "size": 50,
+   "default": null,
+   "encrypt": false
+  }
+ ],
+ "indexes": [
+  {
+   "$id": "34240_29_idx_enabled",
+   "$createdAt": "2026-10-29T22:34:21.909+00:00",
+   "$updatedAt": "2026-10-29T22:34:22.017+00:00",
+   "key": "idx_enabled",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "enabled"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "ASC"
+   ]
+  },
+  {
+   "$id": "34240_29_idx_userid",
+   "$createdAt": "2026-10-29T22:34:22.172+00:00",
+   "$updatedAt": "2026-10-29T22:34:22.268+00:00",
+   "key": "idx_userid",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "userId"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "ASC"
+   ]
+  }
+ ],
+ "documentSecurity": false,
+ "permissions": []
+}

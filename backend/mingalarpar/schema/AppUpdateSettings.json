@@ -1,0 +1,189 @@
+{
+  "$id": "AppUpdateSettings",
+  "$createdAt": "2026-10-30T15:34:22.649+00:00",
+  "$updatedAt": "2026-10-30T15:34:22.649+00:00",
+  "$permissions": [
+    "read(\"any\")",
+    "create(\"any\")",
+    "update(\"any\")",
+    "delete(\"any\")"
+  ],
+  "databaseId": "mingalarpartaxi",
+  "name": "AppUpdateSettings",
+  "description": "",
+  "enabled": true,
+  "documentSecurity": false,
+  "attributes": [
+    {
+      "key": "latestVersionCode",
+      "description": "",
+      "type": "bigint",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:23.117+00:00",
+      "$updatedAt": "2026-10-30T15:34:23.284+00:00",
+      "min": -9223372036854775808,
+      "max": 9223372036854775807,
+      "default": null
+    },
+    {
+      "key": "latestVersionName",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:23.260+00:00",
+      "$updatedAt": "2026-10-30T15:34:23.440+00:00",
+      "size": 50,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "minimumSupportedVersionCode",
+      "description": "",
+      "type": "bigint",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:23.422+00:00",
+      "$updatedAt": "2026-10-30T15:34:23.623+00:00",
+      "min": -9223372036854775808,
+      "max": 9223372036854775807,
+      "default": null
+    },
+    {
+      "key": "apkUrl",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:23.546+00:00",
+      "$updatedAt": "2026-10-30T15:34:23.804+00:00",
+      "size": 2000,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "forceUpdate",
+      "description": "",
+      "type": "boolean",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:23.697+00:00",
+      "$updatedAt": "2026-10-30T15:34:23.966+00:00",
+      "default": null
+    },
+    {
+      "key": "releaseNotes",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:23.850+00:00",
+      "$updatedAt": "2026-10-30T15:34:24.143+00:00",
+      "size": 5000,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "apkFileSize",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:24.017+00:00",
+      "$updatedAt": "2026-10-30T15:34:24.303+00:00",
+      "size": 50,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "apkChecksum",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:24.155+00:00",
+      "$updatedAt": "2026-10-30T15:34:24.473+00:00",
+      "size": 255,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "updateChannel",
+      "description": "",
+      "type": "string",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:24.352+00:00",
+      "$updatedAt": "2026-10-30T15:34:24.639+00:00",
+      "size": 50,
+      "default": null,
+      "encrypt": false
+    },
+    {
+      "key": "updatesEnabled",
+      "description": "",
+      "type": "boolean",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:24.500+00:00",
+      "$updatedAt": "2026-10-30T15:34:24.799+00:00",
+      "default": null
+    },
+    {
+      "key": "maintenanceMode",
+      "description": "",
+      "type": "boolean",
+      "status": "available",
+      "error": "",
+      "required": false,
+      "array": false,
+      "$createdAt": "2026-10-30T15:34:24.614+00:00",
+      "$updatedAt": "2026-10-30T15:34:24.958+00:00",
+      "default": null
+    }
+  ],
+  "indexes": [
+    {
+      "$id": "34272_7_update_channel_idx",
+      "$createdAt": "2026-10-30T15:34:27.205+00:00",
+      "$updatedAt": "2026-10-30T15:34:27.318+00:00",
+      "key": "update_channel_idx",
+      "description": "",
+      "type": "key",
+      "status": "available",
+      "error": "",
+      "attributes": [
+        "updateChannel"
+      ],
+      "lengths": [
+        0
+      ],
+      "orders": [
+        "ASC"
+      ]
+    }
+  ],
+  "bytesMax": 65535,
+  "bytesUsed": 30714
+}

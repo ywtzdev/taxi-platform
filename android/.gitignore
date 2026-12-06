@@ -1,0 +1,54 @@
+# Android / Gradle
+*.iml
+.gradle/
+**/.gradle/
+**/build/
+local.properties
+.idea/
+.externalNativeBuild/
+.cxx/
+captures/
+.kotlin/
+**/.kotlin/
+
+# Firebase / credentials / signing
+**/google-services.json
+**/service-account*.json
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+*.env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Build / release artifacts
+*.apk
+*.aab
+*.apks
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.zst
+release/
+**/release/
+**/output-metadata.json
+**/baselineProfiles/
+
+# Temp / OS noise
+*.bak
+*.orig
+*~
+__pycache__/
+*.pyc
+*.log
+*.lock
+*.hprof
+.DS_Store
+Thumbs.db

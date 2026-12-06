@@ -1,0 +1,23 @@
+{
+ "id": "RideLocationPrivateV1",
+ "name": "RideLocationPrivateV1",
+ "attributes": [
+  {
+   "key": "payload",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:33:47.730+00:00",
+   "$updatedAt": "2026-10-29T22:33:47.902+00:00",
+   "size": 32768,
+   "default": null,
+   "encrypt": false
+  }
+ ],
+ "indexes": [],
+ "documentSecurity": true,
+ "permissions": []
+}

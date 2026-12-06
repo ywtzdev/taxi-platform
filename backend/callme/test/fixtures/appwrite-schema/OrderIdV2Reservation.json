@@ -1,0 +1,182 @@
+{
+ "id": "OrderIdV2Reservation",
+ "name": "OrderIdV2Reservation",
+ "attributes": [
+  {
+   "key": "operationKeyHash",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:41.076+00:00",
+   "$updatedAt": "2026-10-29T22:31:41.259+00:00",
+   "size": 128,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "displayId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:41.313+00:00",
+   "$updatedAt": "2026-10-29T22:31:41.476+00:00",
+   "size": 32,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "prefix",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:41.483+00:00",
+   "$updatedAt": "2026-10-29T22:31:41.687+00:00",
+   "size": 16,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "dayKey",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:41.683+00:00",
+   "$updatedAt": "2026-10-29T22:31:41.845+00:00",
+   "size": 16,
+   "default": null,
+   "encrypt": false
+  },
+  {
+   "key": "number",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:41.879+00:00",
+   "$updatedAt": "2026-10-29T22:31:42.052+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  },
+  {
+   "key": "orderDocumentId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:42.080+00:00",
+   "$updatedAt": "2026-10-29T22:31:42.230+00:00",
+   "size": 64,
+   "default": "",
+   "encrypt": false
+  },
+  {
+   "key": "tripDocumentId",
+   "description": "",
+   "type": "string",
+   "status": "available",
+   "error": "",
+   "required": false,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:42.275+00:00",
+   "$updatedAt": "2026-10-29T22:31:42.438+00:00",
+   "size": 64,
+   "default": "",
+   "encrypt": false
+  },
+  {
+   "key": "createdAt",
+   "description": "",
+   "type": "integer",
+   "status": "available",
+   "error": "",
+   "required": true,
+   "array": false,
+   "$createdAt": "2026-10-29T22:31:42.510+00:00",
+   "$updatedAt": "2026-10-29T22:31:42.689+00:00",
+   "min": -9223372036854775808,
+   "max": 9223372036854775807,
+   "default": null
+  }
+ ],
+ "indexes": [
+  {
+   "$id": "34240_15_operation_unique",
+   "$createdAt": "2026-10-29T22:34:03.114+00:00",
+   "$updatedAt": "2026-10-29T22:34:03.239+00:00",
+   "key": "operation_unique",
+   "description": "",
+   "type": "unique",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "operationKeyHash"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "ASC"
+   ]
+  },
+  {
+   "$id": "34240_15_day_display_unique",
+   "$createdAt": "2026-10-29T22:34:03.289+00:00",
+   "$updatedAt": "2026-10-29T22:34:03.404+00:00",
+   "key": "day_display_unique",
+   "description": "",
+   "type": "unique",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "dayKey",
+    "displayId"
+   ],
+   "lengths": [
+    0,
+    0
+   ],
+   "orders": [
+    "ASC",
+    "ASC"
+   ]
+  },
+  {
+   "$id": "34240_15_created_at_idx",
+   "$createdAt": "2026-10-29T22:34:03.521+00:00",
+   "$updatedAt": "2026-10-29T22:34:03.640+00:00",
+   "key": "created_at_idx",
+   "description": "",
+   "type": "key",
+   "status": "available",
+   "error": "",
+   "attributes": [
+    "createdAt"
+   ],
+   "lengths": [
+    0
+   ],
+   "orders": [
+    "DESC"
+   ]
+  }
+ ],
+ "documentSecurity": false,
+ "permissions": []
+}
