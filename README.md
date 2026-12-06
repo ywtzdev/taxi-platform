@@ -4,9 +4,17 @@ Production ride-hailing platform for two taxi companies in Yangon, Myanmar. It h
 
 This repository is a **public showcase snapshot** of the current source. Development happens in private repositories, and infrastructure, deployment and operational material is not included (see [What is not here](#what-is-not-here)).
 
+## Case studies
+
+Written engineering case studies of the two production systems: architecture, dispatch, migration from the hosted backend, security design and operations.
+
+- [Call Me Taxi](case-studies/callme/): about 1,000 drivers. A new order reaches the last of ~1,090 drivers in 1.0 s (was 4.3 s).
+- [Mingalarpar Taxi](case-studies/mingalarpar/): vehicle classes, SOS, coins and automatic order recovery.
+
 ## Layout
 
 ```
+case-studies/     Engineering case studies (Call Me, Mingalarpar)
 android/          Multi-module Gradle project
   core/           Shared Kotlin module used by both apps (no brand code, no permissions)
   callme/         Call Me Taxi app        (com.christayza.pickuptaxi)
