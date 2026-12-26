@@ -69,5 +69,5 @@ Every trip can record structured meter evidence alongside the receipt:
 
 ## Verification & Honest Boundaries
 
-- **Verified in automated testing:** 839 Android unit tests (`:core` 130, Call Me 373, Mingalarpar 336), 48 backend geo/radar/meter/receipt tests, and 32 additional meter scenarios covering stationary drift, roundabouts, 12+ transient outage retries, finish-timeout cancellation, and shadow-mode isolation.
+- **Verified in automated testing:** 846 Android unit tests (`:core` 130, Call Me 373, Mingalarpar 336), 48 backend geo/radar/meter/receipt tests, and 32 additional meter scenarios covering stationary drift, roundabouts, 12+ transient outage retries, finish-timeout cancellation, and shadow-mode isolation.
 - **Pending real-world validation:** The latest client-side GNSS/motion/evidence improvements live in signed field-test APKs undergoing physical-vehicle odometer validation in Yangon before Play Store rollout. No speculative "% anti-jamming guarantee" is claimed until field telemetry confirms real-world accuracy.

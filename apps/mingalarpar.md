@@ -7,7 +7,7 @@
 - **Status:** Live in Yangon, Myanmar
 - **Google Play:** [Mingalarpar Taxi (`com.chris.mingalarpar`)](https://play.google.com/store/apps/details?id=com.chris.mingalarpar)
 - **Android Stack:** Kotlin, Jetpack Compose, Material 3, Coroutines/Flow, Google Maps SDK, FCM, shared `:core` module (`v1.8.6`)
-- **Backend Stack:** Isolated `callme-core` deployment (Node.js 22, Fastify, PostgreSQL 16 + PostGIS, WebSocket realtime, durable Postgres job queue, Caddy mTLS) sharing **83** byte-identical backend modules with Call Me Taxi
+- **Backend Stack:** Isolated `callme-core` deployment (Node.js 22, Fastify, PostgreSQL 16 + PostGIS, WebSocket realtime, durable Postgres job queue, Caddy mTLS) sharing **85** byte-identical backend modules with Call Me Taxi
 - **Full Technical Postmortem:** [case-studies/mingalarpar/](../case-studies/mingalarpar/)
 
 ---
@@ -32,7 +32,7 @@ Mingalarpar Taxi shares the same reliability core, security model, and `:core` A
 - **Two-stage pickup chat flow:** `START_ORDER` posts *Arrived & Waiting* (with Google Maps link) in private trip chat; crossing 100 m transitions to *Departed* (text-only) cleanly across both local and transferred trips.
 - **Cross-company order federation:** Regular, distance (D1–D7 rings + vehicle class rules), and scheduled orders transfer seamlessly between Mingalarpar Taxi and Call Me Taxi with mirrored ledgers, dual-Admin commission settlement, and automatic popup clearing on the sending fleet.
 - **Unified identity & security rules:** Permanent delete (retired archive mode) frees the phone number while preserving trip history as `<Name> (Deleted)` and enforcing permanent HMAC phone bans; newest login automatically signs out the older device.
-- **Phone-call audio silence, safe force-update deferral, instant chat read/unread sync, and GPS anti-spoofing / road-gap meter protection** shared directly through the unified Android repo and 83 shared backend modules.
+- **Phone-call audio silence, safe force-update deferral, instant chat read/unread sync, and GPS anti-spoofing / road-gap meter protection** shared directly through the unified Android repo and 85 shared backend modules.
 
 ---
 

@@ -8,7 +8,7 @@
 ![PostgreSQL](https://img.shields.io/badge/Data-PostgreSQL%2016%20%7C%20PostGIS-4169E1?logo=postgresql&logoColor=white)
 ![Realtime](https://img.shields.io/badge/Realtime-WebSocket%20%7C%20LISTEN%2FNOTIFY-0A7EA4)
 ![Docker](https://img.shields.io/badge/Ops-Docker%20Compose%20%7C%20Caddy%20mTLS-2496ED?logo=docker&logoColor=white)
-![Tests](https://img.shields.io/badge/Tests-373%20Android%20%2B%20130%20core%20%2B%20PostgreSQL%20backend-success)
+![Tests](https://img.shields.io/badge/Tests-374%20Android%20%2B%20134%20core%20%2B%20PostgreSQL%20backend-success)
 [![Google Play](https://img.shields.io/badge/Google%20Play-Call%20Me%20Taxi-01875F?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.christayza.pickuptaxi)
 
 This repository is the **public case study** of the project: architecture, design decisions, security model and the production problems that were diagnosed and fixed. The application and backend source are private. Qualified reviewers can ask for a guided code walkthrough.
@@ -171,7 +171,7 @@ Each one is written up with symptom → evidence → root cause → fix → veri
 
 ## Recent Release Highlights (Late December 2026 · v1.8.6)
 
-- **Shared core & verification:** **83** shared backend modules kept byte-identical across both companies (`tools/check-shared.sh`), **373 Call Me + 130 `:core` Android unit tests** passing with **0 Release Lint errors**, and **422+** backend PostgreSQL/unit tests plus **10/10** staged-deploy rollback tests.
+- **Shared core & verification:** **85** shared backend modules kept byte-identical across both companies (`tools/check-shared.sh`), **374 Call Me + 134 `:core` Android unit tests** passing with **0 Release Lint errors**, and **422+** backend PostgreSQL/unit tests plus **10/10** staged-deploy rollback tests.
 - **GPS anti-spoofing & ORS road-gap protection:** Self-hosted OpenRouteService road-gap bridging with persistent backoff queue (`PendingGapBridgeQueue`), cancellable OkHttp finish-timeout guard (2.5 s), monotonic jam-duration tracking, shadow-mode isolation (`affectBilling = false`), and Device Meter Evidence V2 (see [GPS Shield & Meter Integrity](../../architecture/GPS_SHIELD_AND_METER_INTEGRITY.md)).
 - **Cross-company transfer reconciliation:** Live database parity audit across both VPSs verified **912/912** transfer orders, **338/338** completed trips, and **334/334** settled commissions with **0** discrepancies and **0** pending outbox items.
 - **Product polish:** Safe force-update deferral during active/scheduled trips, instant Chat read/unread badge sync across viewport & back-navigation, Redeem Code issuer resolution, scheduled order transfer parity, and 9-digit Myanmar phone cascade cleanup on account deletion.

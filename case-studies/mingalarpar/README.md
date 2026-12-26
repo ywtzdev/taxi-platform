@@ -7,7 +7,7 @@
 ![Node.js](https://img.shields.io/badge/Platform-Node.js%2022%20%7C%20Fastify-339933?logo=node.js&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/Data-PostgreSQL%2016%20%7C%20PostGIS-4169E1?logo=postgresql&logoColor=white)
 ![Docker](https://img.shields.io/badge/Ops-Docker%20Compose%20%7C%20Caddy%20mTLS-2496ED?logo=docker&logoColor=white)
-![Tests](https://img.shields.io/badge/Tests-336%20Android%20%2B%20130%20core%20%2B%20PostgreSQL%20backend-success)
+![Tests](https://img.shields.io/badge/Tests-338%20Android%20%2B%20134%20core%20%2B%20PostgreSQL%20backend-success)
 [![Google Play](https://img.shields.io/badge/Google%20Play-Mingalarpar%20Taxi-01875F?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.chris.mingalarpar)
 
 This repository is the **public case study** of the project: product scope, architecture, and the rules that make dispatch and money safe. The application and backend source are private. Qualified reviewers can ask for a guided code walkthrough.
@@ -21,8 +21,8 @@ This repository is the **public case study** of the project: product scope, arch
 | Users and data (Dec 2026) | 936 accounts, 9,930+ orders, 5,820+ completed trips, 6,150+ media files |
 | Android app | Kotlin + Jetpack Compose with shared `:core` module, 2 languages, 3 role families (customer, driver, staff) |
 | Server rules | 9 server-side services: business actions (~115), settlement, push, alerts, dispatch control, order expiry (scheduler, worker, watchdog), top-up guard |
-| Platform | callme-core: Node.js 22, PostgreSQL 16 + PostGIS, WebSocket realtime, durable job queue, **83** shared backend modules enforced byte-identical with the sister product; its own 4 vCPU / 8 GB VPS (Call Me, with more users, runs on 6 vCPU / 12 GB) |
-| Verification | **336 Mingalarpar + 130 `:core` Android unit tests** (0 Release Lint errors); **422+** backend tests on real PostgreSQL across both products; **42-check customer POV end-to-end suite** (register → approval → fare → booking → nearest driver → accept → tracking → cancel fees → SOS → delete → re-register); **80-order continuous FCM/realtime audit** (0 failed, 0 suppressed, 0 dead jobs); 200-driver load test with 0 errors |
+| Platform | callme-core: Node.js 22, PostgreSQL 16 + PostGIS, WebSocket realtime, durable job queue, **85** shared backend modules enforced byte-identical with the sister product; its own 4 vCPU / 8 GB VPS (Call Me, with more users, runs on 6 vCPU / 12 GB) |
+| Verification | **338 Mingalarpar + 134 `:core` Android unit tests** (0 Release Lint errors); **422+** backend tests on real PostgreSQL across both products; **42-check customer POV end-to-end suite** (register → approval → fare → booking → nearest driver → accept → tracking → cancel fees → SOS → delete → re-register); **80-order continuous FCM/realtime audit** (0 failed, 0 suppressed, 0 dead jobs); 200-driver load test with 0 errors |
 
 ---
 
@@ -117,7 +117,7 @@ A scripted run through everything a customer can do found rules that did not mat
 - **Interactive multi-VPS monitoring:** Mingalarpar Telegram alerts now carry the full 6-button live dashboard via an IP-locked, HMAC-SHA256-authenticated Unix-socket RPC behind Caddy.
 - **Staff Repeat & Active Orders parity:** SuperAdmin/Admin/Monitor Repeat dispatch strictly capped by race-safe Auto-Cancel deadlines, Driver-screen active order sheet parity (repeat, cancel, inline audio, call, chat), safe force-update deferral, instant Chat read/unread sync, and 9-digit phone cascade delete cleanup.
 - **Two-stage arrival/departure parity, scheduled transfers & verified DR (10,000+ orders):** Aligned Private Chat lifecycle notices to `START_ORDER` → Arrived & Waiting (with Maps link) followed by >100 m → Departed (text only) with zero Android app update; enabled cross-company scheduled order transfers (`isScheduled` / `scheduledAt`); enforced English-only auto-Title-Case identity normalization with driver-safe cascade renames; verified off-site Dropbox backup via isolated ephemeral PostGIS restore drill (27.8 MB dump, **0 errors in 7 s**, SHA-256 & 5/5 media parity) plus an offline `age`-encrypted DR vault.
-- **Late December 2026 hardening (v1.8.6):** Expanded shared backend parity to **83** byte-identical modules; deployed GPS anti-spoofing, cancellable ORS road-gap bridging (`PendingGapBridgeQueue`), stationary-drift & roundabout accuracy fixes, shadow-mode billing isolation, and Device Meter Evidence V2 ([GPS Shield & Meter Integrity](../../architecture/GPS_SHIELD_AND_METER_INTEGRITY.md)); verified **912/912** cross-company transfers (**334/334** commissions, 0 discrepancies); and moved production deploys to isolated `STAGE` builds with zero-leftover automatic rollback.
+- **Late December 2026 hardening (v1.8.6):** Expanded shared backend parity to **85** byte-identical modules; deployed GPS anti-spoofing, cancellable ORS road-gap bridging (`PendingGapBridgeQueue`), stationary-drift & roundabout accuracy fixes, shadow-mode billing isolation, and Device Meter Evidence V2 ([GPS Shield & Meter Integrity](../../architecture/GPS_SHIELD_AND_METER_INTEGRITY.md)); verified **912/912** cross-company transfers (**334/334** commissions, 0 discrepancies); and moved production deploys to isolated `STAGE` builds with zero-leftover automatic rollback.
 
 ---
 

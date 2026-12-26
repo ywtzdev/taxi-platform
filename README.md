@@ -136,8 +136,8 @@ Every figure below comes from production telemetry, automated test runs, load te
 | Worst-case burst test (200 live drivers, 100 concurrent flows) | **100 / 100** flows completed, **0** errors (both companies) |
 | 80-order continuous FCM & realtime push audit | **0** failed pushes, **0** suppressed recipients, **0** dead jobs |
 | Cross-company federation live parity check | **912 / 912** transfers, **338 / 338** completed trips, **334 / 334** commissions matched (**0** discrepancies) |
-| Shared backend modules kept byte-identical (`tools/check-shared.sh`) | **83** shared modules enforced by pre-commit gate |
-| Automated Android unit tests & Release Lint | **839 / 839** passed (`:core` 130, Call Me 373, Mingalarpar 336), **0** release lint errors |
+| Shared backend modules kept byte-identical (`tools/check-shared.sh`) | **85** shared modules enforced by pre-commit gate |
+| Automated Android unit tests & Release Lint | **846 / 846** passed (`:core` 134, Call Me 374, Mingalarpar 338), **0** release lint errors |
 | Automated Backend & Deploy tests | **422+** PostgreSQL & unit tests + **32** meter/shield scenarios + **10 / 10** staged-deploy rollback tests |
 | Isolated ephemeral PostGIS backup restore drills | **0 errors** in **7 s** (Mingalarpar) and **15 s** (Call Me), SHA-256 & media parity verified |
 
